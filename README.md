@@ -1,11 +1,11 @@
-Holla! Thanks for visiting my profile site. I hope you enjoy it.
+# Alka Febrianto, S.T. — Portfolio (`alka.vercel.app` / `alka.now.sh`)
 
-<b>Change log (July 21st):</b>
-- Change the website background
-- New font color
-- New song
-- Delete Corona subdomain (monitoring lastes global data corona pandemic)
+Personal portfolio website of **Alka Febrianto** — Digital Marketing & E-Commerce Supervisor and Business Analytics & Warehouse Systems Builder.
 
-<b>Change log (Novemver 1st):</b>
-- Add Banker's Algorithm Calculator
-- Edit index title header on every subfolder
+## Highlights
+- **Multi-Store Marketplace Operations:** Managing 15 active accounts across Shopee (7), TikTok Shop (7), and Lazada (1) generating Rp2–5B monthly gross revenue.
+- **Kanza Workspace (`kanzaindonesia.my.id`):** Web analytics & warehouse barcode validation ERP powered by Next.js / Cloudflare Workers + D1.
+- **Interactive Formula & Stock Workbench:** Live client-side Marketplace Layered-Fee / ROAS Simulator & Warehouse Stock Reconciliation calculator with exportable Google Sheets formulas.
+- **Storefront Visual Gallery:** Curated marketplace hero covers, promotional bundles, campaign banners, and Canva + AI product renders.
+- **Bilingual & Theme-Adaptive:** Instant `ID / EN` switcher, `Dark / Light` mode, and print-ready ATS CV layout (`Ctrl+P`).
+- **Preserved Mini-Tools:** `/regresi`, `/deadblock`, `/gmail`, and `/lahan`.
