@@ -1,223 +1,156 @@
 <!DOCTYPE html>
-<html>
+<html lang="id" data-theme="dark">
 <head>
-	<title>Alka: Regresi Linear</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="shortcut icon" href="https://pngriver.com/wp-content/uploads/2018/04/Download-Pi-Symbol-PNG-Image.png">
-	<link rel="stylesheet" type="text/css" href="regresi/assets/css/bootstrap-theme.css">
-	<link rel="stylesheet" type="text/css" href="regresi/assets/css/bootstrap-theme.min.css">
-	<link rel="stylesheet" type="text/css" href="regresi/assets/css/bootstrap.css">
-	<link rel="stylesheet" type="text/css" href="regresi/bootstrap.min.css">
-	<link rel="stylesheet" type="text/css" href="regresi/style.css">
-	<script type="text/javascript" src="regresi/assets/js/jquery.js"></script>
-	<script type="text/javascript" src="regresi/assets/js/bootstrap.js"></script>
-	<script type="text/javascript" src="regresi/assets/js/bootstrap.min.js"></script>
-	<script type="text/javascript" src="regresi/proses.js"></script>
-	<script type="text/javascript" src='https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML'></script>
-	<script>
-	MathJax.Hub.Config({
-		tex2jax: {
-  			inlineMath: [['$','$'], ['\\(','\\)']]
-  		}
-	});
-	</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Regresi Linear (OLS &amp; Ketidakpastian) — Alka Febrianto</title>
+  <meta name="description" content="Kalkulator Regresi Linear OLS lengkap dengan persamaan Y = a + bX, korelasi Pearson (r), R², Standard Error, pelaporan ketidakpastian (b ± Δb), tingkat ketelitian, prediksi nilai, dan grafik scatter interaktif.">
+  <link rel="shortcut icon" href="../AlkaFei.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<div class="container-fluid">
-		<header>
-			<center><h2>Regresi Linear</h2></center>
-		</header>
-		<center>
-		<table>
-			<tr>
-				<th><center>No.</center></th>
-				<th><center>X</center></th>
-				<th><center>Y</center></th>
-			</tr>
-			<tr class="kotak1">
-				<td>1</td>
-				<td><center><input class="x1 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y1 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak2">
-				<td>2</td>
-				<td><center><input class="x2 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y2 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak3">
-				<td>3</td>
-				<td><center><input class="x3 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y3 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak4">
-				<td>4</td>
-				<td><center><input class="x4 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y4 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak5">
-				<td>5</td>
-				<td><center><input class="x5 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y5 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak6">
-				<td>6</td>
-				<td><center><input class="x6 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y6 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak7">
-				<td>7</td>
-				<td><center><input class="x7 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y7 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak8">
-				<td>8</td>
-				<td><center><input class="x8 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y8 kotak form-control" value="0" type="number" placeholder="Y"></center></td>
-			</tr>
-			<tr class="kotak9">
-				<td>9</td>
-				<td><center><input class="x9 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y9 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-			</tr>
-			<tr class="kotak10">
-				<td>10</td>
-				<td><center><input class="x10 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-				<td><center><input class="y10 kotak form-control" value="0" type="number" placeholder="X"></center></td>
-			</tr>
-		</table>
-		
-		<div class="row">
-			<div>
-			<button class="prosesButton btn btn-md btn-primary"><span>Input</span></button>
-			<button class="ulangiButton tombol btn btn-md btn-primary"><span>Ulangi</span></button>
-			<button class="tambahButton tombol btn btn-md btn-primary"><span class="glyphicon glyphicon-menu-down"></span></button>
-			<button class="kurangButton tombol btn btn-md btn-primary"><span class="glyphicon glyphicon-menu-up"></span></button>
-			</div>
-		
-		</div>
-		<div class="row tabelregresi">
-		<h2 class="judul">Tabel</h2>
-		<table class="table table-striped">
-		<tr class="judul">
-			<th>No.</th>
-			<th>X<sub>i</sub></th>
-			<th>Y<sub>i</sub></th>
-			<th>X<sub>i</sub><sup>2</sup></th>
-			<th>Y<sub>i</sub><sup>2</sup></th>
-			<th>X<sub>i</sub>Y<sub>i</sub></th>
-		</tr>
-		<tr class="row1">
-			<td>1</td>
-			<td class="x-1"></td>
-			<td class="y-1"></td>
-			<td class="xx-1"></td>
-			<td class="yy-1"></td>
-			<td class="xy-1"></td>
-		</tr>
-		<tr class="row2">
-			<td>2</td>
-			<td class="x-2"></td>
-			<td class="y-2"></td>
-			<td class="xx-2"></td>
-			<td class="yy-2"></td>
-			<td class="xy-2"></td>
-		</tr>
-		<tr class="row3">
-			<td>3</td>
-			<td class="x-3"></td>
-			<td class="y-3"></td>
-			<td class="xx-3"></td>
-			<td class="yy-3"></td>
-			<td class="xy-3"></td>
-		</tr>
-		<tr class="row4">
-			<td>4</td>
-			<td class="x-4"></td>
-			<td class="y-4"></td>
-			<td class="xx-4"></td>
-			<td class="yy-4"></td>
-			<td class="xy-4"></td>
-		</tr>
-		<tr class="row5">
-			<td>5</td>
-			<td class="x-5"></td>
-			<td class="y-5"></td>
-			<td class="xx-5"></td>
-			<td class="yy-5"></td>
-			<td class="xy-5"></td>
-		</tr>
-		<tr class="row6">
-			<td>6</td>
-			<td class="x-6"></td>
-			<td class="y-6"></td>
-			<td class="xx-6"></td>
-			<td class="yy-6"></td>
-			<td class="xy-6"></td>
-		</tr>
-		<tr class="row7">
-			<td>7</td>
-			<td class="x-7"></td>
-			<td class="y-7"></td>
-			<td class="xx-7"></td>
-			<td class="yy-7"></td>
-			<td class="xy-7"></td>
-		</tr>
-		<tr class="row8">
-			<td>8</td>
-			<td class="x-8"></td>
-			<td class="y-8"></td>
-			<td class="xx-8"></td>
-			<td class="yy-8"></td>
-			<td class="xy-8"></td>
-		</tr>
-		<tr class="row9">
-			<td>9</td>
-			<td class="x-9"></td>
-			<td class="y-9"></td>
-			<td class="xx-9"></td>
-			<td class="yy-9"></td>
-			<td class="xy-9"></td>
-		</tr>
-		<tr class="row10">
-			<td>10</td>
-			<td class="x-10"></td>
-			<td class="y-10"></td>
-			<td class="xx-10"></td>
-			<td class="yy-10"></td>
-			<td class="xy-10"></td>
-		</tr>
-		<tr class="hasil">
-			<td>&sum;</td>
-			<th class="x-sum">A</th>
-			<th class="y-sum">B</th>
-			<th class="xx-sum">C</th>
-			<th class="yy-sum">D</th>
-			<th class="xy-sum">E</th>
-		</tr>
-		</table>
-		</div>
-		</center>
-		<div class="hasil">
-			<center>
-				<h2 class="judul">Pengolahan Data</h2>
-			</center>
-			<span id="calculateb"></span>
-			<span id="calculatedy2"></span>
-			<span id="calculatedb"></span>
-			<span id="pelaporan"></span>
-			<span id="tketelitian"></span>
-		</div>
-		<div class="grafik">
-			<center>
-				<h2>Grafik</h2>
-				<canvas id="gambargrafik" width="600" height="600">
-				</canvas>
-			</center>
-		</div>
-	<footer class="bawah">
-		<p align="center">Copyright &copy; 2017 - <a target="_blank" href="http://msatrio.com" target="_blank">Muhammad Satrio Wicaksono</a> | Hosted by. <a target="_blank" href="https://alka.now.sh" target="_blank">Alka</a></p>
-	</footer>
-	</div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Kembali ke Portofolio Alka</span>
+        <span class="badge">/regresi</span>
+      </a>
+      <div class="nav-right">
+        <a href="../deadblock/" class="icon-btn"><i class="fa-solid fa-microchip"></i><span>Banker's Algorithm</span></a>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-sun" id="themeIcon"></i></button>
+      </div>
+    </div>
+  </header>
 
+  <main class="container">
+    <div class="page-head">
+      <span class="eyebrow">Statistics &amp; Forecasting • Ordinary Least Squares (OLS)</span>
+      <h1>Kalkulator Regresi Linear &amp; Analisis Ketidakpastian</h1>
+      <p class="lead">Hitung persamaan garis regresi <strong>Ŷ = a + bX</strong>, koefisien korelasi (<code>r</code>), determinasi (<code>R²</code>), pelaporan ketidakpastian ilmiah (<code>b ± Δb</code>), tingkat ketelitian, prediksi instan, dan grafik scatter interaktif.</p>
+    </div>
+
+    <!-- Penjelasan Arti Regresi Linear -->
+    <section class="concept-grid">
+      <article class="card">
+        <h2><i class="fa-solid fa-circle-info"></i> Apa itu Regresi Linear?</h2>
+        <p><strong>Regresi Linear</strong> adalah metode statistik untuk mencari pola hubungan garis lurus terbaik antara variabel bebas (<strong>X</strong>, penyebab/input — contoh: <em>budget iklan</em> atau <em>beban eksperimen</em>) terhadap variabel terikat (<strong>Y</strong>, hasil/output — contoh: <em>omzet penjualan</em> atau <em>panjang pegas</em>).</p>
+        <p>Dengan metode <strong>Ordinary Least Squares (OLS)</strong>, sistem menemukan persamaan <code>Ŷ = a + bX</code> yang menghasilkan total kuadrat selisih error (<em>residual</em>) paling kecil, sehingga bisa dipakai untuk <strong>prediksi (forecasting)</strong> maupun analisis akurasi data praktikum.</p>
+      </article>
+
+      <article class="card">
+        <h2><i class="fa-solid fa-square-root-variable"></i> Makna Parameter Utama</h2>
+        <div class="param-list">
+          <div class="param-item"><strong>a (Intercept):</strong> Nilai dasar Y ketika X = 0.</div>
+          <div class="param-item"><strong>b (Slope):</strong> Perubahan rata-rata Y tiap naik 1 unit X.</div>
+          <div class="param-item"><strong>r (Pearson):</strong> Arah &amp; kekuatan hubungan (−1 s/d +1).</div>
+          <div class="param-item"><strong>R² &amp; TK:</strong> Persentase kecocokan model &amp; ketelitian gradien.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Input Data -->
+      <div class="card">
+        <h3><i class="fa-solid fa-table"></i> Input Data (X, Y)</h3>
+        <div class="btn-row">
+          <button class="btn btn-secondary" data-preset="ads"><i class="fa-solid fa-bullhorn"></i> Iklan vs Omzet</button>
+          <button class="btn btn-secondary" data-preset="physics"><i class="fa-solid fa-flask"></i> Praktikum Pegas</button>
+          <button class="btn btn-secondary" data-preset="price"><i class="fa-solid fa-tags"></i> Harga vs Qty</button>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="in-table">
+            <thead>
+              <tr><th style="width:44px;">No</th><th>Nilai X</th><th>Nilai Y</th><th style="width:42px;"></th></tr>
+            </thead>
+            <tbody id="inputTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;margin-bottom:0;">
+          <button class="btn btn-primary" id="btnAddRow"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
+          <button class="btn btn-danger" id="btnReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        </div>
+
+        <div class="paste-box">
+          <label for="pasteInput" style="display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px;">
+            Tempel Data Massal dari Excel / Google Sheets (format: <code>X, Y</code> per baris):
+          </label>
+          <textarea id="pasteInput" placeholder="2, 18&#10;4, 31&#10;6, 45"></textarea>
+          <button class="btn btn-secondary" id="btnParsePaste" style="margin-top:8px;"><i class="fa-solid fa-file-import"></i> Impor Data Tempel</button>
+        </div>
+      </div>
+
+      <!-- Right: Equation, KPIs, Chart & Predictor -->
+      <div class="card">
+        <div class="eq-banner">
+          <div>
+            <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Persamaan Regresi Linear (OLS)</div>
+            <div class="eq-main" id="eqMain">Ŷ = a + bX</div>
+          </div>
+          <div class="eq-sub" id="eqSub">Menghitung...</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box"><small>Slope (b)</small><strong id="kpiSlope">—</strong></div>
+          <div class="kpi-box"><small>Intercept (a)</small><strong id="kpiIntercept">—</strong></div>
+          <div class="kpi-box"><small>Korelasi Pearson (r)</small><strong id="kpiR">—</strong></div>
+          <div class="kpi-box"><small>Determinasi (R²)</small><strong id="kpiR2">—</strong></div>
+          <div class="kpi-box"><small>Pelaporan (b ± Δb)</small><strong id="kpiReport">—</strong></div>
+          <div class="kpi-box"><small>Tingkat Ketelitian (TK)</small><strong id="kpiTK">—</strong></div>
+        </div>
+
+        <div class="canvas-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">
+            <span><strong>Scatter Plot &amp; Garis Regresi</strong></span>
+            <span>● Data &nbsp; — Garis Ŷ &nbsp; --- Residual</span>
+          </div>
+          <canvas id="regChart"></canvas>
+        </div>
+
+        <div class="predict-bar">
+          <label for="predX" style="font-size:13px;font-weight:600;">Prediksi Cepat — jika X =</label>
+          <input type="number" step="any" id="predX" value="15">
+          <span class="predict-out" id="predOut">Ŷ = —</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step-by-Step Breakdown & Work Table -->
+    <section class="card">
+      <h3><i class="fa-solid fa-calculator"></i> Tabel Kerja &amp; Rincian Langkah Perhitungan</h3>
+      <div class="work-table-wrap">
+        <table class="work-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>X<sub>i</sub></th>
+              <th>Y<sub>i</sub></th>
+              <th>X<sub>i</sub><sup>2</sup></th>
+              <th>Y<sub>i</sub><sup>2</sup></th>
+              <th>X<sub>i</sub>Y<sub>i</sub></th>
+              <th>Ŷ<sub>i</sub> (Prediksi)</th>
+              <th>Residual (e<sub>i</sub>)</th>
+            </tr>
+          </thead>
+          <tbody id="workTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="formula-grid" id="formulaSteps"></div>
+    </section>
+  </main>
+
+  <footer>
+    Kalkulator Regresi Linear — bagian dari <a href="../" style="color:var(--accent);text-decoration:underline;">alka.vercel.app</a>
+  </footer>
+
+  <script src="proses.js"></script>
 </body>
 </html>
