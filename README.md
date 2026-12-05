@@ -1,11 +1,8 @@
 <div align="center">
 
-<!-- Header Banner matching Alka Studio Editorial Collage & Zine Palette -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:A61810,50:C93326,100:2D4ED2&height=190&section=header&text=Alka%20Febrianto&fontSize=52&fontColor=FDF9F0&fontAlignY=38&desc=Portofolio%20E-Commerce%20Ops%2C%20Formula%20Bisnis%20%26%20Web%20Lab&descAlignY=62&descColor=FFD23F&animation=twinkling" alt="Alka Febrianto Header" />
-
-<!-- Animated Typing Tagline -->
+<!-- Custom Local Editorial Zine Banner (Zero External Downtime) -->
 <a href="https://alka.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=18&duration=3000&pause=900&color=C93326&center=true&vCenter=true&width=640&lines=Mengelola+15+Akun+Shopee%2C+TikTok+Shop+%26+Lazada;Simulasi+Master+Harga%2C+Profit+%26+Harga+Jual;Kanza+Workspace+Demo+%26+Validasi+Gudang;Desain+Etalase%2C+Banner+Promo+%26+Web+Lab+Interaktif" alt="Typing SVG" />
+  <img src="assets/readme-banner.svg" alt="Alka Febrianto — Portfolio Banner" width="100%" />
 </a>
 
 <br/>
@@ -104,13 +101,14 @@ About-Alka/
 ## Statistik GitHub
 
 <div align="center">
-  <img height="155" src="https://github-readme-stats.vercel.app/api?username=alkafei&show_icons=true&bg_color=FDF9F0&title_color=A61810&text_color=1C1C16&icon_color=2D4ED2&border_color=1C1C16&border_radius=6" alt="GitHub Stats" />
-  <img height="155" src="https://github-readme-stats.vercel.app/api/top-langs/?username=alkafei&layout=compact&bg_color=FDF9F0&title_color=A61810&text_color=1C1C16&border_color=1C1C16&border_radius=6" alt="Top Languages" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=alkafei&theme=solarized" alt="GitHub Profile Details" />
+  <br/>
+  <img height="175" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=alkafei&theme=solarized" alt="Repos per Language" />
+  <img height="175" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=alkafei&theme=solarized" alt="GitHub Summary Stats" />
 </div>
 
 <br/>
 
 <div align="center">
   <sub>Dibuat dengan cinta. Dari Indonesia &bull; &copy; 2026 Alka Febrianto</sub>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2D4ED2,50:C93326,100:A61810&height=90&section=footer" alt="Footer Wave" />
 </div>

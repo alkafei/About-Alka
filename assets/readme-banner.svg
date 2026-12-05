@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220">
+  <!-- Hard offset print shadow -->
+  <rect x="14" y="14" width="936" height="196" rx="14" fill="#1C1C16"/>
+  <!-- Cream Paper Zine Ground -->
+  <rect x="6" y="6" width="936" height="196" rx="14" fill="#FDF9F0" stroke="#1C1C16" stroke-width="3"/>
+
+  <!-- Subtle editorial grid lines -->
+  <line x1="6" y1="154" x2="942" y2="154" stroke="#1C1C16" stroke-width="1.5" stroke-opacity="0.25"/>
+
+  <!-- Cobalt paper-cut asterisk (top-right decorative) -->
+  <g transform="translate(804, 18) rotate(-10) scale(0.82)">
+    <path fill="#4B69ED" d="M58 6h24l-4 44 38-24 12 21-40 23 40 23-12 21-38-24 4 44H58l4-44-38 24-12-21 40-23-40-23 12-21 38 24z"/>
+  </g>
+
+  <!-- Sun Yellow Smiley Badge -->
+  <g transform="translate(736, 46)">
+    <circle cx="46" cy="46" r="42" fill="#FFD23F" stroke="#1C1C16" stroke-width="2.5"/>
+    <rect x="33" y="29" width="5" height="13" rx="2.5" fill="#1C1C16"/>
+    <rect x="54" y="29" width="5" height="13" rx="2.5" fill="#1C1C16"/>
+    <path d="M27 52c5 12 33 12 38 0" fill="none" stroke="#1C1C16" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Vermilion Hand-Drawn Star -->
+  <path fill="none" stroke="#C93326" stroke-width="2.5" stroke-linejoin="round" transform="translate(672, 24) scale(0.85)" d="M24 4l5.5 14.5L44 19l-11 9.5L36.5 43 24 34.5 11.5 43 15 28.5 4 19l14.5-.5z"/>
+
+  <!-- Top Left Eyebrow Pill -->
+  <rect x="38" y="28" width="164" height="24" rx="12" fill="#FFD23F" stroke="#1C1C16" stroke-width="1.8"/>
+  <text x="120" y="44" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#1C1C16" letter-spacing="1">ALKA. PORTFOLIO 2026</text>
+
+  <!-- Main Editorial Title -->
+  <text x="38" y="102" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="52" fill="#A61810">Alka Febrianto</text>
+  <text x="38" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="600" font-size="17" fill="#1C1C16">E-Commerce Operations, Master Harga &amp; Interactive Web Lab</text>
+
+  <!-- Bottom Ticker Strip -->
+  <text x="38" y="182" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#2D4ED2" letter-spacing="0.8">✦ 15 MARKETPLACE STORES</text>
+  <text x="256" y="182" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#1C1C16" letter-spacing="0.8">✦ KANZA DEMO ERP</text>
+  <text x="424" y="182" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#A61810" letter-spacing="0.8">✦ MASTER HARGA &amp; GUDANG</text>
+  <text x="646" y="182" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#1C1C16" letter-spacing="0.8">✦ ALKA.VERCEL.APP</text>
+</svg>
