@@ -316,44 +316,87 @@
 
         <!-- .02 Live Formula & Warehouse Workbench -->
         <article class="zine-card" id="workbench">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <div>
               <span class="chapter-num">.02</span>
               <strong style="font-size:17px;text-transform:uppercase;">Simulasi Formula</strong>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="pill-chip active" data-sim="sim-mp">Pricing</button>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <button type="button" class="pill-chip active" data-sim="sim-mp">Profit</button>
+              <button type="button" class="pill-chip" data-sim="sim-sell">Harga Jual</button>
               <button type="button" class="pill-chip" data-sim="sim-wh">Gudang</button>
             </div>
           </div>
 
-          <!-- Pricing Mode -->
+          <!-- Shared Platform Selector for Profit & Harga Jual -->
+          <div id="platformBar" class="tab-strip" style="margin-bottom:10px;">
+            <button type="button" class="pill-chip active" data-preset="shopee">Shopee</button>
+            <button type="button" class="pill-chip" data-preset="tiktok">TikTok</button>
+            <button type="button" class="pill-chip" data-preset="lazada">Lazada</button>
+          </div>
+
+          <!-- Mode 1: Simulasi Profit (Master Harga Comprehensive Fee) -->
           <div class="panel-pane active" id="sim-mp">
-            <div class="tab-strip" style="margin-bottom:10px;">
-              <button type="button" class="pill-chip active" data-preset="shopee">Shopee</button>
-              <button type="button" class="pill-chip" data-preset="tiktok">TikTok</button>
-              <button type="button" class="pill-chip" data-preset="lazada">Lazada</button>
-            </div>
             <div class="form-grid-2">
               <div class="z-field"><label for="mpPrice">Harga Jual (Rp)</label><input type="number" id="mpPrice" value="89000" step="500"></div>
+              <div class="z-field"><label for="mpVoucher">Voucher Toko (Rp)</label><input type="number" id="mpVoucher" value="0" step="500"></div>
               <div class="z-field"><label for="mpHpp">HPP Produk (Rp)</label><input type="number" id="mpHpp" value="24500" step="500"></div>
-              <div class="z-field"><label for="mpPack">Packing &amp; Proses (Rp)</label><input type="number" id="mpPack" value="3750" step="250"></div>
-              <div class="z-field"><label for="mpFeePct">Fee Platform (%)</label><input type="number" id="mpFeePct" value="18.5" step="0.5"></div>
               <div class="z-field"><label for="mpAffPct">Komisi Affiliate (%)</label><input type="number" id="mpAffPct" value="10" step="0.5"></div>
-              <div class="z-field"><label for="mpAdsPct">Biaya Iklan (%)</label><input type="number" id="mpAdsPct" value="8" step="0.5"></div>
+              <div class="z-field" style="grid-column:span 2;"><label for="mpAdsPct">Alokasi Iklan / Ads (%)</label><input type="number" id="mpAdsPct" value="8" step="0.5"></div>
             </div>
+
+            <details class="fee-details">
+              <summary>
+                <span id="feeSummaryLabel">Rincian Fee Shopee (18,75% + Rp3.250)</span>
+                <i class="fa-solid fa-sliders"></i>
+              </summary>
+              <div class="fee-grid" id="feeInputsGrid"></div>
+            </details>
+
             <div class="mini-metrics">
-              <div class="mini-stat"><small>Potongan</small><strong id="outCut">—</strong></div>
+              <div class="mini-stat"><small>Total Potongan</small><strong id="outCut">—</strong></div>
               <div class="mini-stat"><small>Laba Bersih</small><strong id="outNet">—</strong></div>
               <div class="mini-stat"><small>Batas ROAS</small><strong id="outRoas">—</strong></div>
             </div>
+            <div class="breakdown-chips" id="feeBreakdownChips"></div>
             <div class="formula-strip">
               <code id="mpFormula"></code>
               <button type="button" class="pill-chip" data-copy="mpFormula">Salin</button>
             </div>
           </div>
 
-          <!-- Warehouse Mode -->
+          <!-- Mode 2: Kalkulator Harga Jual (Reverse Master Harga) -->
+          <div class="panel-pane" id="sim-sell">
+            <div class="form-grid-2">
+              <div class="z-field"><label for="sellHpp">HPP Produk (Rp)</label><input type="number" id="sellHpp" value="24500" step="500"></div>
+              <div class="z-field"><label for="sellVoucher">Voucher Toko (Rp)</label><input type="number" id="sellVoucher" value="0" step="500"></div>
+              <div class="z-field"><label for="sellAffPct">Komisi Affiliate (%)</label><input type="number" id="sellAffPct" value="10" step="0.5"></div>
+              <div class="z-field"><label for="sellAdsPct">Alokasi Iklan (%)</label><input type="number" id="sellAdsPct" value="8" step="0.5"></div>
+              <div class="z-field">
+                <label for="sellMode">Target Laba</label>
+                <select id="sellMode">
+                  <option value="margin" selected>Target Margin (%)</option>
+                  <option value="nett">Target Nett (Rp)</option>
+                </select>
+              </div>
+              <div class="z-field">
+                <label for="sellTarget" id="sellTargetLbl">Target Margin (%)</label>
+                <input type="number" id="sellTarget" value="25" step="1">
+              </div>
+            </div>
+
+            <div class="mini-metrics">
+              <div class="mini-stat"><small>Rekomendasi Jual</small><strong id="outRecPrice" style="color:var(--primary);">—</strong></div>
+              <div class="mini-stat"><small>Est. Potongan</small><strong id="outRecCut">—</strong></div>
+              <div class="mini-stat"><small>Est. Laba Bersih</small><strong id="outRecNet">—</strong></div>
+            </div>
+            <div class="formula-strip">
+              <code id="sellFormula"></code>
+              <button type="button" class="pill-chip" data-copy="sellFormula">Salin</button>
+            </div>
+          </div>
+
+          <!-- Mode 3: Warehouse Mode -->
           <div class="panel-pane" id="sim-wh">
             <div class="form-grid-2">
               <div class="z-field"><label for="whInit">Stok Awal</label><input type="number" id="whInit" value="1450"></div>

@@ -85,67 +85,213 @@
     });
   }));
 
-  // Simulator Mode Switcher
+  // Simulator Mode Switcher (Profit / Harga Jual / Gudang)
   const sBtns = document.querySelectorAll('[data-sim]');
+  const platformBar = document.getElementById('platformBar');
   sBtns.forEach((b) => b.addEventListener('click', () => {
     sBtns.forEach((x) => x.classList.remove('active'));
     b.classList.add('active');
-    ['sim-mp', 'sim-wh'].forEach((id) => {
+    ['sim-mp', 'sim-sell', 'sim-wh'].forEach((id) => {
       document.getElementById(id)?.classList.toggle('active', id === b.dataset.sim);
     });
+    if (platformBar) platformBar.style.display = b.dataset.sim === 'sim-wh' ? 'none' : 'flex';
   }));
 
   const fmtIDR = (n) => (n < 0 ? '-' : '') + 'Rp' + Math.round(Math.abs(n)).toLocaleString('id-ID');
 
-  // Pricing Calculator
-  const PRESETS = {
-    shopee: { price: 89000, hpp: 24500, pack: 3750, fee: 18.5, aff: 10, ads: 8 },
-    tiktok: { price: 85000, hpp: 24500, pack: 3500, fee: 14.5, aff: 12, ads: 10 },
-    lazada: { price: 92000, hpp: 24500, pack: 3750, fee: 15.0, aff: 8, ads: 7 }
+  // Comprehensive Platform Fee Defaults (matching Kanza Workspace > Master Harga)
+  const PLATFORM_FEES = {
+    shopee: {
+      name: 'Shopee',
+      items: [
+        { id: 'promoXtra', label: 'Promo Xtra (%)', kind: 'percent', value: 4.5 },
+        { id: 'ongkirXtra', label: 'Ongkir Xtra (%)', kind: 'percent', value: 5.5 },
+        { id: 'platform', label: 'Platform Fee (%)', kind: 'percent', value: 8.25 },
+        { id: 'tax', label: 'Tax (%)', kind: 'percent', value: 0.5 },
+        { id: 'packFee', label: 'Pack Fee (Rp)', kind: 'rupiah', value: 2000 },
+        { id: 'processFee', label: 'Process Fee (Rp)', kind: 'rupiah', value: 1250 }
+      ]
+    },
+    tiktok: {
+      name: 'TikTok',
+      items: [
+        { id: 'xbp', label: 'XBP (%)', kind: 'percent', value: 3.0 },
+        { id: 'dynamic', label: 'Komisi Dinamis (%)', kind: 'percent', value: 7.0 },
+        { id: 'platform', label: 'Platform Fee (%)', kind: 'percent', value: 8.7 },
+        { id: 'mall', label: 'Mall Fee (%)', kind: 'percent', value: 1.8 },
+        { id: 'tax', label: 'Tax (%)', kind: 'percent', value: 0.5 },
+        { id: 'packFee', label: 'Pack Fee (Rp)', kind: 'rupiah', value: 2000 },
+        { id: 'logFee', label: 'Log. Fee (Rp)', kind: 'rupiah', value: 1600 },
+        { id: 'processFee', label: 'Process Fee (Rp)', kind: 'rupiah', value: 1250 }
+      ]
+    },
+    lazada: {
+      name: 'Lazada',
+      items: [
+        { id: 'transactionFee', label: 'Transaction Fee (%)', kind: 'percent', value: 1.82 },
+        { id: 'ongkirMax', label: 'Ongkir Max (%)', kind: 'percent', value: 5.5 },
+        { id: 'platform', label: 'Platform Fee (%)', kind: 'percent', value: 6.43 },
+        { id: 'tax', label: 'Tax (%)', kind: 'percent', value: 0.5 },
+        { id: 'packFee', label: 'Pack Fee (Rp)', kind: 'rupiah', value: 2000 },
+        { id: 'processFee', label: 'Process Fee (Rp)', kind: 'rupiah', value: 1250 }
+      ]
+    }
   };
 
-  function calcPricing() {
-    const price = +document.getElementById('mpPrice')?.value || 0;
-    const hpp = +document.getElementById('mpHpp')?.value || 0;
-    const pack = +document.getElementById('mpPack')?.value || 0;
-    const fee = +document.getElementById('mpFeePct')?.value || 0;
-    const aff = +document.getElementById('mpAffPct')?.value || 0;
-    const ads = +document.getElementById('mpAdsPct')?.value || 0;
+  let activePlatform = 'shopee';
+  let currentFees = PLATFORM_FEES.shopee.items.map((x) => ({ ...x }));
 
-    const cut = price * ((fee + aff) / 100);
-    const adsCost = price * (ads / 100);
-    const net = price - hpp - pack - cut - adsCost;
-    const margin = price > 0 ? (net / price) * 100 : 0;
-    const preAds = price - hpp - pack - cut;
-    const roas = preAds > 0 && price > 0 ? (price / preAds).toFixed(2) + 'x' : 'N/A';
-
-    document.getElementById('outCut').textContent = fmtIDR(cut);
-    const netEl = document.getElementById('outNet');
-    netEl.textContent = `${fmtIDR(net)} (${margin.toFixed(0)}%)`;
-    netEl.style.color = margin >= 15 ? 'var(--ok)' : (margin > 0 ? 'var(--secondary)' : 'var(--danger)');
-    document.getElementById('outRoas').textContent = roas;
-    document.getElementById('mpFormula').textContent = `=C2-D2-E2-(C2*(${fee}%+${aff}%+${ads}%))`;
+  function sumFees() {
+    let pct = 0, fixed = 0;
+    for (const f of currentFees) {
+      if (f.kind === 'percent') pct += Math.max(0, +f.value || 0);
+      else fixed += Math.max(0, +f.value || 0);
+    }
+    return { pct, fixed };
   }
 
-  ['mpPrice', 'mpHpp', 'mpPack', 'mpFeePct', 'mpAffPct', 'mpAdsPct'].forEach((id) => {
+  function renderFeeInputs() {
+    const grid = document.getElementById('feeInputsGrid');
+    if (!grid) return;
+    grid.innerHTML = currentFees.map((f, idx) => `
+      <label class="fee-item">
+        <span>${f.label}</span>
+        <input type="number" step="${f.kind === 'percent' ? '0.05' : '100'}" value="${f.value}" data-fee-idx="${idx}">
+      </label>
+    `).join('');
+
+    grid.querySelectorAll('input[data-fee-idx]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        currentFees[+inp.dataset.feeIdx].value = Math.max(0, parseFloat(inp.value) || 0);
+        calcAllPricing();
+      });
+    });
+  }
+
+  function calcPricing() {
+    const grossPrice = Math.max(0, +document.getElementById('mpPrice')?.value || 0);
+    const voucher = Math.max(0, Math.min(grossPrice, +document.getElementById('mpVoucher')?.value || 0));
+    const effPrice = Math.max(0, grossPrice - voucher);
+    const hpp = Math.max(0, +document.getElementById('mpHpp')?.value || 0);
+    const aff = Math.max(0, +document.getElementById('mpAffPct')?.value || 0);
+    const ads = Math.max(0, +document.getElementById('mpAdsPct')?.value || 0);
+
+    const { pct, fixed } = sumFees();
+    const sumEl = document.getElementById('feeSummaryLabel');
+    if (sumEl) sumEl.textContent = `Rincian Fee ${PLATFORM_FEES[activePlatform].name} (${pct.toFixed(2)}% + ${fmtIDR(fixed)})`;
+
+    const pctFeeRp = effPrice * (pct / 100);
+    const affRp = effPrice * (aff / 100);
+    const adsRp = effPrice * (ads / 100);
+    const totalCut = pctFeeRp + fixed + affRp + adsRp;
+    const net = effPrice - hpp - totalCut;
+    const margin = effPrice > 0 ? (net / effPrice) * 100 : 0;
+
+    const preAds = effPrice - hpp - pctFeeRp - fixed - affRp;
+    const roas = preAds > 0 && effPrice > 0 ? (effPrice / preAds).toFixed(2) + 'x' : 'N/A';
+
+    document.getElementById('outCut').textContent = fmtIDR(totalCut);
+    const netEl = document.getElementById('outNet');
+    netEl.textContent = `${fmtIDR(net)} (${margin.toFixed(1)}%)`;
+    netEl.style.color = margin >= 15 ? 'var(--ok)' : (margin > 0 ? 'var(--secondary)' : 'var(--danger)');
+    document.getElementById('outRoas').textContent = roas;
+
+    const chips = document.getElementById('feeBreakdownChips');
+    if (chips) {
+      chips.innerHTML = [
+        `Fee ${pct.toFixed(2)}%: ${fmtIDR(pctFeeRp)}`,
+        `Tetap: ${fmtIDR(fixed)}`,
+        `Aff ${aff}%: ${fmtIDR(affRp)}`,
+        `Ads ${ads}%: ${fmtIDR(adsRp)}`
+      ].map((t) => `<span>${t}</span>`).join('');
+    }
+
+    document.getElementById('mpFormula').textContent = `=(Harga-Voucher)-HPP-${fixed}-((Harga-Voucher)*(${pct.toFixed(2)}%+${aff}%+${ads}%))`;
+  }
+
+  function calcSellingPrice() {
+    const hpp = Math.max(0, +document.getElementById('sellHpp')?.value || 0);
+    const voucher = Math.max(0, +document.getElementById('sellVoucher')?.value || 0);
+    const aff = Math.max(0, +document.getElementById('sellAffPct')?.value || 0);
+    const ads = Math.max(0, +document.getElementById('sellAdsPct')?.value || 0);
+    const mode = document.getElementById('sellMode')?.value || 'margin';
+    const target = Math.max(0, +document.getElementById('sellTarget')?.value || 0);
+
+    const { pct, fixed } = sumFees();
+    const totalPct = (pct + aff + ads) / 100;
+    let effRec = null;
+
+    if (mode === 'margin') {
+      const denom = 1 - totalPct - (target / 100);
+      if (denom > 0) effRec = Math.round((hpp + fixed) / denom);
+    } else {
+      const denom = 1 - totalPct;
+      if (denom > 0) effRec = Math.round((hpp + fixed + target) / denom);
+    }
+
+    const outPrice = document.getElementById('outRecPrice');
+    const outCut = document.getElementById('outRecCut');
+    const outNet = document.getElementById('outRecNet');
+    const outForm = document.getElementById('sellFormula');
+
+    if (effRec === null) {
+      outPrice.textContent = 'Target terlalu tinggi';
+      outCut.textContent = '—';
+      outNet.textContent = '—';
+      outForm.textContent = 'Total persentase fee + target >= 100%';
+      return;
+    }
+
+    const displayPrice = effRec + voucher;
+    const cutRp = effRec * totalPct + fixed;
+    const estNet = effRec - hpp - cutRp;
+    const estMargin = effRec > 0 ? (estNet / effRec) * 100 : 0;
+
+    outPrice.textContent = fmtIDR(displayPrice);
+    outCut.textContent = fmtIDR(cutRp);
+    outNet.textContent = `${fmtIDR(estNet)} (${estMargin.toFixed(1)}%)`;
+    outForm.textContent = mode === 'margin'
+      ? `=ROUND((HPP+${fixed})/(1-${(totalPct * 100).toFixed(2)}%-${target}%))+Voucher`
+      : `=ROUND((HPP+${fixed}+${target})/(1-${(totalPct * 100).toFixed(2)}%))+Voucher`;
+  }
+
+  function calcAllPricing() {
+    calcPricing();
+    calcSellingPrice();
+  }
+
+  ['mpPrice', 'mpVoucher', 'mpHpp', 'mpAffPct', 'mpAdsPct'].forEach((id) => {
     document.getElementById(id)?.addEventListener('input', calcPricing);
+  });
+
+  ['sellHpp', 'sellVoucher', 'sellAffPct', 'sellAdsPct', 'sellTarget'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', calcSellingPrice);
+  });
+
+  document.getElementById('sellMode')?.addEventListener('change', (e) => {
+    const isMargin = e.target.value === 'margin';
+    const lbl = document.getElementById('sellTargetLbl');
+    const inp = document.getElementById('sellTarget');
+    if (lbl) lbl.textContent = isMargin ? 'Target Margin (%)' : 'Target Nett (Rp)';
+    if (inp) {
+      inp.value = isMargin ? 25 : 15000;
+      inp.step = isMargin ? 1 : 1000;
+    }
+    calcSellingPrice();
   });
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-preset]').forEach((x) => x.classList.remove('active'));
       btn.classList.add('active');
-      const p = PRESETS[btn.dataset.preset];
-      if (!p) return;
-      document.getElementById('mpPrice').value = p.price;
-      document.getElementById('mpHpp').value = p.hpp;
-      document.getElementById('mpPack').value = p.pack;
-      document.getElementById('mpFeePct').value = p.fee;
-      document.getElementById('mpAffPct').value = p.aff;
-      document.getElementById('mpAdsPct').value = p.ads;
-      calcPricing();
+      activePlatform = btn.dataset.preset;
+      currentFees = PLATFORM_FEES[activePlatform].items.map((x) => ({ ...x }));
+      renderFeeInputs();
+      calcAllPricing();
     });
   });
+
+  renderFeeInputs();
 
   // Warehouse Calculator
   function calcWh() {
@@ -171,7 +317,7 @@
     document.getElementById(id)?.addEventListener('input', calcWh);
   });
 
-  calcPricing();
+  calcAllPricing();
   calcWh();
 
   // Copy Formula
