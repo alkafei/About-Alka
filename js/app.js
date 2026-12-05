@@ -5,31 +5,31 @@
   const EN = {
     nav_about: 'About',
     nav_work: 'Systems',
-    nav_visuals: 'Visuals',
+    nav_visuals: 'Storefronts',
     nav_contact: 'Contact',
     hero_hi: 'Hello, I’m',
-    hero_sub_1: 'Commerce with ',
-    hero_sub_2: 'systems.',
-    hero_bio: 'Digital Marketing Supervisor managing 15 Shopee, TikTok Shop & Lazada stores (Rp2–5B/mo) while building web BI dashboards (demo.kanzaindonesia.my.id), pricing/COGS formulas, warehouse scan workflows, and Canva + AI storefronts.',
+    hero_sub_1: 'Running stores with ',
+    hero_sub_2: 'data & systems.',
+    hero_bio: 'I currently work as a Digital Marketing Supervisor overseeing 15 active stores across Shopee, TikTok Shop, and Lazada with Rp2 to Rp5 billion in monthly gross sales. Beyond daily commercial targets, I streamline operations through financial spreadsheet formulas, warehouse workflows, Canva storefront visuals, and an internal web dashboard (demo.kanzaindonesia.my.id) built with AI assistance.',
     cta_demo: 'Open Kanza Demo',
     cta_cv: 'Save CV',
-    h_exp: 'Experiences',
+    h_exp: 'Work Experience',
     h_edu: 'Education',
-    h_apt: 'Aptitudes',
+    h_apt: 'Core Skills',
     h_lab: 'Web Lab',
-    ch1_eye: '01 / Selected Systems',
-    ch1_t1: 'Dashboard, Formula & ',
-    ch1_t2: 'Warehouse Ops.',
+    ch1_eye: '01 / Systems & Tools',
+    ch1_t1: 'Dashboard, Formulas & ',
+    ch1_t2: 'Warehouse Flow.',
     gal_eye: '.03 / Storefront Visuals',
-    gal_t1: 'A collection of ',
-    gal_t2: 'etalase & banners.',
-    note_t1: 'Behind every metric, there’s a ',
-    note_t2: 'curious',
-    note_t3: ' builder.',
-    note_desc: 'My Computer Engineering background pushes me to treat e-commerce not just as daily selling—but as a measurable, automated system from storefront click to warehouse barcode scan.',
+    gal_t1: 'Selected ',
+    gal_t2: 'etalase & promos.',
+    note_t1: 'Behind every sales number, there is a ',
+    note_t2: 'clear',
+    note_t3: ' workflow.',
+    note_desc: 'My Computer Engineering background taught me to approach daily operations systematically. In e-commerce, I apply that mindset to keep everything measurable, from storefront presentation and clear financial formulas to barcode order checks in the warehouse.',
     cta_cv2: 'Download / Print CV',
-    cta_b_1: 'Have something in mind?',
-    cta_b_2: 'Let’s build something.'
+    cta_b_1: 'Looking to collaborate or hire?',
+    cta_b_2: 'Let’s talk further.'
   };
 
   // Snapshot Indonesian originals (HTML preserved for links)
@@ -38,7 +38,7 @@
     ID_MAP[el.dataset.i18n] = el.innerHTML;
   });
 
-  // Theme (Default: Stitch Warm Cream Paper Light Mode!)
+  // Theme (Default: Stitch Warm Cream Paper Light Mode)
   let theme = localStorage.getItem('alka_zine_theme') || 'light';
   function applyTheme(t) {
     theme = t;
@@ -180,7 +180,7 @@
       const txt = document.getElementById(btn.dataset.copy)?.textContent || '';
       navigator.clipboard?.writeText(txt);
       const old = btn.textContent;
-      btn.textContent = 'Copied!';
+      btn.textContent = 'Tersalin!';
       setTimeout(() => { btn.textContent = old; }, 1200);
     });
   });
