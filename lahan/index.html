@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Music Zine Library | Alka Spotify Picks</title>
+  <title>Music Zone | Alka Febrianto</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="shortcut icon" href="../AlkaFei.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,9 +73,9 @@
 
     <section>
       <span class="eyebrow">Web Lab .03 / Spotify Collection</span>
-      <h1 class="chapter-title" style="font-size:clamp(30px,4.5vw,48px);margin:4px 0 8px;">Alka’s <em>Music Zine.</em></h1>
+      <h1 class="chapter-title" style="font-size:clamp(30px,4.5vw,48px);margin:4px 0 8px;">Alka’s <em>Music Zone.</em></h1>
       <p style="margin:0;max-width:720px;color:var(--muted);">
-        Kumpulan 45 lagu pilihan dari playlist Spotify pribadi saya (<code>twes</code>, <code>a7x</code>, <code>indog</code>, dan <code>kar</code>) yang dikelompokkan berdasarkan artis. Klik lagu mana saja untuk langsung memutar lewat Spotify Player.
+        Kumpulan 45 lagu pilihan dari playlist Spotify pribadi saya yang dikelompokkan berdasarkan artis, lengkap dengan info album dan statistik pendengar bulanan Spotify. Klik lagu mana saja untuk langsung memutar.
       </p>
     </section>
 
@@ -82,7 +83,7 @@
       <!-- Sticky Left Player -->
       <aside class="zine-card player-sticky">
         <div>
-          <span class="eyebrow" id="npPlaylist">Playlist: twes</span>
+          <span class="eyebrow" id="npAlbum">Album: —</span>
           <h2 id="npTitle" style="margin:3px 0 2px;font-size:18px;">Pilih Lagu</h2>
           <p id="npArtist" style="margin:0;font-size:13px;color:var(--muted);">—</p>
         </div>
@@ -104,7 +105,7 @@
         <div class="mini-metrics" style="margin-top:4px;">
           <div class="mini-stat"><small>Total Lagu</small><strong id="statTracks">45</strong></div>
           <div class="mini-stat"><small>Artis</small><strong id="statArtists">14</strong></div>
-          <div class="mini-stat"><small>Playlist</small><strong>4</strong></div>
+          <div class="mini-stat"><small>Pendengar/Bln</small><strong id="statListeners">—</strong></div>
         </div>
       </aside>
 
@@ -112,7 +113,7 @@
       <div class="zine-card">
         <div class="filter-toolbar">
           <div class="z-field">
-            <label for="searchInput">Cari Judul Lagu atau Artis</label>
+            <label for="searchInput">Cari Judul Lagu, Album, atau Artis</label>
             <input type="text" id="searchInput" placeholder="Ketik misal: TWICE, Avenged Sevenfold, NonaRia...">
           </div>
           <div class="tab-strip" id="artistChips" style="margin:0;"></div>
