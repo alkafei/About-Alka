@@ -1,156 +1,143 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalkulator Regresi Linear (OLS &amp; Ketidakpastian) — Alka Febrianto</title>
-  <meta name="description" content="Kalkulator Regresi Linear OLS lengkap dengan persamaan Y = a + bX, korelasi Pearson (r), R², Standard Error, pelaporan ketidakpastian (b ± Δb), tingkat ketelitian, prediksi nilai, dan grafik scatter interaktif.">
+  <title>Regresi Linear (OLS) — Alka Lab</title>
   <link rel="shortcut icon" href="../AlkaFei.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600..900;1,600..900&family=Poppins:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="../" class="back-link">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>Kembali ke Portofolio Alka</span>
-        <span class="badge">/regresi</span>
-      </a>
-      <div class="nav-right">
-        <a href="../deadblock/" class="icon-btn"><i class="fa-solid fa-microchip"></i><span>Banker's Algorithm</span></a>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-sun" id="themeIcon"></i></button>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-wrap">
+        <a href="../" class="brand-logo">ALKA.</a>
+        <span class="brand-tag">/regresi</span>
       </div>
-    </div>
-  </header>
+      <nav class="nav-links" id="navLinks">
+        <a href="../">Home</a>
+        <a href="./" class="active">Regresi</a>
+        <a href="../deadblock/">Deadblock</a>
+        <a href="../lahan/">Music</a>
+        <a href="../gmail/">Gmail</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
 
-  <main class="container">
-    <div class="page-head">
-      <span class="eyebrow">Statistics &amp; Forecasting • Ordinary Least Squares (OLS)</span>
-      <h1>Kalkulator Regresi Linear &amp; Analisis Ketidakpastian</h1>
-      <p class="lead">Hitung persamaan garis regresi <strong>Ŷ = a + bX</strong>, koefisien korelasi (<code>r</code>), determinasi (<code>R²</code>), pelaporan ketidakpastian ilmiah (<code>b ± Δb</code>), tingkat ketelitian, prediksi instan, dan grafik scatter interaktif.</p>
-    </div>
-
-    <!-- Penjelasan Arti Regresi Linear -->
-    <section class="concept-grid">
-      <article class="card">
-        <h2><i class="fa-solid fa-circle-info"></i> Apa itu Regresi Linear?</h2>
-        <p><strong>Regresi Linear</strong> adalah metode statistik untuk mencari pola hubungan garis lurus terbaik antara variabel bebas (<strong>X</strong>, penyebab/input — contoh: <em>budget iklan</em> atau <em>beban eksperimen</em>) terhadap variabel terikat (<strong>Y</strong>, hasil/output — contoh: <em>omzet penjualan</em> atau <em>panjang pegas</em>).</p>
-        <p>Dengan metode <strong>Ordinary Least Squares (OLS)</strong>, sistem menemukan persamaan <code>Ŷ = a + bX</code> yang menghasilkan total kuadrat selisih error (<em>residual</em>) paling kecil, sehingga bisa dipakai untuk <strong>prediksi (forecasting)</strong> maupun analisis akurasi data praktikum.</p>
-      </article>
-
-      <article class="card">
-        <h2><i class="fa-solid fa-square-root-variable"></i> Makna Parameter Utama</h2>
-        <div class="param-list">
-          <div class="param-item"><strong>a (Intercept):</strong> Nilai dasar Y ketika X = 0.</div>
-          <div class="param-item"><strong>b (Slope):</strong> Perubahan rata-rata Y tiap naik 1 unit X.</div>
-          <div class="param-item"><strong>r (Pearson):</strong> Arah &amp; kekuatan hubungan (−1 s/d +1).</div>
-          <div class="param-item"><strong>R² &amp; TK:</strong> Persentase kecocokan model &amp; ketelitian gradien.</div>
-        </div>
-      </article>
+    <section>
+      <span class="eyebrow">Web Lab .01 / Statistics &amp; Forecasting</span>
+      <h1 class="chapter-title" style="font-size:clamp(30px,4.5vw,48px);margin:4px 0 8px;">Regresi Linear <em>&amp; Ketidakpastian.</em></h1>
+      <p style="margin:0;max-width:740px;color:var(--muted);">
+        <strong>Apa itu Regresi Linear?</strong> Metode statistik (<em>Ordinary Least Squares</em>) untuk menemukan persamaan garis lurus terbaik <code>Ŷ = a + bX</code> yang memetakan pengaruh input (<code>X</code>) terhadap hasil (<code>Y</code>) dengan error terkecil—cocok untuk prediksi omzet maupun laporan praktikum.
+      </p>
+      <div class="focus-row" style="margin-top:12px;">
+        <span class="pill-chip">a = Intercept (dasar Y)</span>
+        <span class="pill-chip">b = Slope (laju ubah)</span>
+        <span class="pill-chip">r = Korelasi (−1..+1)</span>
+        <span class="pill-chip">R² &amp; TK = Akurasi</span>
+      </div>
     </section>
 
-    <!-- Main Interactive Workspace -->
-    <div class="workspace-grid">
-      <!-- Left: Input Data -->
-      <div class="card">
-        <h3><i class="fa-solid fa-table"></i> Input Data (X, Y)</h3>
-        <div class="btn-row">
-          <button class="btn btn-secondary" data-preset="ads"><i class="fa-solid fa-bullhorn"></i> Iklan vs Omzet</button>
-          <button class="btn btn-secondary" data-preset="physics"><i class="fa-solid fa-flask"></i> Praktikum Pegas</button>
-          <button class="btn btn-secondary" data-preset="price"><i class="fa-solid fa-tags"></i> Harga vs Qty</button>
+    <section class="systems-two-col">
+      <!-- Left: Data Input -->
+      <div class="zine-card">
+        <div class="section-heading">
+          <svg class="star4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <h2>Data (X, Y)</h2>
         </div>
 
-        <div class="data-table-wrap">
-          <table class="in-table">
+        <div class="tab-strip">
+          <button type="button" class="pill-chip active" data-preset="ads">Iklan vs Omzet</button>
+          <button type="button" class="pill-chip" data-preset="physics">Pegas Fisika</button>
+          <button type="button" class="pill-chip" data-preset="price">Harga vs Qty</button>
+        </div>
+
+        <div class="table-scroll" style="max-height:300px;">
+          <table class="zine-table reg-in-table">
             <thead>
-              <tr><th style="width:44px;">No</th><th>Nilai X</th><th>Nilai Y</th><th style="width:42px;"></th></tr>
+              <tr><th style="width:42px;text-align:center;">#</th><th style="text-align:center;">Nilai X</th><th style="text-align:center;">Nilai Y</th><th style="width:40px;"></th></tr>
             </thead>
             <tbody id="inputTbody"></tbody>
           </table>
         </div>
 
-        <div class="btn-row" style="margin-top:12px;margin-bottom:0;">
-          <button class="btn btn-primary" id="btnAddRow"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
-          <button class="btn btn-danger" id="btnReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <button type="button" class="pill-btn sm primary" id="btnAddRow"><i class="fa-solid fa-plus"></i> Baris</button>
+          <button type="button" class="pill-btn sm" id="btnReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
         </div>
 
-        <div class="paste-box">
-          <label for="pasteInput" style="display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px;">
-            Tempel Data Massal dari Excel / Google Sheets (format: <code>X, Y</code> per baris):
-          </label>
-          <textarea id="pasteInput" placeholder="2, 18&#10;4, 31&#10;6, 45"></textarea>
-          <button class="btn btn-secondary" id="btnParsePaste" style="margin-top:8px;"><i class="fa-solid fa-file-import"></i> Impor Data Tempel</button>
+        <div class="z-field" style="margin-top:14px;">
+          <label for="pasteInput">Tempel dari Excel / Sheets (X, Y per baris)</label>
+          <textarea id="pasteInput" rows="2" placeholder="2, 18&#10;4, 31"></textarea>
         </div>
+        <button type="button" class="pill-chip" id="btnParsePaste" style="margin-top:8px;">Impor Data Tempel</button>
       </div>
 
       <!-- Right: Equation, KPIs, Chart & Predictor -->
-      <div class="card">
-        <div class="eq-banner">
+      <div class="zine-card">
+        <div class="eq-zine">
           <div>
-            <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Persamaan Regresi Linear (OLS)</div>
+            <span class="eyebrow" style="color:rgba(255,255,255,0.85);">Persamaan OLS</span>
             <div class="eq-main" id="eqMain">Ŷ = a + bX</div>
           </div>
-          <div class="eq-sub" id="eqSub">Menghitung...</div>
+          <div class="mono" style="font-size:11.5px;" id="eqSub">Menghitung...</div>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-box"><small>Slope (b)</small><strong id="kpiSlope">—</strong></div>
-          <div class="kpi-box"><small>Intercept (a)</small><strong id="kpiIntercept">—</strong></div>
-          <div class="kpi-box"><small>Korelasi Pearson (r)</small><strong id="kpiR">—</strong></div>
-          <div class="kpi-box"><small>Determinasi (R²)</small><strong id="kpiR2">—</strong></div>
-          <div class="kpi-box"><small>Pelaporan (b ± Δb)</small><strong id="kpiReport">—</strong></div>
-          <div class="kpi-box"><small>Tingkat Ketelitian (TK)</small><strong id="kpiTK">—</strong></div>
+        <div class="mini-metrics" style="margin-top:12px;">
+          <div class="mini-stat"><small>Slope (b)</small><strong id="kpiSlope">—</strong></div>
+          <div class="mini-stat"><small>Intercept (a)</small><strong id="kpiIntercept">—</strong></div>
+          <div class="mini-stat"><small>Pearson (r)</small><strong id="kpiR">—</strong></div>
+          <div class="mini-stat"><small>Determinasi (R²)</small><strong id="kpiR2">—</strong></div>
+          <div class="mini-stat"><small>b ± Δb</small><strong id="kpiReport">—</strong></div>
+          <div class="mini-stat"><small>Ketelitian (TK)</small><strong id="kpiTK">—</strong></div>
         </div>
 
-        <div class="canvas-wrap">
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">
-            <span><strong>Scatter Plot &amp; Garis Regresi</strong></span>
-            <span>● Data &nbsp; — Garis Ŷ &nbsp; --- Residual</span>
+        <div class="chart-frame">
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-bottom:4px;">
+            <span>SCATTER &amp; GARIS Ŷ</span>
+            <span>● Data &nbsp; — Garis &nbsp; --- Error</span>
           </div>
           <canvas id="regChart"></canvas>
         </div>
 
-        <div class="predict-bar">
-          <label for="predX" style="font-size:13px;font-weight:600;">Prediksi Cepat — jika X =</label>
+        <div class="predict-row">
+          <label for="predX" class="mono" style="font-size:12px;font-weight:600;">PREDIKSI X =</label>
           <input type="number" step="any" id="predX" value="15">
-          <span class="predict-out" id="predOut">Ŷ = —</span>
+          <span class="mono" id="predOut" style="font-weight:700;color:var(--primary);font-size:13.5px;">Ŷ = —</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Step-by-Step Breakdown & Work Table -->
-    <section class="card">
-      <h3><i class="fa-solid fa-calculator"></i> Tabel Kerja &amp; Rincian Langkah Perhitungan</h3>
-      <div class="work-table-wrap">
-        <table class="work-table">
+    <!-- Work Table & Formula Steps -->
+    <section class="zine-card">
+      <div class="section-heading">
+        <svg class="star4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <h2>Tabel Kerja &amp; Langkah Rumus</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="zine-table work-num">
           <thead>
-            <tr>
-              <th>No</th>
-              <th>X<sub>i</sub></th>
-              <th>Y<sub>i</sub></th>
-              <th>X<sub>i</sub><sup>2</sup></th>
-              <th>Y<sub>i</sub><sup>2</sup></th>
-              <th>X<sub>i</sub>Y<sub>i</sub></th>
-              <th>Ŷ<sub>i</sub> (Prediksi)</th>
-              <th>Residual (e<sub>i</sub>)</th>
-            </tr>
+            <tr><th>#</th><th>X<sub>i</sub></th><th>Y<sub>i</sub></th><th>X<sub>i</sub>²</th><th>Y<sub>i</sub>²</th><th>X<sub>i</sub>Y<sub>i</sub></th><th>Ŷ<sub>i</sub></th><th>Error e<sub>i</sub></th></tr>
           </thead>
           <tbody id="workTbody"></tbody>
         </table>
       </div>
-
-      <div class="formula-grid" id="formulaSteps"></div>
+      <div class="systems-two-col" id="formulaSteps" style="margin-top:14px;gap:12px;"></div>
     </section>
-  </main>
 
-  <footer>
-    Kalkulator Regresi Linear — bagian dari <a href="../" style="color:var(--accent);text-decoration:underline;">alka.vercel.app</a>
-  </footer>
-
+    <footer class="site-footer">
+      <a href="../">← Kembali ke Alka.</a>
+      <span>© Alka Febrianto 2026</span>
+    </footer>
+  </div>
   <script src="proses.js"></script>
 </body>
 </html>

@@ -1,43 +1,112 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <title>Alka: Music Player</title>
-  <link rel="shortcut icon" href="https://alka.now.sh/AlkaFei.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
-<link rel='stylesheet' href='https://cdn.plyr.io/3.5.6/plyr.css'><link rel="stylesheet" href="https://alka.vercel.app/lahan/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prefixfree/1.0.7/prefixfree.min.js"></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Zine Player — Alka Lab</title>
+  <link rel="shortcut icon" href="../AlkaFei.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600..900;1,600..900&family=Poppins:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .player-grid { display:grid; grid-template-columns: 5fr 7fr; gap:24px; align-items:start; }
+    .vinyl-box {
+      display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .vinyl-disc {
+      width:180px; height:180px; border-radius:50%;
+      background: radial-gradient(circle at center, var(--yellow) 0 22%, var(--ink) 23% 25%, #24241e 26% 62%, #1c1c16 63% 100%);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      display:grid; place-items:center;
+    }
+    .vinyl-disc.spinning { animation: spinVinyl 6s linear infinite; }
+    .vinyl-hole { width:18px; height:18px; border-radius:50%; background:var(--bg); border:2px solid var(--ink); }
+    @keyframes spinVinyl { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    .seek-wrap { width:100%; display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:11px; }
+    .seek-wrap input[type=range] { flex:1; accent-color: var(--primary-c); cursor:pointer; }
+    .transport { display:flex; align-items:center; justify-content:center; gap:10px; }
+    .track-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+    .track-item {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:10px 14px; border:1.5px solid var(--ink); border-radius:4px;
+      background:var(--surface); cursor:pointer;
+      transition: transform 120ms ease-out, background-color 120ms ease-out;
+    }
+    .track-item:hover { background:var(--surface-low); transform:translate(1px,1px); }
+    .track-item.active { background:var(--yellow); color:#1C1C16; box-shadow:3px 3px 0 var(--ink); font-weight:600; }
+    .t-num { font-family:var(--font-mono); font-size:11.5px; opacity:0.75; width:24px; }
+    .t-name { flex:1; font-size:13.5px; }
+    .t-len { font-family:var(--font-mono); font-size:11.5px; }
+    @media (max-width:840px) { .player-grid { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
-<!-- partial:index.partial.html -->
-<div class="container">
-    <div class="column add-bottom">
-        <div id="mainwrap">
-            <div id="nowPlay">
-                <span id="npAction">Paused...</span><span id="npTitle"></span>
-            </div>
-            <div id="audiowrap">
-                <div id="audio0">
-                    <audio id="audio1" preload controls>Your browser does not support HTML5 Audio! 😢</audio>
-                </div>
-                <div id="tracks">
-                    <a id="btnPrev">&vltri;</a><a id="btnNext">&vrtri;</a>
-                </div>
-            </div>
-            <div id="plwrap">
-                <ul id="plList"></ul>
-            </div>
-        </div>
-    </div>
-    <div class="column add-bottom center">
-        <p>Homepage: <a href="https://alka.vervel.app">Alka Ae</a></p>
-    </div>
-</div>
-<!-- partial -->
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js'></script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/html5media/1.1.8/html5media.min.js'></script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/plyr/3.5.6/plyr.min.js'></script><script  src="https://alka.vercel.app/lahan/script.js"></script>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-wrap">
+        <a href="../" class="brand-logo">ALKA.</a>
+        <span class="brand-tag">/lahan</span>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="../">Home</a>
+        <a href="../regresi/">Regresi</a>
+        <a href="../deadblock/">Deadblock</a>
+        <a href="./" class="active">Music</a>
+        <a href="../gmail/">Gmail</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
 
+    <section>
+      <span class="eyebrow">Web Lab .03 / Audio Experiment</span>
+      <h1 class="chapter-title" style="font-size:clamp(30px,4.5vw,48px);margin:4px 0 8px;">Vinyl &amp; Zine <em>Music Player.</em></h1>
+      <p style="margin:0;max-width:680px;color:var(--muted);">Pemutar playlist web ringan berbasis HTML5 Audio API tanpa dependensi eksternal—arsip lagu favorit saat ngoding &amp; ngatur campaign.</p>
+    </section>
+
+    <section class="player-grid">
+      <div class="zine-card vinyl-box">
+        <div class="vinyl-disc" id="vinylDisc"><div class="vinyl-hole"></div></div>
+        <div>
+          <span class="eyebrow" id="npStatus">Paused</span>
+          <h2 id="npTitle" style="margin:4px 0 0;font-size:17px;">Pilih Lagu</h2>
+        </div>
+
+        <div class="seek-wrap">
+          <span id="curTime">0:00</span>
+          <input type="range" id="seekBar" min="0" max="100" value="0">
+          <span id="durTime">0:00</span>
+        </div>
+
+        <div class="transport">
+          <button type="button" class="pill-btn sm" id="btnPrev" aria-label="Previous"><i class="fa-solid fa-backward-step"></i></button>
+          <button type="button" class="pill-btn primary" id="btnPlay"><i class="fa-solid fa-play" id="playIcon"></i> <span id="playText">Play</span></button>
+          <button type="button" class="pill-btn sm" id="btnNext" aria-label="Next"><i class="fa-solid fa-forward-step"></i></button>
+        </div>
+
+        <audio id="audioEl" preload="metadata"></audio>
+      </div>
+
+      <div class="zine-card">
+        <div class="section-heading">
+          <svg class="star4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <h2>Playlist (8 Tracks)</h2>
+        </div>
+        <ul class="track-list" id="trackList"></ul>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <a href="../">← Kembali ke Alka.</a>
+      <span>© Alka Febrianto 2026</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>

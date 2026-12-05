@@ -1,342 +1,224 @@
-// js/app.js — Interactive Portfolio Engine for Alka Febrianto
+// js/app.js — Alka Studio Editorial Collage & Zine Portfolio Logic
 (function () {
   'use strict';
 
-  const I18N = {
-    en: {
-      nav_pillars: '5 Pillars',
-      nav_kanza: 'Kanza ERP',
-      nav_sim: 'Formula Lab',
-      nav_gallery: 'Storefront Visuals',
-      nav_resume: 'Career & CV',
-      nav_contact: 'Contact',
-      hero_badge: 'Digital Marketing & E-Commerce Supervisor • Kediri / Remote',
-      hero_title_1: 'Scaling ',
-      hero_title_hi1: '15 Marketplace Stores',
-      hero_title_2: ' Backed by ',
-      hero_title_hi2: 'Analytics & Warehouse Systems.',
-      hero_lead: 'Managing Rp2–5B monthly gross revenue across Shopee, TikTok Shop, and Lazada—while engineering web BI dashboards (demo.kanzaindonesia.my.id — public demo with dummy data), multi-layer margin formulas, barcode warehouse workflows, and high-converting Canva + AI storefronts.',
-      cta_explore: 'Explore Systems & Work',
-      cta_kanza: 'Open Kanza Demo',
-      cta_print: 'Print / Save CV',
-      cmd_role: 'Supervisor Digital Marketing • S.T. Computer Eng.',
-      kpi_1_lbl: 'Active Stores Managed',
-      kpi_2_lbl: 'Monthly Gross Revenue',
-      kpi_3_lbl: 'Live ERP Access Roles',
-      kpi_4_lbl: 'Staff → Supervisor Growth',
-      store_dist: 'Multi-Platform Store Distribution',
-      live_erp_lbl: 'Live Demo (Dummy Data): demo.kanzaindonesia.my.id',
-      pillars_eye: '01 / Core Capabilities',
-      pillars_title: 'End-to-End Commercial & Technical Execution',
-      pillars_desc: 'Combining front-line marketplace revenue leadership with computer engineering systems thinking.',
-      p1_title: 'Multi-Store Marketplace Leadership (15 Accounts)',
-      p1_desc: 'Directing daily operations, pricing guardrails, twin-date/payday campaigns, Golden Hour live streaming (20+ hrs/wk), SEO catalog optimization, CS SOPs, and affiliate/KOL communities across 7 Shopee, 7 TikTok Shop, and 1 Lazada store.',
-      p2_title: 'Web BI Dashboard (demo.kanzaindonesia.my.id)',
-      p2_desc: 'Built Kanza Workspace on Next.js & Cloudflare D1: multi-store order analytics, buyer geography, net profit projection, creator PDF report cards, and 5-role PIN authentication.',
-      p3_title: 'Warehouse Flow & Barcode Resi Validation',
-      p3_desc: 'Designed active/passive stock ledgers, camera/barcode shipping label verification to prevent wrong dispatches, batch tracking, and return (aftersales) reconciliation.',
-      p4_title: 'Financial Rekap, COGS & Pricing Formulas',
-      p4_desc: 'Engineered automated Google Sheets & Excel models: auto-updating Master HPP, layered platform fees (~18.5%), Gross vs Net Profit, settlement audits, and live ROAS guardrails.',
-      p5_title: 'Storefront Visuals & Promo Banners (Canva + AI)',
-      p5_desc: 'Rapid conversion-focused visual execution using Canva & AI product photography: hero SKU covers, bundle hooks (2+1 / 3+1), BPOM & Lab SIG trust badges, and cross-channel banners.',
-      kanza_eye: '02 / Flagship System',
-      kanza_title: 'Kanza Workspace — E-Commerce Analytics & Warehouse ERP',
-      kanza_desc: 'Portfolio demo environment powered by dummy data (demo.kanzaindonesia.my.id), showcasing multi-store marketplace analytics, financial net projections, creator performance, and barcode warehouse validation.',
-      ktab_1: 'Order & Nett Analytics',
-      ktab_2: 'Warehouse & Barcode Scan',
-      ktab_3: 'Creator & Affiliate BI',
-      ktab_4: 'Edge D1 Architecture',
-      sim_eye: '03 / Interactive Workbench',
-      sim_title: 'Live Marketplace Margin & Warehouse Stock Simulator',
-      sim_desc: 'Test the exact pricing fee structure and warehouse stock reconciliation formulas used in daily operations.',
-      sim_btn_margin: 'Marketplace Pricing & ROAS Formula',
-      sim_btn_wh: 'Warehouse Stock Reconciliation',
-      gal_eye: '04 / Storefront & Creative Execution',
-      gal_title: 'Marketplace Etalase, Campaign Banners & Canva + AI Visuals',
-      gal_desc: 'Selected real-world product covers, promotional bundles, packaging labels, and AI-assisted studio renders crafted for skincare & bodycare brands.',
-      f_all: 'All Works',
-      f_etalase: 'Storefront & Bundles',
-      f_banner: 'Campaign & Social',
-      f_ai: 'Label & AI Studio',
-      res_eye: '05 / Track Record & Credentials',
-      res_title: 'Work Experience, Education & Certifications',
-      res_desc: 'Grounded in Computer Engineering (Telkom University) and proven in high-volume e-commerce operations.',
-      lab_eye: '06 / Engineering Mini-Lab',
-      lab_title: 'Standalone Web Calculators & Utilities',
-      contact_title: 'Ready to Scale Stores & Streamline Operations?',
-      contact_desc: 'Open for Digital Marketing Supervisor, E-Commerce Operations Lead, or Custom Dashboard & Spreadsheet System engagements.'
-    }
+  const EN = {
+    nav_about: 'About',
+    nav_work: 'Systems',
+    nav_visuals: 'Visuals',
+    nav_contact: 'Contact',
+    hero_hi: 'Hello, I’m',
+    hero_sub_1: 'Commerce with ',
+    hero_sub_2: 'systems.',
+    hero_bio: 'Digital Marketing Supervisor managing 15 Shopee, TikTok Shop & Lazada stores (Rp2–5B/mo) while building web BI dashboards (demo.kanzaindonesia.my.id), pricing/COGS formulas, warehouse scan workflows, and Canva + AI storefronts.',
+    cta_demo: 'Open Kanza Demo',
+    cta_cv: 'Save CV',
+    h_exp: 'Experiences',
+    h_edu: 'Education',
+    h_apt: 'Aptitudes',
+    h_lab: 'Web Lab',
+    ch1_eye: '01 / Selected Systems',
+    ch1_t1: 'Dashboard, Formula & ',
+    ch1_t2: 'Warehouse Ops.',
+    gal_eye: '.03 / Storefront Visuals',
+    gal_t1: 'A collection of ',
+    gal_t2: 'etalase & banners.',
+    note_t1: 'Behind every metric, there’s a ',
+    note_t2: 'curious',
+    note_t3: ' builder.',
+    note_desc: 'My Computer Engineering background pushes me to treat e-commerce not just as daily selling—but as a measurable, automated system from storefront click to warehouse barcode scan.',
+    cta_cv2: 'Download / Print CV',
+    cta_b_1: 'Have something in mind?',
+    cta_b_2: 'Let’s build something.'
   };
 
-  // Store original Indonesian strings on boot
-  const idSnapshot = {};
+  // Snapshot Indonesian originals (HTML preserved for links)
+  const ID_MAP = {};
   document.querySelectorAll('[data-i18n]').forEach((el) => {
-    idSnapshot[el.getAttribute('data-i18n')] = el.textContent;
+    ID_MAP[el.dataset.i18n] = el.innerHTML;
   });
 
-  let currentLang = localStorage.getItem('alka_lang') || 'id';
-  let currentTheme = localStorage.getItem('alka_theme') || 'dark';
-
-  function applyTheme(theme) {
-    currentTheme = theme;
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('alka_theme', theme);
-    const icon = document.getElementById('themeIcon');
-    if (icon) {
-      icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    }
+  // Theme (Default: Stitch Warm Cream Paper Light Mode!)
+  let theme = localStorage.getItem('alka_zine_theme') || 'light';
+  function applyTheme(t) {
+    theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('alka_zine_theme', t);
+    const ico = document.getElementById('themeIcon');
+    if (ico) ico.className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
   }
-
-  function applyLang(lang) {
-    currentLang = lang;
-    localStorage.setItem('alka_lang', lang);
-    document.documentElement.setAttribute('lang', lang);
-    const btn = document.getElementById('langToggle');
-    if (btn) btn.textContent = lang === 'id' ? 'EN' : 'ID';
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (lang === 'en' && I18N.en[key]) {
-        el.textContent = I18N.en[key];
-      } else if (idSnapshot[key]) {
-        el.textContent = idSnapshot[key];
-      }
-    });
-  }
-
-  applyTheme(currentTheme);
-  applyLang(currentLang);
+  applyTheme(theme);
 
   document.getElementById('themeToggle')?.addEventListener('click', () => {
-    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    applyTheme(theme === 'light' ? 'dark' : 'light');
   });
 
-  document.getElementById('langToggle')?.addEventListener('click', () => {
-    applyLang(currentLang === 'id' ? 'en' : 'id');
-  });
+  // Language Switcher
+  let lang = localStorage.getItem('alka_lang') || 'id';
+  function applyLang(l) {
+    lang = l;
+    localStorage.setItem('alka_lang', l);
+    document.documentElement.lang = l;
+    const btn = document.getElementById('langToggle');
+    if (btn) btn.textContent = l === 'id' ? 'EN' : 'ID';
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const k = el.dataset.i18n;
+      if (l === 'en' && EN[k]) el.textContent = EN[k];
+      else if (ID_MAP[k]) el.innerHTML = ID_MAP[k];
+    });
+  }
+  applyLang(lang);
+  document.getElementById('langToggle')?.addEventListener('click', () => applyLang(lang === 'id' ? 'en' : 'id'));
 
   // Mobile Menu
-  const menuBtn = document.getElementById('mobileMenuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn?.addEventListener('click', () => {
-    navLinks?.classList.toggle('open');
-  });
-  navLinks?.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => navLinks.classList.remove('open'));
-  });
+  const nav = document.getElementById('navLinks');
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => nav?.classList.toggle('open'));
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
 
-  // Kanza Workspace Tabs
-  const kTabs = document.querySelectorAll('.kanza-tab');
-  const kPanels = document.querySelectorAll('.kanza-panel');
-  kTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.getAttribute('data-tab');
-      kTabs.forEach((t) => t.classList.remove('active'));
-      kPanels.forEach((p) => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById(target)?.classList.add('active');
+  // Kanza Tabs
+  const kBtns = document.querySelectorAll('[data-ktab]');
+  kBtns.forEach((b) => b.addEventListener('click', () => {
+    kBtns.forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    ['k-bi', 'k-wh', 'k-cr', 'k-ar'].forEach((id) => {
+      document.getElementById(id)?.classList.toggle('active', id === b.dataset.ktab);
     });
-  });
+  }));
 
   // Simulator Mode Switcher
-  const simBtns = document.querySelectorAll('.sim-mode-btn');
-  const simPanels = document.querySelectorAll('.sim-panel');
-  simBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-sim');
-      simBtns.forEach((b) => b.classList.remove('active'));
-      simPanels.forEach((p) => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(target)?.classList.add('active');
+  const sBtns = document.querySelectorAll('[data-sim]');
+  sBtns.forEach((b) => b.addEventListener('click', () => {
+    sBtns.forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    ['sim-mp', 'sim-wh'].forEach((id) => {
+      document.getElementById(id)?.classList.toggle('active', id === b.dataset.sim);
     });
-  });
+  }));
 
-  // Format IDR helper
-  function fmtIDR(n) {
-    const sign = n < 0 ? '-' : '';
-    return sign + 'Rp' + Math.round(Math.abs(n)).toLocaleString('id-ID');
-  }
+  const fmtIDR = (n) => (n < 0 ? '-' : '') + 'Rp' + Math.round(Math.abs(n)).toLocaleString('id-ID');
 
-  // Marketplace Pricing & Margin Calculator
-  const mpInputs = {
-    price: document.getElementById('mpPrice'),
-    hpp: document.getElementById('mpHpp'),
-    pack: document.getElementById('mpPack'),
-    feePct: document.getElementById('mpFeePct'),
-    affPct: document.getElementById('mpAffPct'),
-    adsPct: document.getElementById('mpAdsPct')
-  };
-
+  // Pricing Calculator
   const PRESETS = {
-    shopee: { price: 89000, hpp: 24500, pack: 3750, feePct: 18.5, affPct: 10, adsPct: 8 },
-    tiktok: { price: 85000, hpp: 24500, pack: 3500, feePct: 14.5, affPct: 12, adsPct: 10 },
-    lazada: { price: 92000, hpp: 24500, pack: 3750, feePct: 15.0, affPct: 8, adsPct: 7 }
+    shopee: { price: 89000, hpp: 24500, pack: 3750, fee: 18.5, aff: 10, ads: 8 },
+    tiktok: { price: 85000, hpp: 24500, pack: 3500, fee: 14.5, aff: 12, ads: 10 },
+    lazada: { price: 92000, hpp: 24500, pack: 3750, fee: 15.0, aff: 8, ads: 7 }
   };
 
-  function calcMargin() {
-    if (!mpInputs.price) return;
-    const price = parseFloat(mpInputs.price.value) || 0;
-    const hpp = parseFloat(mpInputs.hpp.value) || 0;
-    const pack = parseFloat(mpInputs.pack.value) || 0;
-    const feePct = parseFloat(mpInputs.feePct.value) || 0;
-    const affPct = parseFloat(mpInputs.affPct.value) || 0;
-    const adsPct = parseFloat(mpInputs.adsPct.value) || 0;
+  function calcPricing() {
+    const price = +document.getElementById('mpPrice')?.value || 0;
+    const hpp = +document.getElementById('mpHpp')?.value || 0;
+    const pack = +document.getElementById('mpPack')?.value || 0;
+    const fee = +document.getElementById('mpFeePct')?.value || 0;
+    const aff = +document.getElementById('mpAffPct')?.value || 0;
+    const ads = +document.getElementById('mpAdsPct')?.value || 0;
 
-    const platformCut = price * (feePct / 100);
-    const affCut = price * (affPct / 100);
-    const adsCut = price * (adsPct / 100);
-    const grossProfit = price - hpp - pack;
-    const netProfit = grossProfit - platformCut - affCut - adsCut;
-    const netMarginPct = price > 0 ? (netProfit / price) * 100 : 0;
+    const cut = price * ((fee + aff) / 100);
+    const adsCost = price * (ads / 100);
+    const net = price - hpp - pack - cut - adsCost;
+    const margin = price > 0 ? (net / price) * 100 : 0;
+    const preAds = price - hpp - pack - cut;
+    const roas = preAds > 0 && price > 0 ? (price / preAds).toFixed(2) + 'x' : 'N/A';
 
-    // BEP Margin before Ads (to compute min ROAS = 1 / preAdsMarginRatio)
-    const preAdsProfit = grossProfit - platformCut - affCut;
-    const preAdsRatio = price > 0 ? preAdsProfit / price : 0;
-    const bepRoas = preAdsRatio > 0 ? (1 / preAdsRatio).toFixed(2) + 'x' : 'N/A';
-
-    document.getElementById('outPlatformCut').textContent = fmtIDR(platformCut + affCut);
-    document.getElementById('outGross').textContent = fmtIDR(grossProfit);
+    document.getElementById('outCut').textContent = fmtIDR(cut);
     const netEl = document.getElementById('outNet');
-    netEl.textContent = `${fmtIDR(netProfit)} (${netMarginPct.toFixed(1)}%)`;
-    netEl.style.color = netMarginPct >= 15 ? 'var(--accent)' : (netMarginPct > 0 ? 'var(--amber)' : 'var(--danger)');
-
-    document.getElementById('outBepRoas').textContent = bepRoas;
-
-    const formulaStr = `=C2 - D2 - E2 - (C2 * (${feePct}% + ${affPct}% + ${adsPct}%))  /* Net: ${fmtIDR(netProfit)} | BEP ROAS: ${bepRoas} */`;
-    document.getElementById('mpFormulaCode').textContent = formulaStr;
+    netEl.textContent = `${fmtIDR(net)} (${margin.toFixed(0)}%)`;
+    netEl.style.color = margin >= 15 ? 'var(--ok)' : (margin > 0 ? 'var(--secondary)' : 'var(--danger)');
+    document.getElementById('outRoas').textContent = roas;
+    document.getElementById('mpFormula').textContent = `=C2-D2-E2-(C2*(${fee}%+${aff}%+${ads}%))`;
   }
 
-  Object.values(mpInputs).forEach((inp) => inp?.addEventListener('input', calcMargin));
+  ['mpPrice', 'mpHpp', 'mpPack', 'mpFeePct', 'mpAffPct', 'mpAdsPct'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', calcPricing);
+  });
 
-  document.querySelectorAll('.preset-btn').forEach((btn) => {
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('[data-preset]').forEach((x) => x.classList.remove('active'));
       btn.classList.add('active');
-      const p = PRESETS[btn.getAttribute('data-preset')];
+      const p = PRESETS[btn.dataset.preset];
       if (!p) return;
-      mpInputs.price.value = p.price;
-      mpInputs.hpp.value = p.hpp;
-      mpInputs.pack.value = p.pack;
-      mpInputs.feePct.value = p.feePct;
-      mpInputs.affPct.value = p.affPct;
-      mpInputs.adsPct.value = p.adsPct;
-      calcMargin();
+      document.getElementById('mpPrice').value = p.price;
+      document.getElementById('mpHpp').value = p.hpp;
+      document.getElementById('mpPack').value = p.pack;
+      document.getElementById('mpFeePct').value = p.fee;
+      document.getElementById('mpAffPct').value = p.aff;
+      document.getElementById('mpAdsPct').value = p.ads;
+      calcPricing();
     });
   });
 
-  // Warehouse Reconciliation Calculator
-  const whInputs = {
-    init: document.getElementById('whInit'),
-    inbound: document.getElementById('whInbound'),
-    ret: document.getElementById('whReturn'),
-    dispatch: document.getElementById('whDispatch'),
-    opname: document.getElementById('whOpname')
-  };
+  // Warehouse Calculator
+  function calcWh() {
+    const i = +document.getElementById('whInit')?.value || 0;
+    const inc = +document.getElementById('whIn')?.value || 0;
+    const ret = +document.getElementById('whRet')?.value || 0;
+    const out = +document.getElementById('whOut')?.value || 0;
+    const op = +document.getElementById('whOp')?.value || 0;
 
-  function calcWarehouse() {
-    if (!whInputs.init) return;
-    const init = parseInt(whInputs.init.value, 10) || 0;
-    const inbound = parseInt(whInputs.inbound.value, 10) || 0;
-    const ret = parseInt(whInputs.ret.value, 10) || 0;
-    const dispatch = parseInt(whInputs.dispatch.value, 10) || 0;
-    const opname = parseInt(whInputs.opname.value, 10) || 0;
+    const sys = i + inc + ret - out;
+    const diff = op - sys;
+    const acc = sys > 0 ? Math.max(0, (1 - Math.abs(diff) / sys) * 100) : 100;
 
-    const systemStock = init + inbound + ret - dispatch;
-    const variance = opname - systemStock;
-    const accuracy = systemStock > 0 ? Math.max(0, (1 - Math.abs(variance) / systemStock) * 100) : 100;
-    const returnRate = dispatch > 0 ? (ret / dispatch) * 100 : 0;
-
-    document.getElementById('outSysStock').textContent = `${systemStock.toLocaleString('id-ID')} pcs`;
-    const varEl = document.getElementById('outVariance');
-    varEl.textContent = `${variance > 0 ? '+' : ''}${variance} pcs`;
-    varEl.style.color = variance === 0 ? 'var(--accent)' : 'var(--amber)';
-
-    document.getElementById('outAccuracy').textContent = `${accuracy.toFixed(2)}%`;
-    document.getElementById('outRetRate').textContent = `${returnRate.toFixed(1)}%`;
-    document.getElementById('whFormulaCode').textContent =
-      `=SUM(C2:E2) - F2  /* Stok Sistem: ${systemStock} | Selisih Opname: ${variance} pcs (${accuracy.toFixed(2)}%) */`;
+    document.getElementById('outSys').textContent = sys.toLocaleString('id-ID');
+    const vEl = document.getElementById('outVar');
+    vEl.textContent = `${diff > 0 ? '+' : ''}${diff}`;
+    vEl.style.color = diff === 0 ? 'var(--ok)' : 'var(--danger)';
+    document.getElementById('outAcc').textContent = acc.toFixed(1) + '%';
+    document.getElementById('whFormula').textContent = `=SUM(C2:E2)-F2`;
   }
 
-  Object.values(whInputs).forEach((inp) => inp?.addEventListener('input', calcWarehouse));
+  ['whInit', 'whIn', 'whRet', 'whOut', 'whOp'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', calcWh);
+  });
 
-  calcMargin();
-  calcWarehouse();
+  calcPricing();
+  calcWh();
 
-  // Copy Formula Buttons
-  document.querySelectorAll('.copy-mini-btn').forEach((btn) => {
+  // Copy Formula
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-copy');
-      const txt = document.getElementById(targetId)?.textContent || '';
-      navigator.clipboard?.writeText(txt.split('/*')[0].trim());
-      const prev = btn.textContent;
+      const txt = document.getElementById(btn.dataset.copy)?.textContent || '';
+      navigator.clipboard?.writeText(txt);
+      const old = btn.textContent;
       btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = prev; }, 1400);
+      setTimeout(() => { btn.textContent = old; }, 1200);
     });
   });
 
   // Gallery Filter + Lightbox
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+  const fBtns = document.querySelectorAll('[data-filter]');
+  const cards = document.querySelectorAll('.gal-card');
+  fBtns.forEach((btn) => btn.addEventListener('click', () => {
+    fBtns.forEach((x) => x.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    cards.forEach((c) => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
+  }));
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-filter');
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      galleryItems.forEach((item) => {
-        const itemCat = item.getAttribute('data-category');
-        if (cat === 'all' || itemCat === cat) {
-          item.classList.remove('hidden');
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-    });
-  });
+  const lb = document.getElementById('lightbox');
+  cards.forEach((c) => c.addEventListener('click', () => {
+    const img = c.querySelector('img');
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lbImg').alt = img.alt;
+    document.getElementById('lbCat').textContent = c.querySelector('.gal-cat')?.textContent || '';
+    document.getElementById('lbTitle').textContent = c.querySelector('.gal-title')?.textContent || '';
+    document.getElementById('lbDesc').textContent = c.dataset.detail || '';
+    lb.classList.add('open');
+  }));
 
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lbImg');
-  const lbCat = document.getElementById('lbCat');
-  const lbTitle = document.getElementById('lbTitle');
-  const lbDesc = document.getElementById('lbDesc');
+  const closeLb = () => lb?.classList.remove('open');
+  document.getElementById('lbClose')?.addEventListener('click', closeLb);
+  lb?.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 
-  galleryItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lbCat.textContent = item.querySelector('.gallery-cat')?.textContent || '';
-      lbTitle.textContent = item.querySelector('.gallery-title')?.textContent || '';
-      lbDesc.textContent = item.getAttribute('data-detail') || '';
-      lightbox.classList.add('open');
-    });
-  });
-
-  function closeLightbox() {
-    lightbox?.classList.remove('open');
-  }
-
-  document.getElementById('lbClose')?.addEventListener('click', closeLightbox);
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-
-  // Print CV buttons
-  document.querySelectorAll('.js-print-cv').forEach((btn) => {
-    btn.addEventListener('click', () => window.print());
-  });
-
-  // Copy Email button
-  document.getElementById('copyEmailBtn')?.addEventListener('click', function () {
+  // Print CV & Copy Email
+  document.querySelectorAll('.js-print-cv').forEach((b) => b.addEventListener('click', () => window.print()));
+  document.getElementById('copyEmailBtn')?.addEventListener('click', () => {
     navigator.clipboard?.writeText('alkakeyen@gmail.com');
-    const span = this.querySelector('span');
-    if (span) {
-      const old = span.textContent;
-      span.textContent = 'Email Tersalin!';
-      setTimeout(() => { span.textContent = old; }, 1600);
+    const t = document.getElementById('emailTxt');
+    if (t) {
+      t.textContent = 'Email tersalin!';
+      setTimeout(() => { t.textContent = 'alkakeyen@gmail.com'; }, 1500);
     }
   });
 })();

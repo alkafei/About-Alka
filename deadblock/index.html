@@ -1,703 +1,363 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Banker's Algorithm &amp; Deadlock Simulator — Alka Febrianto</title>
-  <meta name="description" content="Kalkulator interaktif Banker's Algorithm untuk pencegahan Deadlock: hitung matriks Need, Safety Sequence, semua urutan aman, dan simulasi Resource Request lengkap dengan penjelasan konsep.">
+  <title>Banker's Algorithm &amp; Deadlock — Alka Lab</title>
   <link rel="shortcut icon" href="../AlkaFei.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600..900;1,600..900&family=Poppins:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
   <style>
-    :root {
-      --bg: #080b12;
-      --bg-elev: #0e1422;
-      --bg-card: #131b2e;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.3);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --blue: #38bdf8;
-      --amber: #f59e0b;
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
-      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+    .ctrl-bar { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; }
+    .ctrl-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; }
+    .matrices-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .m-tbl { width:100%; border-collapse:collapse; font-family:var(--font-mono); font-size:12px; }
+    .m-tbl th, .m-tbl td { padding:5px 4px; text-align:center; border-bottom:1px solid rgba(143,112,107,0.25); }
+    .m-tbl th { font-size:10.5px; color:var(--muted); }
+    .m-tbl td.pl { text-align:left; font-weight:700; color:var(--secondary); width:36px; }
+    .m-tbl input {
+      width:44px; padding:4px 2px; text-align:center; border:1.5px solid var(--ink);
+      border-radius:4px; background:var(--bg); color:var(--ink); font-family:var(--font-mono); font-size:12px;
     }
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-elev: #ffffff;
-      --bg-card: #ffffff;
-      --border: rgba(15, 23, 42, 0.11);
-      --border-strong: rgba(15, 23, 42, 0.22);
-      --text: #0f172a;
-      --text-muted: #475569;
-      --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.1);
-      --blue: #0284c7;
-      --danger-soft: rgba(239, 68, 68, 0.1);
+    .need-ok { font-weight:700; color:var(--ok); }
+    .need-bad { font-weight:700; color:var(--danger); }
+    .vec-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .vec-item { display:flex; flex-direction:column; align-items:center; gap:3px; font-family:var(--font-mono); font-size:10.5px; color:var(--muted); }
+    .vec-item input {
+      width:52px; padding:6px 4px; text-align:center; border:1.5px solid var(--ink);
+      border-radius:4px; background:var(--bg); color:var(--ink); font-family:var(--font-mono); font-weight:600;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      background-image: radial-gradient(circle at 12% 6%, rgba(16, 185, 129, 0.12), transparent 35%);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+    .state-banner {
+      border:2px solid var(--ink); border-radius:4px; box-shadow:4px 4px 0 var(--ink);
+      padding:16px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
-
-    /* Topbar */
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .back-link {
-      display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px;
-    }
-    .back-link span.badge {
-      padding: 4px 9px; border-radius: 7px; background: var(--accent-soft); color: var(--accent);
-      font-family: var(--font-mono); font-size: 11.5px;
-    }
-    .nav-right { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg-elev); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 7px;
-    }
-    .icon-btn:hover { border-color: var(--border-strong); }
-
-    /* Hero + Concept Box */
-    .page-head { padding: 38px 0 24px; }
-    .eyebrow {
-      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--accent); font-weight: 600;
-    }
-    h1 { margin: 6px 0 10px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.18; letter-spacing: -0.025em; }
-    .lead { color: var(--text-muted); max-width: 780px; margin: 0; font-size: 15.5px; }
-
-    .concept-grid {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-bottom: 26px;
-    }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
-    }
-    .card h2, .card h3 { margin: 0 0 10px; font-size: 17px; display: flex; align-items: center; gap: 9px; }
-    .card h2 i, .card h3 i { color: var(--accent); }
-    .card p { margin: 0 0 10px; color: var(--text-muted); font-size: 14px; }
-    .card p:last-child { margin-bottom: 0; }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-    .pill {
-      font-family: var(--font-mono); font-size: 11.5px; padding: 4px 10px; border-radius: 7px;
-      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text);
-    }
-
-    /* Controls Bar */
-    .controls-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; margin-bottom: 20px;
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
-    }
-    .ctrl-group { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .field select, .field input {
-      height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg-elev); color: var(--text); font-family: var(--font-mono); font-size: 13.5px;
-    }
-    .btn {
-      height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid transparent;
-      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
-    }
-    .btn-primary { background: var(--accent); color: #04130e; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-secondary { background: var(--bg-elev); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover { border-color: var(--border-strong); }
-    .btn-warn { background: rgba(245, 158, 11, 0.16); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
-
-    /* Matrix Grid */
-    .matrices-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px;
-    }
-    .matrix-wrap { overflow-x: auto; }
-    table.m-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; }
-    table.m-table th, table.m-table td {
-      padding: 6px 5px; text-align: center; border-bottom: 1px solid var(--border);
-    }
-    table.m-table th { color: var(--text-muted); font-size: 11.5px; font-weight: 600; }
-    table.m-table td.p-lbl { font-weight: 700; color: var(--blue); text-align: left; padding-left: 4px; width: 44px; }
-    table.m-table input {
-      width: 50px; height: 32px; text-align: center; border-radius: 7px;
-      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
-      font-family: var(--font-mono); font-size: 13px;
-    }
-    table.m-table input:focus { outline: none; border-color: var(--accent); }
-    .need-cell { font-weight: 600; color: var(--accent); }
-    .need-cell.invalid { color: var(--danger); }
-
-    /* Available & Request Row */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
-    .avail-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .avail-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .avail-item span { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
-    .avail-item input {
-      width: 60px; height: 36px; text-align: center; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
-      font-family: var(--font-mono); font-size: 14px; font-weight: 600;
-    }
-
-    /* Output Banner & Step Trace */
-    .status-banner {
-      border-radius: 14px; padding: 18px 22px; margin-bottom: 18px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    }
-    .status-banner.safe { background: var(--accent-soft); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .status-banner.unsafe { background: var(--danger-soft); border: 1px solid rgba(239, 68, 68, 0.35); }
-    .status-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .seq-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
-    .seq-chip {
-      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-      padding: 5px 11px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border-strong);
-    }
-
-    .trace-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .trace-table th, .trace-table td {
-      padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border);
-    }
-    .trace-table th { color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; font-family: var(--font-mono); }
-    .mono { font-family: var(--font-mono); }
-
-    .all-seqs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
-    }
-    .seq-pill {
-      font-family: var(--font-mono); font-size: 12px; padding: 5px 10px;
-      border-radius: 7px; background: var(--bg-elev); border: 1px solid var(--border);
-    }
-
-    .req-result {
-      margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; display: none;
-    }
-    .req-result.show { display: block; }
-    .req-result.ok { background: var(--accent-soft); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .req-result.err { background: var(--danger-soft); border: 1px solid rgba(239, 68, 68, 0.35); }
-
-    footer { padding: 30px 0 42px; text-align: center; color: var(--text-muted); font-size: 13px; }
-
-    @media (max-width: 960px) {
-      .concept-grid, .matrices-grid, .two-col { grid-template-columns: 1fr; }
-    }
+    .state-banner.safe { background:var(--ok-soft); }
+    .state-banner.unsafe { background:var(--danger-soft); }
+    .req-box { margin-top:10px; padding:10px 12px; border:1.5px solid var(--ink); border-radius:4px; font-size:12.5px; display:none; }
+    .req-box.show { display:block; }
+    .req-box.ok { background:var(--ok-soft); }
+    .req-box.err { background:var(--danger-soft); }
+    @media (max-width:960px) { .matrices-3 { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="../" class="back-link">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>Kembali ke Portofolio Alka</span>
-        <span class="badge">/deadblock</span>
-      </a>
-      <div class="nav-right">
-        <a href="../regresi/" class="icon-btn"><i class="fa-solid fa-chart-line"></i><span>Regresi Linear</span></a>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-sun" id="themeIcon"></i></button>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-wrap">
+        <a href="../" class="brand-logo">ALKA.</a>
+        <span class="brand-tag">/deadblock</span>
       </div>
-    </div>
-  </header>
+      <nav class="nav-links" id="navLinks">
+        <a href="../">Home</a>
+        <a href="../regresi/">Regresi</a>
+        <a href="./" class="active">Deadblock</a>
+        <a href="../lahan/">Music</a>
+        <a href="../gmail/">Gmail</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
 
-  <main class="container">
-    <div class="page-head">
-      <span class="eyebrow">Operating Systems • Deadlock Avoidance</span>
-      <h1>Banker's Algorithm &amp; Deadlock Simulator</h1>
-      <p class="lead">Simulasi interaktif pencegahan <strong>Deadlock</strong> dengan perhitungan matriks <code>Need</code> real-time, pelacakan <em>Safety Algorithm</em> langkah demi langkah, pencarian semua urutan aman, serta uji <em>Resource-Request</em>.</p>
-    </div>
-
-    <!-- Penjelasan Arti Deadlock & Banker's Algorithm -->
-    <section class="concept-grid">
-      <article class="card">
-        <h2><i class="fa-solid fa-circle-info"></i> Apa itu Deadlock?</h2>
-        <p><strong>Deadlock</strong> (sering disebut juga <em>deadblock</em>) adalah kondisi macet permanen pada sistem operasi atau manajemen antrean ketika dua atau lebih proses <strong>saling menunggu resource</strong> (CPU, memori, file, atau stok) yang sedang dipegang oleh proses lainnya, sehingga tidak ada satu pun proses yang bisa selesai.</p>
-        <p>Deadlock terjadi jika keempat <strong>Syarat Coffman</strong> terpenuhi bersamaan:</p>
-        <div class="pill-list">
-          <span class="pill">1. Mutual Exclusion</span>
-          <span class="pill">2. Hold &amp; Wait</span>
-          <span class="pill">3. No Preemption</span>
-          <span class="pill">4. Circular Wait</span>
-        </div>
-      </article>
-
-      <article class="card">
-        <h2><i class="fa-solid fa-shield-halved"></i> Cara Kerja Banker's Algorithm</h2>
-        <p>Diciptakan oleh <strong>Edsger Dijkstra</strong>, algoritma ini bekerja seperti <em>bankir yang hati-hati</em>: sistem hanya mengabulkan permintaan resource apabila setelah dipinjamkan masih tersedia minimal satu <strong>Safe Sequence</strong> (urutan eksekusi aman) agar seluruh proses tuntas tanpa macet.</p>
-        <p><strong>Rumus Inti:</strong> <code>Need[i] = Max[i] − Allocation[i]</code>. Proses <code>Pi</code> boleh dieksekusi jika <code>Need[i] ≤ Work</code>, lalu setelah selesai resource-nya dikembalikan: <code>Work = Work + Allocation[i]</code>.</p>
-      </article>
+    <section>
+      <span class="eyebrow">Web Lab .02 / Operating Systems</span>
+      <h1 class="chapter-title" style="font-size:clamp(30px,4.5vw,48px);margin:4px 0 8px;">Banker’s Algorithm <em>&amp; Deadlock.</em></h1>
+      <p style="margin:0;max-width:760px;color:var(--muted);">
+        <strong>Apa itu Deadlock (Deadblock)?</strong> Kondisi macet permanen ketika beberapa proses saling menunggu <em>resource</em> yang sedang dipegang proses lain (4 syarat Coffman: <em>Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait</em>). <strong>Banker’s Algorithm</strong> mencegahnya dengan menghitung <code>Need = Max − Allocation</code> dan memastikan selalu ada urutan eksekusi aman (<em>Safe Sequence</em>).
+      </p>
     </section>
 
-    <!-- Controls -->
-    <div class="controls-card">
-      <div class="ctrl-group">
-        <div class="field">
-          <label for="numProc">Jumlah Proses (P)</label>
+    <section class="zine-card ctrl-bar">
+      <div class="ctrl-row">
+        <div class="z-field">
+          <label for="numProc">Proses</label>
           <select id="numProc">
-            <option value="2">2 Proses</option>
-            <option value="3">3 Proses</option>
-            <option value="4">4 Proses</option>
-            <option value="5" selected>5 Proses</option>
-            <option value="6">6 Proses</option>
-            <option value="7">7 Proses</option>
-            <option value="8">8 Proses</option>
+            <option value="3">3 P</option><option value="4">4 P</option>
+            <option value="5" selected>5 P</option><option value="6">6 P</option><option value="7">7 P</option>
           </select>
         </div>
-        <div class="field">
-          <label for="numRes">Jumlah Resource (R)</label>
+        <div class="z-field">
+          <label for="numRes">Resource</label>
           <select id="numRes">
-            <option value="2">2 Resource</option>
-            <option value="3" selected>3 Resource</option>
-            <option value="4">4 Resource</option>
-            <option value="5">5 Resource</option>
-            <option value="6">6 Resource</option>
+            <option value="2">2 R</option><option value="3" selected>3 R</option>
+            <option value="4">4 R</option><option value="5">5 R</option>
           </select>
         </div>
-        <div class="field">
-          <label for="availMode">Mode Input Resource</label>
+        <div class="z-field">
+          <label for="availMode">Mode Resource</label>
           <select id="availMode">
-            <option value="available" selected>Input Available Langsung</option>
-            <option value="total">Input Total Sistem (Auto Available)</option>
+            <option value="available" selected>Input Available</option>
+            <option value="total">Input Total Sistem</option>
           </select>
         </div>
       </div>
+      <div class="ctrl-row">
+        <button type="button" class="pill-chip" id="presetSafe">Contoh Safe</button>
+        <button type="button" class="pill-chip" id="presetUnsafe">Contoh Deadlock</button>
+        <button type="button" class="pill-chip" id="btnRandom">Acak</button>
+        <button type="button" class="pill-btn sm primary" id="btnRun"><i class="fa-solid fa-play"></i> Cek Safety</button>
+      </div>
+    </section>
 
-      <div class="ctrl-group">
-        <button class="btn btn-secondary" id="presetSafe"><i class="fa-solid fa-check-double"></i> Contoh Safe</button>
-        <button class="btn btn-warn" id="presetUnsafe"><i class="fa-solid fa-triangle-exclamation"></i> Contoh Deadlock</button>
-        <button class="btn btn-secondary" id="btnRandom"><i class="fa-solid fa-shuffle"></i> Acak</button>
-        <button class="btn btn-primary" id="btnRun"><i class="fa-solid fa-play"></i> Cek Safety State</button>
+    <section class="matrices-3">
+      <div class="zine-card">
+        <strong style="font-size:13.5px;text-transform:uppercase;">Allocation Matrix</strong>
+        <div style="overflow-x:auto;margin-top:8px;" id="allocWrap"></div>
       </div>
-    </div>
+      <div class="zine-card">
+        <strong style="font-size:13.5px;text-transform:uppercase;">Max Matrix</strong>
+        <div style="overflow-x:auto;margin-top:8px;" id="maxWrap"></div>
+      </div>
+      <div class="zine-card">
+        <strong style="font-size:13.5px;text-transform:uppercase;">Need (Max − Alloc)</strong>
+        <div style="overflow-x:auto;margin-top:8px;" id="needWrap"></div>
+      </div>
+    </section>
 
-    <!-- 3 Matrices: Allocation, Max, Need (Auto) -->
-    <div class="matrices-grid">
-      <div class="card">
-        <h3><i class="fa-solid fa-box-open"></i> Allocation Matrix</h3>
-        <p style="font-size:12.5px;">Resource yang sedang dipegang tiap proses saat ini.</p>
-        <div class="matrix-wrap" id="allocWrap"></div>
-      </div>
-      <div class="card">
-        <h3><i class="fa-solid fa-maximize"></i> Max Demand Matrix</h3>
-        <p style="font-size:12.5px;">Kebutuhan maksimum tiap proses agar bisa selesai.</p>
-        <div class="matrix-wrap" id="maxWrap"></div>
-      </div>
-      <div class="card">
-        <h3><i class="fa-solid fa-calculator"></i> Need Matrix (Otomatis)</h3>
-        <p style="font-size:12.5px;">Sisa kebutuhan: <code>Need = Max − Allocation</code>.</p>
-        <div class="matrix-wrap" id="needWrap"></div>
-      </div>
-    </div>
-
-    <!-- Available Vector & Resource Request Simulator -->
-    <div class="two-col">
-      <div class="card">
-        <h3 id="availTitle"><i class="fa-solid fa-layer-group"></i> Available Resources Vector</h3>
-        <p id="availDesc" style="font-size:12.5px;">Jumlah unit resource yang saat ini bebas (tersedia) di sistem.</p>
-        <div class="avail-row" id="availWrap"></div>
-        <div id="computedAvailNote" style="margin-top:12px;font-family:var(--font-mono);font-size:12.5px;color:var(--accent);"></div>
+    <section class="systems-two-col">
+      <div class="zine-card">
+        <strong id="availTitle" style="font-size:13.5px;text-transform:uppercase;">Available Vector</strong>
+        <div class="vec-row" id="availWrap"></div>
+        <div id="availNote" class="mono" style="margin-top:8px;font-size:11.5px;color:var(--secondary);"></div>
       </div>
 
-      <div class="card">
-        <h3><i class="fa-solid fa-code-pull-request"></i> Uji Resource-Request Algorithm</h3>
-        <p style="font-size:12.5px;">Simulasikan apakah permintaan resource tambahan dari suatu proses aman untuk dikabulkan.</p>
-        <div class="ctrl-group" style="margin-top:8px;">
-          <div class="field">
-            <label for="reqProc">Proses Peminta</label>
+      <div class="zine-card">
+        <strong style="font-size:13.5px;text-transform:uppercase;">Uji Resource-Request Algorithm</strong>
+        <div class="ctrl-row" style="margin-top:8px;">
+          <div class="z-field">
+            <label for="reqProc">Proses</label>
             <select id="reqProc"></select>
           </div>
-          <div class="avail-row" id="reqWrap" style="margin-top:0;"></div>
-          <button class="btn btn-primary" id="btnTestReq"><i class="fa-solid fa-flask"></i> Uji Request</button>
+          <div class="vec-row" id="reqWrap" style="margin-top:0;"></div>
+          <button type="button" class="pill-btn sm secondary" id="btnTestReq">Uji Request</button>
         </div>
-        <div class="req-result" id="reqResult"></div>
+        <div class="req-box" id="reqResult"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- Result & Step-by-Step Trace -->
-    <div id="outputArea"></div>
-  </main>
+    <section id="outputArea" style="display:flex;flex-direction:column;gap:16px;"></section>
 
-  <footer>
-    Banker's Algorithm Simulator — bagian dari <a href="../" style="color:var(--accent);text-decoration:underline;">alka.vercel.app</a>
-  </footer>
+    <footer class="site-footer">
+      <a href="../">← Kembali ke Alka.</a>
+      <span>© Alka Febrianto 2026</span>
+    </footer>
+  </div>
 
   <script>
   (function () {
     'use strict';
 
-    // Sync theme with main portfolio
-    let theme = localStorage.getItem('alka_theme') || 'dark';
+    let theme = localStorage.getItem('alka_zine_theme') || 'light';
     function applyTheme(t) {
       theme = t;
       document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('alka_theme', t);
-      document.getElementById('themeIcon').className = t === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      localStorage.setItem('alka_zine_theme', t);
+      document.getElementById('themeIcon').className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
     }
     applyTheme(theme);
-    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(theme === 'light' ? 'dark' : 'light'));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
 
     const numProcEl = document.getElementById('numProc');
     const numResEl = document.getElementById('numRes');
     const availModeEl = document.getElementById('availMode');
 
-    let P = 5, R = 3;
-    let alloc = [], maxM = [], availVec = [], totalVec = [], reqVec = [];
-
-    function resLabel(j) { return String.fromCharCode(65 + j); } // A, B, C...
+    let P = 5, R = 3, alloc = [], maxM = [], availVec = [], totalVec = [], reqVec = [];
+    const rLbl = (j) => String.fromCharCode(65 + j);
 
     function initArrays(p, r) {
       P = p; R = r;
-      alloc = Array.from({ length: P }, (_, i) => Array.from({ length: R }, (_, j) => (alloc[i]?.[j] ?? 0)));
-      maxM = Array.from({ length: P }, (_, i) => Array.from({ length: R }, (_, j) => (maxM[i]?.[j] ?? 0)));
-      availVec = Array.from({ length: R }, (_, j) => (availVec[j] ?? 0));
-      totalVec = Array.from({ length: R }, (_, j) => (totalVec[j] ?? 10));
-      reqVec = Array.from({ length: R }, () => 0);
+      alloc = Array.from({ length: P }, (_, i) => Array.from({ length: R }, (_, j) => alloc[i]?.[j] ?? 0));
+      maxM = Array.from({ length: P }, (_, i) => Array.from({ length: R }, (_, j) => maxM[i]?.[j] ?? 0));
+      availVec = Array.from({ length: R }, (_, j) => availVec[j] ?? 0);
+      totalVec = Array.from({ length: R }, (_, j) => totalVec[j] ?? 10);
+      reqVec = Array(R).fill(0);
     }
 
-    function getEffectiveAvailable() {
+    function getAvail() {
       if (availModeEl.value === 'available') return [...availVec];
-      const sumAlloc = Array(R).fill(0);
-      for (let i = 0; i < P; i++) for (let j = 0; j < R; j++) sumAlloc[j] += alloc[i][j];
-      return totalVec.map((t, j) => t - sumAlloc[j]);
+      const sum = Array(R).fill(0);
+      for (let i = 0; i < P; i++) for (let j = 0; j < R; j++) sum[j] += alloc[i][j];
+      return totalVec.map((t, j) => t - sum[j]);
     }
 
     function renderMatrices() {
-      const headers = Array.from({ length: R }, (_, j) => `<th>R${j} (${resLabel(j)})</th>`).join('');
-
-      let allocHTML = `<table class="m-table"><thead><tr><th>Proc</th>${headers}</tr></thead><tbody>`;
-      let maxHTML = `<table class="m-table"><thead><tr><th>Proc</th>${headers}</tr></thead><tbody>`;
+      const hdr = Array.from({ length: R }, (_, j) => `<th>${rLbl(j)}</th>`).join('');
+      let aH = `<table class="m-tbl"><thead><tr><th>P</th>${hdr}</tr></thead><tbody>`;
+      let mH = `<table class="m-tbl"><thead><tr><th>P</th>${hdr}</tr></thead><tbody>`;
       for (let i = 0; i < P; i++) {
-        allocHTML += `<tr><td class="p-lbl">P${i}</td>`;
-        maxHTML += `<tr><td class="p-lbl">P${i}</td>`;
+        aH += `<tr><td class="pl">P${i}</td>`; mH += `<tr><td class="pl">P${i}</td>`;
         for (let j = 0; j < R; j++) {
-          allocHTML += `<td><input type="number" min="0" value="${alloc[i][j]}" data-m="alloc" data-i="${i}" data-j="${j}"></td>`;
-          maxHTML += `<td><input type="number" min="0" value="${maxM[i][j]}" data-m="max" data-i="${i}" data-j="${j}"></td>`;
+          aH += `<td><input type="number" min="0" value="${alloc[i][j]}" data-m="alloc" data-i="${i}" data-j="${j}"></td>`;
+          mH += `<td><input type="number" min="0" value="${maxM[i][j]}" data-m="max" data-i="${i}" data-j="${j}"></td>`;
         }
-        allocHTML += '</tr>';
-        maxHTML += '</tr>';
+        aH += '</tr>'; mH += '</tr>';
       }
-      allocHTML += '</tbody></table>';
-      maxHTML += '</tbody></table>';
-      document.getElementById('allocWrap').innerHTML = allocHTML;
-      document.getElementById('maxWrap').innerHTML = maxHTML;
+      document.getElementById('allocWrap').innerHTML = aH + '</tbody></table>';
+      document.getElementById('maxWrap').innerHTML = mH + '</tbody></table>';
 
-      // Available or Total inputs
-      const isTotal = availModeEl.value === 'total';
-      document.getElementById('availTitle').innerHTML = isTotal
-        ? '<i class="fa-solid fa-layer-group"></i> Total System Resources Vector'
-        : '<i class="fa-solid fa-layer-group"></i> Available Resources Vector';
-      document.getElementById('availDesc').textContent = isTotal
-        ? 'Masukkan total seluruh unit resource di sistem; Available dihitung otomatis (Total − Σ Allocation).'
-        : 'Jumlah unit resource yang saat ini bebas (tersedia) di sistem.';
-
-      const srcVec = isTotal ? totalVec : availVec;
+      const isTot = availModeEl.value === 'total';
+      document.getElementById('availTitle').textContent = isTot ? 'Total System Resources' : 'Available Resources Vector';
+      const src = isTot ? totalVec : availVec;
       document.getElementById('availWrap').innerHTML = Array.from({ length: R }, (_, j) => `
-        <div class="avail-item">
-          <span>${resLabel(j)}</span>
-          <input type="number" min="0" value="${srcVec[j]}" data-m="${isTotal ? 'total' : 'avail'}" data-j="${j}">
-        </div>
+        <div class="vec-item"><span>${rLbl(j)}</span><input type="number" min="0" value="${src[j]}" data-m="${isTot ? 'total' : 'avail'}" data-j="${j}"></div>
       `).join('');
 
-      // Request UI
-      const reqProc = document.getElementById('reqProc');
-      reqProc.innerHTML = Array.from({ length: P }, (_, i) => `<option value="${i}">P${i}</option>`).join('');
+      document.getElementById('reqProc').innerHTML = Array.from({ length: P }, (_, i) => `<option value="${i}">P${i}</option>`).join('');
       document.getElementById('reqWrap').innerHTML = Array.from({ length: R }, (_, j) => `
-        <div class="avail-item">
-          <span>Req ${resLabel(j)}</span>
-          <input type="number" min="0" value="${reqVec[j]}" data-m="req" data-j="${j}">
-        </div>
+        <div class="vec-item"><span>Req ${rLbl(j)}</span><input type="number" min="0" value="${reqVec[j]}" data-m="req" data-j="${j}"></div>
       `).join('');
 
-      bindMatrixInputs();
-      renderNeedAndAvailNote();
+      document.querySelectorAll('input[data-m]').forEach((inp) => inp.addEventListener('input', () => {
+        const m = inp.dataset.m, v = Math.max(0, parseInt(inp.value, 10) || 0);
+        if (m === 'alloc') alloc[+inp.dataset.i][+inp.dataset.j] = v;
+        if (m === 'max') maxM[+inp.dataset.i][+inp.dataset.j] = v;
+        if (m === 'avail') availVec[+inp.dataset.j] = v;
+        if (m === 'total') totalVec[+inp.dataset.j] = v;
+        if (m === 'req') reqVec[+inp.dataset.j] = v;
+        renderNeed();
+      }));
+      renderNeed();
     }
 
-    function renderNeedAndAvailNote() {
-      const headers = Array.from({ length: R }, (_, j) => `<th>${resLabel(j)}</th>`).join('');
-      let needHTML = `<table class="m-table"><thead><tr><th>Proc</th>${headers}</tr></thead><tbody>`;
+    function renderNeed() {
+      const hdr = Array.from({ length: R }, (_, j) => `<th>${rLbl(j)}</th>`).join('');
+      let nH = `<table class="m-tbl"><thead><tr><th>P</th>${hdr}</tr></thead><tbody>`;
       for (let i = 0; i < P; i++) {
-        needHTML += `<tr><td class="p-lbl">P${i}</td>`;
+        nH += `<tr><td class="pl">P${i}</td>`;
         for (let j = 0; j < R; j++) {
-          const val = maxM[i][j] - alloc[i][j];
-          needHTML += `<td class="need-cell ${val < 0 ? 'invalid' : ''}">${val}</td>`;
+          const v = maxM[i][j] - alloc[i][j];
+          nH += `<td class="${v < 0 ? 'need-bad' : 'need-ok'}">${v}</td>`;
         }
-        needHTML += '</tr>';
+        nH += '</tr>';
       }
-      needHTML += '</tbody></table>';
-      document.getElementById('needWrap').innerHTML = needHTML;
-
-      const noteEl = document.getElementById('computedAvailNote');
+      document.getElementById('needWrap').innerHTML = nH + '</tbody></table>';
+      const note = document.getElementById('availNote');
       if (availModeEl.value === 'total') {
-        const eff = getEffectiveAvailable();
-        const neg = eff.some(v => v < 0);
-        noteEl.style.color = neg ? 'var(--danger)' : 'var(--accent)';
-        noteEl.textContent = neg
-          ? `Error: Total Σ Allocation melebihi Total Sistem! Available = [${eff.join(', ')}]`
-          : `Available Terhitung (Total − Σ Allocation) = [ ${eff.join(', ')} ]`;
-      } else {
-        noteEl.textContent = '';
-      }
+        const eff = getAvail();
+        note.style.color = eff.some(v => v < 0) ? 'var(--danger)' : 'var(--secondary)';
+        note.textContent = `Available = [${eff.join(', ')}]`;
+      } else note.textContent = '';
     }
 
-    function bindMatrixInputs() {
-      document.querySelectorAll('input[data-m]').forEach((inp) => {
-        inp.addEventListener('input', () => {
-          const m = inp.dataset.m;
-          const v = Math.max(0, parseInt(inp.value, 10) || 0);
-          if (m === 'alloc') alloc[+inp.dataset.i][+inp.dataset.j] = v;
-          if (m === 'max') maxM[+inp.dataset.i][+inp.dataset.j] = v;
-          if (m === 'avail') availVec[+inp.dataset.j] = v;
-          if (m === 'total') totalVec[+inp.dataset.j] = v;
-          if (m === 'req') reqVec[+inp.dataset.j] = v;
-          renderNeedAndAvailNote();
-        });
-      });
-    }
-
-    function runSafety(allocMat, maxMat, availArr) {
-      const n = allocMat.length, m = availArr.length;
-      const need = Array.from({ length: n }, (_, i) => Array.from({ length: m }, (_, j) => maxMat[i][j] - allocMat[i][j]));
-
-      // Validate
-      for (let i = 0; i < n; i++) {
-        for (let j = 0; j < m; j++) {
-          if (need[i][j] < 0) {
-            return { error: `Input tidak valid pada P${i} (${resLabel(j)}): Allocation (${allocMat[i][j]}) lebih besar dari Max (${maxMat[i][j]}).` };
-          }
-        }
+    function runSafety(aM, mM, av) {
+      const n = aM.length, m = av.length;
+      const need = Array.from({ length: n }, (_, i) => Array.from({ length: m }, (_, j) => mM[i][j] - aM[i][j]));
+      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
+        if (need[i][j] < 0) return { error: `P${i} (${rLbl(j)}): Allocation > Max.` };
       }
-      if (availArr.some(v => v < 0)) {
-        return { error: `Available bernilai negatif ([${availArr.join(', ')}]). Pastikan Total Sistem >= jumlah Allocation.` };
-      }
+      if (av.some(v => v < 0)) return { error: `Available negatif ([${av.join(', ')}]).` };
 
-      const work = [...availArr];
-      const finish = Array(n).fill(false);
-      const seq = [];
-      const steps = [];
-
-      let progress = true;
-      while (progress) {
-        progress = false;
+      const work = [...av], fin = Array(n).fill(false), seq = [], steps = [];
+      let moved = true;
+      while (moved) {
+        moved = false;
         for (let i = 0; i < n; i++) {
-          if (!finish[i]) {
-            const canRun = need[i].every((val, j) => val <= work[j]);
-            if (canRun) {
-              const workBefore = [...work];
-              for (let j = 0; j < m; j++) work[j] += allocMat[i][j];
-              finish[i] = true;
-              seq.push(i);
-              steps.push({
-                step: steps.length + 1,
-                proc: `P${i}`,
-                need: [...need[i]],
-                workBefore,
-                alloc: [...allocMat[i]],
-                workAfter: [...work]
-              });
-              progress = true;
-            }
+          if (!fin[i] && need[i].every((v, j) => v <= work[j])) {
+            const before = [...work];
+            for (let j = 0; j < m; j++) work[j] += aM[i][j];
+            fin[i] = true; seq.push(i);
+            steps.push({ step: steps.length + 1, proc: `P${i}`, need: [...need[i]], before, alloc: [...aM[i]], after: [...work] });
+            moved = true;
           }
         }
       }
-
       const blocked = [];
-      for (let i = 0; i < n; i++) if (!finish[i]) blocked.push(i);
+      for (let i = 0; i < n; i++) if (!fin[i]) blocked.push(i);
 
-      // Find all safe sequences (capped at 24 for UI responsiveness)
       const allSeqs = [];
       if (blocked.length === 0) {
-        const vis = Array(n).fill(false);
-        const cur = [];
-        function dfs(curWork) {
-          if (allSeqs.length >= 24) return;
+        const vis = Array(n).fill(false), cur = [];
+        (function dfs(w) {
+          if (allSeqs.length >= 16) return;
           if (cur.length === n) { allSeqs.push([...cur]); return; }
           for (let i = 0; i < n; i++) {
-            if (!vis[i] && need[i].every((v, j) => v <= curWork[j])) {
-              vis[i] = true;
-              cur.push(`P${i}`);
-              dfs(curWork.map((w, j) => w + allocMat[i][j]));
-              cur.pop();
-              vis[i] = false;
+            if (!vis[i] && need[i].every((v, j) => v <= w[j])) {
+              vis[i] = true; cur.push(`P${i}`);
+              dfs(w.map((val, j) => val + aM[i][j]));
+              cur.pop(); vis[i] = false;
             }
           }
-        }
-        dfs([...availArr]);
+        })([...av]);
       }
-
       return { safe: blocked.length === 0, seq, steps, blocked, finalWork: work, allSeqs, need };
     }
 
     function renderOutput() {
-      const avail = getEffectiveAvailable();
-      const res = runSafety(alloc, maxM, avail);
+      const res = runSafety(alloc, maxM, getAvail());
       const out = document.getElementById('outputArea');
-
       if (res.error) {
-        out.innerHTML = `<div class="status-banner unsafe"><div class="status-title"><i class="fa-solid fa-circle-xmark" style="color:var(--danger)"></i> ${res.error}</div></div>`;
+        out.innerHTML = `<div class="state-banner unsafe"><strong>Error: ${res.error}</strong></div>`;
         return;
       }
+      let html = res.safe
+        ? `<div class="state-banner safe"><div><strong style="font-size:16px;">✦ SAFE STATE — Bebas Deadlock</strong><div class="focus-row" style="margin-top:8px;">${res.seq.map(i => `<span class="pill-chip">P${i}</span>`).join('<span>→</span>')}</div></div><span class="mono">Work Akhir: <strong>[${res.finalWork.join(', ')}]</strong></span></div>`
+        : `<div class="state-banner unsafe"><div><strong style="font-size:16px;color:var(--danger);">✦ UNSAFE STATE — Potensi Deadlock</strong><p style="margin:4px 0 0;font-size:13px;">Proses macet (Need &gt; [${res.finalWork.join(', ')}]): ${res.blocked.map(i => `<strong>P${i}</strong>`).join(', ')}</p></div></div>`;
 
-      let html = '';
-      if (res.safe) {
-        const chips = res.seq.map(i => `<span class="seq-chip">P${i}</span>`).join('<i class="fa-solid fa-arrow-right" style="color:var(--text-muted);font-size:11px;"></i>');
-        html += `
-          <div class="status-banner safe">
-            <div>
-              <div class="status-title"><i class="fa-solid fa-circle-check" style="color:var(--accent)"></i> SAFE STATE — Sistem Bebas Deadlock</div>
-              <div class="seq-chips">${chips}</div>
-            </div>
-            <div class="mono" style="font-size:13px;">Work Akhir: <strong>[${res.finalWork.join(', ')}]</strong></div>
-          </div>`;
-      } else {
-        const bChips = res.blocked.map(i => `<span class="seq-chip" style="color:var(--danger);border-color:var(--danger);">P${i} (Need: [${res.need[i].join(',')}])</span>`).join(' ');
-        html += `
-          <div class="status-banner unsafe">
-            <div>
-              <div class="status-title"><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i> UNSAFE STATE — Potensi Deadlock Terdeteksi!</div>
-              <p style="margin:6px 0 8px;font-size:13.5px;color:var(--text-muted);">Proses berikut tidak dapat dipenuhi karena <code>Need &gt; Work</code> tersisa (<code>[${res.finalWork.join(', ')}]</code>):</p>
-              <div class="seq-chips">${bChips}</div>
-            </div>
-          </div>`;
+      html += `<div class="zine-card"><strong style="font-size:13.5px;text-transform:uppercase;">Jejak Safety Algorithm</strong><div class="table-scroll" style="margin-top:10px;"><table class="zine-table"><thead><tr><th>Step</th><th>Proses</th><th>Need ≤ Work</th><th>+ Allocation</th><th>Work Baru</th></tr></thead><tbody>${
+        res.steps.length ? res.steps.map(s => `<tr><td>#${s.step}</td><td style="color:var(--secondary);font-weight:700;">${s.proc}</td><td>[${s.need.join(',')}] ≤ [${s.before.join(',')}]</td><td>+[${s.alloc.join(',')}]</td><td style="font-weight:700;">[${s.after.join(',')}]</td></tr>`).join('')
+        : '<tr><td colspan="5">Tidak ada proses yang dapat dieksekusi.</td></tr>'
+      }</tbody></table></div></div>`;
+
+      if (res.safe && res.allSeqs.length) {
+        html += `<div class="zine-card"><strong style="font-size:13.5px;text-transform:uppercase;">Alternatif Safe Sequence (${res.allSeqs.length}${res.allSeqs.length === 16 ? '+' : ''})</strong><div class="focus-row" style="margin-top:10px;">${res.allSeqs.map(s => `<span class="pill-chip">${s.join(' → ')}</span>`).join('')}</div></div>`;
       }
-
-      // Step-by-Step Trace Table
-      html += `<div class="card" style="margin-bottom:18px;">
-        <h3><i class="fa-solid fa-list-ol"></i> Jejak Perhitungan Safety Algorithm (Step-by-Step)</h3>
-        <div class="matrix-wrap"><table class="trace-table">
-          <thead><tr><th>Step</th><th>Proses</th><th>Kondisi (Need ≤ Work)</th><th>Allocation Dikembalikan</th><th>Work Baru</th></tr></thead>
-          <tbody>
-            ${res.steps.length === 0
-              ? '<tr><td colspan="5" style="color:var(--text-muted);">Tidak ada proses yang bisa dijalankan sejak awal karena semua Need melebihi Available.</td></tr>'
-              : res.steps.map(s => `
-                <tr>
-                  <td class="mono">#${s.step}</td>
-                  <td class="mono" style="color:var(--blue);font-weight:700;">${s.proc}</td>
-                  <td class="mono">[${s.need.join(', ')}] ≤ [${s.workBefore.join(', ')}]</td>
-                  <td class="mono">+ [${s.alloc.join(', ')}]</td>
-                  <td class="mono" style="color:var(--accent);font-weight:700;">[${s.workAfter.join(', ')}]</td>
-                </tr>`).join('')
-            }
-          </tbody>
-        </table></div>
-      </div>`;
-
-      if (res.safe && res.allSeqs.length > 0) {
-        html += `<div class="card">
-          <h3><i class="fa-solid fa-diagram-project"></i> Alternatif Safe Sequence (${res.allSeqs.length}${res.allSeqs.length === 24 ? '+' : ''} Urutan Ditemukan)</h3>
-          <div class="all-seqs">${res.allSeqs.map(s => `<span class="seq-pill">${s.join(' → ')}</span>`).join('')}</div>
-        </div>`;
-      }
-
       out.innerHTML = html;
     }
 
-    // Resource-Request Test
     document.getElementById('btnTestReq').addEventListener('click', () => {
-      const pi = parseInt(document.getElementById('reqProc').value, 10);
-      const avail = getEffectiveAvailable();
-      const el = document.getElementById('reqResult');
+      const pi = +document.getElementById('reqProc').value, av = getAvail(), el = document.getElementById('reqResult');
       const needI = maxM[pi].map((m, j) => m - alloc[pi][j]);
-
-      // Step 1: Request <= Need
-      for (let j = 0; j < R; j++) {
-        if (reqVec[j] > needI[j]) {
-          el.className = 'req-result show err';
-          el.innerHTML = `<strong>DITOLAK (Error Klaim):</strong> Request P${pi} pada ${resLabel(j)} (${reqVec[j]}) melebihi Need (${needI[j]}).`;
-          return;
-        }
-      }
-      // Step 2: Request <= Available
-      for (let j = 0; j < R; j++) {
-        if (reqVec[j] > avail[j]) {
-          el.className = 'req-result show err';
-          el.innerHTML = `<strong>HARUS MENUNGGU (WAIT):</strong> Request P${pi} pada ${resLabel(j)} (${reqVec[j]}) melebihi Available saat ini (${avail[j]}).`;
-          return;
-        }
-      }
-      // Step 3: Pretend allocate and check safety
-      const simAlloc = alloc.map(row => [...row]);
-      const simAvail = [...avail];
-      for (let j = 0; j < R; j++) {
-        simAlloc[pi][j] += reqVec[j];
-        simAvail[j] -= reqVec[j];
-      }
-      const simRes = runSafety(simAlloc, maxM, simAvail);
-      if (simRes.safe) {
-        el.className = 'req-result show ok';
-        el.innerHTML = `<strong>DIKABULKAN (GRANTED):</strong> Request <code>[${reqVec.join(', ')}]</code> dari <strong>P${pi}</strong> aman! Urutan aman baru: <code>${simRes.seq.map(i => 'P' + i).join(' → ')}</code>.`;
-      } else {
-        el.className = 'req-result show err';
-        el.innerHTML = `<strong>DITOLAK / TUNDA (UNSAFE):</strong> Jika Request <code>[${reqVec.join(', ')}]</code> dari <strong>P${pi}</strong> diberikan, sistem jatuh ke <em>Unsafe State</em> (potensi deadlock).`;
-      }
+      for (let j = 0; j < R; j++) if (reqVec[j] > needI[j]) { el.className = 'req-box show err'; el.innerHTML = `<strong>DITOLAK:</strong> Request melebihi Need pada ${rLbl(j)}.`; return; }
+      for (let j = 0; j < R; j++) if (reqVec[j] > av[j]) { el.className = 'req-box show err'; el.innerHTML = `<strong>WAIT:</strong> Request melebihi Available pada ${rLbl(j)}.`; return; }
+      const sA = alloc.map(r => [...r]), sAv = [...av];
+      for (let j = 0; j < R; j++) { sA[pi][j] += reqVec[j]; sAv[j] -= reqVec[j]; }
+      const r = runSafety(sA, maxM, sAv);
+      el.className = 'req-box show ' + (r.safe ? 'ok' : 'err');
+      el.innerHTML = r.safe
+        ? `<strong>GRANTED (Aman):</strong> Urutan baru <code>${r.seq.map(i => 'P' + i).join(' → ')}</code>.`
+        : `<strong>DENIED (Unsafe):</strong> Mengabulkan request ini memicu potensi deadlock.`;
     });
 
-    // Presets
-    function loadClassicSafe() {
+    function loadSafe() {
       numProcEl.value = '5'; numResEl.value = '3'; availModeEl.value = 'available';
       P = 5; R = 3;
       alloc = [[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]];
-      maxM  = [[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]];
-      availVec = [3,3,2];
-      totalVec = [10,5,7];
-      reqVec = [1,0,2];
-      renderMatrices();
-      document.getElementById('reqProc').value = '1';
-      document.getElementById('reqResult').className = 'req-result';
-      renderOutput();
+      maxM = [[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]];
+      availVec = [3,3,2]; totalVec = [10,5,7]; reqVec = [1,0,2];
+      renderMatrices(); document.getElementById('reqProc').value = '1';
+      document.getElementById('reqResult').className = 'req-box'; renderOutput();
     }
-
-    function loadClassicUnsafe() {
+    function loadUnsafe() {
       numProcEl.value = '4'; numResEl.value = '3'; availModeEl.value = 'available';
       P = 4; R = 3;
       alloc = [[2,1,1],[1,2,0],[2,0,2],[1,1,1]];
-      maxM  = [[5,4,3],[4,4,2],[6,2,5],[4,3,3]];
-      availVec = [1,0,1];
-      totalVec = [7,4,5];
-      reqVec = [0,0,0];
-      renderMatrices();
-      document.getElementById('reqResult').className = 'req-result';
-      renderOutput();
+      maxM = [[5,4,3],[4,4,2],[6,2,5],[4,3,3]];
+      availVec = [1,0,1]; totalVec = [7,4,5]; reqVec = [0,0,0];
+      renderMatrices(); document.getElementById('reqResult').className = 'req-box'; renderOutput();
     }
-
     function loadRandom() {
-      const p = parseInt(numProcEl.value, 10), r = parseInt(numResEl.value, 10);
-      P = p; R = r;
+      P = +numProcEl.value; R = +numResEl.value;
       alloc = Array.from({ length: P }, () => Array.from({ length: R }, () => Math.floor(Math.random() * 4)));
-      maxM  = alloc.map(row => row.map(v => v + Math.floor(Math.random() * 5)));
+      maxM = alloc.map(row => row.map(v => v + Math.floor(Math.random() * 5)));
       availVec = Array.from({ length: R }, () => Math.floor(Math.random() * 4) + 1);
       totalVec = availVec.map((a, j) => a + alloc.reduce((s, row) => s + row[j], 0));
       reqVec = Array(R).fill(0);
-      renderMatrices();
-      document.getElementById('reqResult').className = 'req-result';
-      renderOutput();
+      renderMatrices(); document.getElementById('reqResult').className = 'req-box'; renderOutput();
     }
 
     numProcEl.addEventListener('change', () => { initArrays(+numProcEl.value, +numResEl.value); renderMatrices(); });
     numResEl.addEventListener('change', () => { initArrays(+numProcEl.value, +numResEl.value); renderMatrices(); });
     availModeEl.addEventListener('change', () => { renderMatrices(); renderOutput(); });
-    document.getElementById('presetSafe').addEventListener('click', loadClassicSafe);
-    document.getElementById('presetUnsafe').addEventListener('click', loadClassicUnsafe);
+    document.getElementById('presetSafe').addEventListener('click', loadSafe);
+    document.getElementById('presetUnsafe').addEventListener('click', loadUnsafe);
     document.getElementById('btnRandom').addEventListener('click', loadRandom);
     document.getElementById('btnRun').addEventListener('click', renderOutput);
-
-    loadClassicSafe();
+    loadSafe();
   })();
   </script>
 </body>

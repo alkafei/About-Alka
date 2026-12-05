@@ -1,48 +1,73 @@
-<html>
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Alka: Gmail Dot Trick Generator</title>
-<link rel="shortcut icon" href="https://alka.now.sh/AlkaFei.png" type="image/x-icon">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail Dot Alias Generator — Alka Lab</title>
+  <link rel="shortcut icon" href="../AlkaFei.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600..900;1,600..900&family=Poppins:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-<div class="container">
-<div class="row justify-content-center">
-<div class="col-6">
-<div class="card">
-<div class="card-header text-white text-center bg-info">
-<i class="fab fa-google"></i>
-Gmail Dot Trick Generator
-</div>
-<div class="card-body">
-<div class="input-group mb-3">
-<input type="text" id="username" class="form-control" placeholder="Username">
-<div class="input-group-append">
-<span class="input-group-text">@gmail.com</span>
-</div>
-</div>
-<div class="form-group">
-<label for="emails">Emails</label>
-<label for="emails" id="counter" class="float-right">Generated: 0</label>
-<textarea class="form-control" id="emails" rows="16"></textarea>
-</div>
-<div class="form-group float-right">
-<button type="button" id="save" class="btn btn-success">
-<i class="fas fa-download"></i>
-Save
-</button>
-</div>
-</div>
-<div class="card-footer text-muted text-center">
-Made by <a href="https://thebot.net/members/lamlam.958/">lamlam</a>
-for TBN.
-</div>
-</div>
-</div>
-</div>
-</div>
-<script src="gmail/FileSaver.js"></script>
-<script src="gmail/trick.js"></script>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-wrap">
+        <a href="../" class="brand-logo">ALKA.</a>
+        <span class="brand-tag">/gmail</span>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="../">Home</a>
+        <a href="../regresi/">Regresi</a>
+        <a href="../deadblock/">Deadblock</a>
+        <a href="../lahan/">Music</a>
+        <a href="./" class="active">Gmail</a>
+      </nav>
+      <div class="nav-controls">
+        <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
+
+    <section>
+      <span class="eyebrow">Web Lab .04 / Productivity Utility</span>
+      <h1 class="chapter-title" style="font-size:clamp(30px,4.5vw,48px);margin:4px 0 8px;">Gmail Dot <em>Alias Generator.</em></h1>
+      <p style="margin:0;max-width:700px;color:var(--muted);">
+        <strong>Cara Kerja:</strong> Gmail mengabaikan tanda titik (<code>.</code>) pada username—artinya <code>a.lka@gmail.com</code> dan <code>al.ka@gmail.com</code> tetap masuk ke kotak masuk utama <code>alka@gmail.com</code>. Berguna untuk filter otomatis atau pengujian akun.
+      </p>
+    </section>
+
+    <section class="zine-card" style="max-width:740px;width:100%;">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px;">
+        <div class="z-field" style="flex:1;min-width:200px;">
+          <label for="username">Username Gmail (tanpa @gmail.com)</label>
+          <input type="text" id="username" placeholder="contoh: alkafei" value="alka">
+        </div>
+        <span class="pill-chip" style="height:36px;">@gmail.com</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span class="eyebrow">Hasil Kombinasi Alias</span>
+        <span class="mono" id="counter" style="font-size:12px;font-weight:700;color:var(--secondary);">Generated: 0</span>
+      </div>
+
+      <div class="z-field">
+        <textarea id="emails" rows="12" readonly></textarea>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <button type="button" class="pill-btn sm primary" id="copyAll"><i class="fa-regular fa-copy"></i> Salin Semua</button>
+        <button type="button" class="pill-btn sm" id="save"><i class="fa-solid fa-download"></i> Unduh .TXT</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <a href="../">← Kembali ke Alka.</a>
+      <span>© Alka Febrianto 2026</span>
+    </footer>
+  </div>
+  <script src="trick.js"></script>
 </body>
 </html>
