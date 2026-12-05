@@ -185,7 +185,7 @@
     });
   });
 
-  // Gallery Filter + Lightbox
+  // Gallery Filter + Card Quick-Slide + Multi-Slide Lightbox
   const fBtns = document.querySelectorAll('[data-filter]');
   const cards = document.querySelectorAll('.gal-card');
   fBtns.forEach((btn) => btn.addEventListener('click', () => {
@@ -196,20 +196,69 @@
   }));
 
   const lb = document.getElementById('lightbox');
-  cards.forEach((c) => c.addEventListener('click', () => {
-    const img = c.querySelector('img');
-    document.getElementById('lbImg').src = img.src;
-    document.getElementById('lbImg').alt = img.alt;
-    document.getElementById('lbCat').textContent = c.querySelector('.gal-cat')?.textContent || '';
-    document.getElementById('lbTitle').textContent = c.querySelector('.gal-title')?.textContent || '';
-    document.getElementById('lbDesc').textContent = c.dataset.detail || '';
-    lb.classList.add('open');
-  }));
+  const lbImg = document.getElementById('lbImg');
+  const lbSubCap = document.getElementById('lbSubCap');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  const lbDots = document.getElementById('lbDots');
+  let lbSlides = [], lbCaptions = [], lbIdx = 0;
+
+  function renderLbSlide() {
+    if (!lbSlides.length) return;
+    lbImg.src = lbSlides[lbIdx];
+    const multi = lbSlides.length > 1;
+    lbPrev.style.display = multi ? 'grid' : 'none';
+    lbNext.style.display = multi ? 'grid' : 'none';
+    lbSubCap.textContent = lbCaptions[lbIdx] ? `${lbCaptions[lbIdx]} (${lbIdx + 1}/${lbSlides.length})` : (multi ? `Slide ${lbIdx + 1} / ${lbSlides.length}` : '');
+    lbDots.innerHTML = multi
+      ? lbSlides.map((_, i) => `<button type="button" class="lb-dot ${i === lbIdx ? 'active' : ''}" data-dot="${i}" aria-label="Slide ${i + 1}"></button>`).join('')
+      : '';
+    lbDots.querySelectorAll('.lb-dot').forEach((d) => d.addEventListener('click', () => {
+      lbIdx = +d.dataset.dot;
+      renderLbSlide();
+    }));
+  }
+
+  cards.forEach((c) => {
+    const slides = c.dataset.slides ? c.dataset.slides.split(',').map((s) => s.trim()) : [c.querySelector('img').getAttribute('src')];
+    const captions = c.dataset.captions ? c.dataset.captions.split(',').map((s) => s.trim()) : [];
+    let cardIdx = 0;
+
+    c.querySelectorAll('.card-slide-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cardIdx = (cardIdx + (+btn.dataset.dir) + slides.length) % slides.length;
+        c.querySelector('img').src = slides[cardIdx];
+        const badge = c.querySelector('.slide-badge');
+        if (badge) badge.textContent = `${cardIdx + 1}/${slides.length}`;
+      });
+    });
+
+    c.addEventListener('click', () => {
+      lbSlides = slides;
+      lbCaptions = captions;
+      lbIdx = cardIdx;
+      lbImg.alt = c.querySelector('img').alt;
+      document.getElementById('lbCat').textContent = c.querySelector('.gal-cat')?.textContent || '';
+      document.getElementById('lbTitle').textContent = c.querySelector('.gal-title')?.textContent || '';
+      document.getElementById('lbDesc').textContent = c.dataset.detail || '';
+      renderLbSlide();
+      lb.classList.add('open');
+    });
+  });
+
+  lbPrev?.addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbSlides.length) % lbSlides.length; renderLbSlide(); });
+  lbNext?.addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbSlides.length; renderLbSlide(); });
 
   const closeLb = () => lb?.classList.remove('open');
   document.getElementById('lbClose')?.addEventListener('click', closeLb);
   lb?.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb?.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft' && lbSlides.length > 1) { lbIdx = (lbIdx - 1 + lbSlides.length) % lbSlides.length; renderLbSlide(); }
+    if (e.key === 'ArrowRight' && lbSlides.length > 1) { lbIdx = (lbIdx + 1) % lbSlides.length; renderLbSlide(); }
+  });
 
   // Print CV & Copy Email
   document.querySelectorAll('.js-print-cv').forEach((b) => b.addEventListener('click', () => window.print()));

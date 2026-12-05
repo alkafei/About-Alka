@@ -771,6 +771,7 @@ button, input, select, textarea { font-family: inherit; }
   background: var(--surface-low);
   border-bottom: 1.5px solid var(--ink);
   overflow: hidden;
+  position: relative;
 }
 
 .gal-thumb img {
@@ -778,6 +779,94 @@ button, input, select, textarea { font-family: inherit; }
   height: 100%;
   object-fit: cover;
 }
+
+.slide-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--ink);
+  background: var(--yellow);
+  color: #1C1C16;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.card-slide-nav {
+  position: absolute;
+  inset: auto 8px 8px 8px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.card-slide-btn {
+  pointer-events: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.card-slide-btn:hover {
+  background: var(--yellow);
+  color: #1C1C16;
+}
+
+.lb-stage {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.lb-nav:hover { background: var(--yellow); color: #1C1C16; }
+.lb-nav.prev { left: 10px; }
+.lb-nav.next { right: 10px; }
+
+.lb-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lb-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 0;
+}
+
+.lb-dot.active { background: var(--primary-c); }
 
 .gal-meta {
   padding: 10px 11px;
