@@ -2,12 +2,53 @@
 <html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="p:domain_verify" content="33a9e62408c8b1c2c2f829f745dd1df1"/>
+  <meta name="p:domain_verify" content="33a9e62408c8b1c2c2f829f745dd1df1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alka Febrianto: Portofolio</title>
-  <meta name="description" content="Portofolio Alka Febrianto, Supervisor Digital Marketing yang mengelola 15 toko Shopee, TikTok Shop, dan Lazada, mengembangkan dashboard demo.kanzaindonesia.my.id, formula rekap keuangan, sistem gudang, serta desain etalase Canva.">
+  <meta name="description" content="Portofolio Alka Febrianto, Supervisor Digital Marketing yang mengelola 15 akun toko di Shopee, TikTok Shop, dan Lazada, mengembangkan dashboard internal Kanza Workspace, formula rekap keuangan, sistem validasi gudang, serta desain etalase Canva.">
+  <link rel="canonical" href="https://alka.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="AlkaFei.png">
+  <link rel="apple-touch-icon" href="AlkaFei.png">
+
+  <!-- Open Graph & Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alka.vercel.app/">
+  <meta property="og:title" content="Alka Febrianto: Portofolio Digital Marketing &amp; Sistem E-Commerce">
+  <meta property="og:description" content="Supervisor Digital Marketing mengelola 15 akun toko lintas 3 marketplace, membangun dashboard Kanza Workspace, formula rekap keuangan, dan desain etalase Canva.">
+  <meta property="og:image" content="https://alka.vercel.app/assets/photos/alka-hero.webp">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alka Febrianto: Portofolio Digital Marketing &amp; Sistem E-Commerce">
+  <meta name="twitter:description" content="Supervisor Digital Marketing mengelola 15 akun toko lintas 3 marketplace, membangun dashboard Kanza Workspace, formula rekap keuangan, dan desain etalase Canva.">
+  <meta name="twitter:image" content="https://alka.vercel.app/assets/photos/alka-hero.webp">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alka Febrianto",
+    "jobTitle": "Supervisor Digital Marketing",
+    "url": "https://alka.vercel.app/",
+    "image": "https://alka.vercel.app/assets/photos/alka-hero.webp",
+    "email": "mailto:alkakeyen@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kediri",
+      "addressCountry": "ID"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universitas Telkom"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/alkafei/",
+      "https://github.com/alkafei"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600..900;1,600..900&family=Poppins:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,593 +56,821 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_main">Lewati ke konten utama</a>
+
   <div class="page-shell" id="top">
 
     <!-- Editorial Header -->
     <header class="site-header">
       <div class="brand-wrap">
         <a href="#top" class="brand-logo">ALKA.</a>
-        <span class="brand-tag">Portfolio 2026</span>
+        <span class="brand-tag" data-i18n="brand_tag">Portofolio 2026</span>
       </div>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#resume" class="active" data-i18n="nav_about">Tentang</a>
-        <a href="#systems" data-i18n="nav_work">Sistem &amp; Rumus</a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+        <a href="#case-study" class="active" data-i18n="nav_case">Studi Kasus</a>
+        <a href="#resume" data-i18n="nav_exp">Pengalaman</a>
         <a href="#gallery" data-i18n="nav_visuals">Desain Etalase</a>
+        <a href="#lab" data-i18n="nav_lab">Web Lab</a>
         <a href="#contact" data-i18n="nav_contact">Kontak</a>
       </nav>
 
       <div class="nav-controls">
-        <button type="button" class="pill-chip" id="langToggle" title="Ganti Bahasa (ID / EN)">EN</button>
-        <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Light/Dark">
-          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        <button type="button" class="pill-chip" id="langToggle" title="Ganti Bahasa (ID / EN)" aria-label="Ganti Bahasa ke Inggris">EN</button>
+        <button type="button" class="pill-chip" id="themeToggle" aria-label="Ganti Tema Terang atau Gelap">
+          <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
         </button>
-        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu">
-          <i class="fa-solid fa-bars"></i>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Buka Menu Navigasi" aria-controls="navLinks" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
       </div>
     </header>
 
-    <!-- Hero Collage -->
-    <section class="hero-collage">
-      <div>
-        <p class="hero-kicker" data-i18n="hero_hi">Halo, saya</p>
-        <h1 class="hero-name">Alka Febrianto!</h1>
-        <p class="hero-sub">
-          <span data-i18n="hero_sub_1">Mengelola toko dengan </span><em data-i18n="hero_sub_2">data &amp; sistem.</em>
-        </p>
-        <div class="ink-rule-sm"></div>
-        <p class="hero-bio" data-i18n="hero_bio">
-          Saat ini saya bekerja sebagai Supervisor Digital Marketing yang menangani 15 akun toko di Shopee, TikTok Shop, dan Lazada dengan omzet bruto Rp2 hingga Rp5 miliar per bulan. Di luar target penjualan harian, saya merapikan operasional lewat formula rekap keuangan, sistem alur gudang, desain etalase Canva, serta membangun web dashboard internal (<a href="https://demo.kanzaindonesia.my.id" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--secondary);font-weight:600;">demo.kanzaindonesia.my.id</a>) dengan bantuan AI.
-        </p>
+    <main id="main-content" class="main-stack">
+      <!-- Hero Collage (Text & CTAs first in DOM for reading/focus order & mobile above-the-fold) -->
+      <section class="hero-collage" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-i18n="hero_hi">Halo, saya</p>
+          <h1 class="hero-name" id="heroHeading">Alka Febrianto!</h1>
+          <p class="hero-proof-bar" data-i18n="hero_proof">
+            Supervisor Digital Marketing · 15 akun toko · 3 marketplace · memimpin tim 4 orang
+          </p>
+          <p class="hero-sub">
+            <span data-i18n="hero_sub_1">Mengelola operasional toko dengan </span><em data-i18n="hero_sub_2">data &amp; sistem.</em>
+          </p>
+          <div class="ink-rule-sm" aria-hidden="true"></div>
+          <p class="hero-bio" data-i18n="hero_bio">
+            Saya mengembangkan Kanza Workspace dan formula rekap untuk merangkum pesanan, pencairan, serta mutasi stok gudang. Proyeksi laba per SKU membantu saya menimbang harga jual, promo, dan tampilan etalase Canva secara lebih terukur.
+          </p>
 
-        <div class="hero-actions">
-          <a href="https://demo.kanzaindonesia.my.id" target="_blank" rel="noopener" class="pill-btn primary">
-            <span data-i18n="cta_demo">Buka Demo Kanza</span>
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-          <a href="assets/CV-Alka-Febrianto.pdf" target="_blank" rel="noopener" class="pill-btn">
-            <i class="fa-solid fa-download"></i>
-            <span data-i18n="cta_cv">Unduh / Cetak CV</span>
-          </a>
-        </div>
+          <div class="hero-actions">
+            <a href="#case-study" class="pill-btn primary" id="ctaCaseStudy">
+              <span data-i18n="cta_case">Lihat Studi Kasus</span>
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+            <a href="assets/CV-Alka-Febrianto.pdf" target="_blank" rel="noopener" download="CV-Alka-Febrianto.pdf" class="pill-btn" id="ctaDownloadCv">
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              <span data-i18n="cta_cv">Unduh CV</span>
+            </a>
+          </div>
 
-        <div class="focus-row">
-          <span class="eyebrow" style="margin-right:4px;">Fokus:</span>
-          <a href="#systems" class="pill-chip">15 Toko Marketplace</a>
-          <a href="#systems" class="pill-chip">Dashboard &amp; Gudang</a>
-          <a href="#workbench" class="pill-chip">Formula HPP &amp; ROAS</a>
-          <a href="#gallery" class="pill-chip">Etalase Canva</a>
-        </div>
-      </div>
-
-      <!-- Right Taped Polaroid (Sunglasses + Brown Shirt) -->
-      <div class="hero-visual">
-        <svg aria-hidden="true" viewBox="0 0 140 140" class="svg-asterisk">
-          <path fill="currentColor" d="M58 6h24l-4 44 38-24 12 21-40 23 40 23-12 21-38-24 4 44H58l4-44-38 24-12-21 40-23-40-23 12-21 38 24z"></path>
-        </svg>
-
-        <div class="polaroid">
-          <div class="tape" aria-hidden="true"></div>
-          <img src="assets/photos/alka-hero.webp" alt="Alka Febrianto mengenakan kacamata hitam dan kemeja coklat">
-          <div class="polaroid-cap">
-            <span>ALKA FEBRIANTO</span>
-            <span>KEDIRI, ID</span>
+          <div class="focus-row">
+            <span class="eyebrow" style="margin-right:4px;" data-i18n="focus_lbl">Fokus:</span>
+            <a href="#case-study" class="pill-chip" data-i18n="chip_stores">15 Akun Toko</a>
+            <a href="#case-study" class="pill-chip" data-i18n="chip_dash">Dashboard &amp; Gudang</a>
+            <a href="#workbench" class="pill-chip" data-i18n="chip_formula">Formula HPP &amp; ROAS</a>
+            <a href="#gallery" class="pill-chip" data-i18n="chip_canva">Etalase Canva</a>
           </div>
         </div>
 
-        <svg aria-hidden="true" viewBox="0 0 48 48" class="svg-vermilion-star">
-          <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M24 4l5.5 14.5L44 19l-11 9.5L36.5 43 24 34.5 11.5 43 15 28.5 4 19l14.5-.5z"></path>
-        </svg>
-      </div>
-    </section>
+        <!-- Right Taped Polaroid -->
+        <div class="hero-visual">
+          <svg aria-hidden="true" viewBox="0 0 140 140" class="svg-asterisk">
+            <path fill="currentColor" d="M58 6h24l-4 44 38-24 12 21-40 23 40 23-12 21-38-24 4 44H58l4-44-38 24-12-21 40-23-40-23 12-21 38 24z"></path>
+          </svg>
 
-    <!-- Disciplines Ticker Bar -->
-    <div class="ticker-bar">
-      <span>Shopee (7 Toko)</span>
-      <span class="bold">TikTok Shop (7 Toko)</span>
-      <span>Lazada (1 Toko)</span>
-      <span class="bold">Kanza Workspace Demo</span>
-      <span>Formula Rekap &amp; HPP</span>
-      <span class="bold">Desain Etalase Canva</span>
-    </div>
+          <div class="polaroid">
+            <div class="tape" aria-hidden="true"></div>
+            <img src="assets/photos/alka-hero.webp" alt="Alka Febrianto mengenakan kacamata hitam dan kemeja coklat" width="840" height="1120" fetchpriority="high" decoding="async">
+            <div class="polaroid-cap">
+              <span>ALKA FEBRIANTO</span>
+              <span>KEDIRI, ID</span>
+            </div>
+          </div>
 
-    <!-- Editorial 3-Column Resume & Mini-Lab Grid -->
-    <section id="resume" class="resume-editorial">
-      <!-- Col 1: Experiences -->
-      <div>
-        <div class="section-heading">
-          <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-          <h2 data-i18n="h_exp">Pengalaman Kerja</h2>
+          <svg aria-hidden="true" viewBox="0 0 48 48" class="svg-vermilion-star">
+            <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M24 4l5.5 14.5L44 19l-11 9.5L36.5 43 24 34.5 11.5 43 15 28.5 4 19l14.5-.5z"></path>
+          </svg>
         </div>
+      </section>
 
-        <div class="ed-stack">
-          <article class="ed-entry">
-            <span class="ed-date">Apr 2026 s/d Sekarang</span>
-            <h3 class="ed-title">Supervisor Digital Marketing</h3>
-            <p class="ed-desc"><strong>PT Graha Medika Farma Perkasa.</strong> Memimpin operasional 15 akun toko di Shopee, TikTok Shop, dan Lazada dengan omzet bruto Rp2 hingga Rp5 miliar per bulan. Mengatur kalender promo, strategi harga, tim CS, host live, komunitas affiliator, hingga rekap profitabilitas dan dashboard analitik.</p>
-          </article>
-
-          <article class="ed-entry">
-            <span class="ed-date">Feb 2026 s/d Mar 2026</span>
-            <h3 class="ed-title">Staff Digital Marketing</h3>
-            <p class="ed-desc"><strong>PT Graha Medika Farma Perkasa.</strong> Menangani 4 akun toko di Shopee dan TikTok Shop dengan omzet bruto Rp70 hingga Rp150 juta per bulan. Fokus memperbarui visual etalase menggunakan Canva, menyusun jadwal konten media sosial, serta menjadi penanggung jawab sesi live harian sebelum dipromosikan menjadi Supervisor.</p>
-          </article>
-
-          <article class="ed-entry">
-            <span class="ed-date">Nov 2024 s/d Des 2024</span>
-            <h3 class="ed-title">Enumerator Lapangan</h3>
-            <p class="ed-desc"><strong>Badan Riset dan Inovasi Nasional (BRIN).</strong> Mengumpulkan data Baseline Survey 2024 di wilayah Bondowoso dengan rasio sampling demografis 1:1 secara presisi. Seluruh data diproses secara real time melalui aplikasi internal sesuai standar SOP proyek.</p>
-          </article>
-
-          <article class="ed-entry">
-            <span class="ed-date">2017 &amp; 2022</span>
-            <h3 class="ed-title">Magang Teknis &amp; Riset</h3>
-            <p class="ed-desc"><strong>ProCodeCG &amp; Tiga A Komputer.</strong> Meneliti teknologi blockchain dan membuat smart contract token di jaringan testnet bersama tim di Bandung, serta pernah membantu konfigurasi jaringan komputer ujian nasional di Kediri.</p>
-          </article>
-        </div>
+      <!-- Disciplines Ticker Bar -->
+      <div class="ticker-bar" aria-label="Ringkasan Kanal &amp; Keahlian">
+        <span data-i18n="tick_1">Shopee (7 Toko)</span>
+        <span class="bold" data-i18n="tick_2">TikTok Shop (7 Toko)</span>
+        <span data-i18n="tick_3">Lazada (1 Toko)</span>
+        <span class="bold" data-i18n="tick_4">Kanza Workspace (Studi Kasus)</span>
+        <span data-i18n="tick_5">Formula Rekap &amp; HPP</span>
+        <span class="bold" data-i18n="tick_6">Desain Etalase Canva</span>
       </div>
 
-      <!-- Col 2: Education & Aptitudes -->
-      <div class="ed-stack" style="gap:24px;">
+      <!-- 01 / Studi Kasus Kanza Workspace + Simulasi Formula (Placed BEFORE Work Experience) -->
+      <section id="case-study">
+        <div class="chapter-head">
+          <div>
+            <span class="eyebrow" data-i18n="ch1_eye">01 / Studi Kasus &amp; Alat Kerja</span>
+            <h2 class="chapter-title"><span data-i18n="ch1_t1">Kanza Workspace &amp; </span><em data-i18n="ch1_t2">Simulasi Rumus.</em></h2>
+          </div>
+          <a href="#workbench" class="pill-btn sm" data-i18n="ch1_jump_sim">
+            <span>Coba Simulasi Formula</span>
+            <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="systems-two-col">
+          <!-- .01 Studi Kasus: Kanza Workspace -->
+          <article class="zine-card" id="systems">
+            <div class="card-head-row">
+              <div>
+                <span class="chapter-num">.01</span>
+                <strong class="card-head-title" data-i18n="cs_title">Studi Kasus: Kanza Workspace</strong>
+              </div>
+              <span class="eyebrow" data-i18n="cs_badge">Web Internal</span>
+            </div>
+
+            <!-- Masalah -> Kontribusi -> Alur -> Hasil -->
+            <div class="case-grid">
+              <div class="case-block">
+                <span class="case-lbl" data-i18n="cs_prob_lbl">Masalah</span>
+                <p data-i18n="cs_prob_txt">Operasional 15 akun toko lintas Shopee, TikTok Shop, dan Lazada menghasilkan ekspor pesanan, potongan platform, dan mutasi stok fisik yang terpisah di banyak file sehingga sulit dipantau cepat saat menyusun promo.</p>
+              </div>
+              <div class="case-block">
+                <span class="case-lbl" data-i18n="cs_role_lbl">Kontribusi Alka</span>
+                <p data-i18n="cs_role_txt">Merancang struktur Master Harga, alur validasi resi gudang, pembagian 5 peran akses tim, dan mengembangkan web dashboard internal ini dengan bantuan AI sebagai pusat monitoring operasional.</p>
+              </div>
+            </div>
+
+            <!-- Annotated Flow Illustration (Explicitly Labeled Synthetic Illustration) -->
+            <div class="flow-diagram" aria-label="Ilustrasi alur kerja Kanza Workspace">
+              <div class="flow-head">
+                <span class="eyebrow" data-i18n="flow_eyebrow">Alur Kerja Utama</span>
+                <span class="flow-tag" data-i18n="flow_badge">ILUSTRASI ALUR • DATA SINTETIS</span>
+              </div>
+              <div class="flow-steps">
+                <div class="flow-node">
+                  <span class="flow-step-num">01</span>
+                  <strong data-i18n="flow_s1_t">Ekspor 3 Marketplace</strong>
+                  <small data-i18n="flow_s1_d">Laporan pesanan &amp; pencairan Shopee, TikTok Shop, Lazada.</small>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="flow-step-num">02</span>
+                  <strong data-i18n="flow_s2_t">Master Harga &amp; Resi</strong>
+                  <small data-i18n="flow_s2_d">Hitung potongan per SKU &amp; validasi paket lewat barcode.</small>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="flow-step-num">03</span>
+                  <strong data-i18n="flow_s3_t">Proyeksi &amp; Keputusan</strong>
+                  <small data-i18n="flow_s3_d">Proyeksi laba bersih per SKU sebagai dasar harga &amp; promo.</small>
+                </div>
+              </div>
+              <p class="flow-proof" data-i18n="cs_result_txt">
+                <strong>Hasil yang dapat dibuktikan:</strong> Laporan 3 marketplace, proyeksi margin per SKU, mutasi stok/retur, dan rapor kreator PDF tergabung dalam satu ruang kerja berbasis peran yang versi demo sintetisnya dapat diuji publik.
+              </p>
+            </div>
+
+            <div class="tab-strip" role="tablist" aria-label="Modul Kanza Workspace">
+              <button type="button" class="pill-chip active" data-ktab="k-bi" role="tab" aria-selected="true" aria-controls="k-bi" tabindex="0" data-i18n="ktab_bi">Analitik</button>
+              <button type="button" class="pill-chip" data-ktab="k-wh" role="tab" aria-selected="false" aria-controls="k-wh" tabindex="-1" data-i18n="ktab_wh">Gudang</button>
+              <button type="button" class="pill-chip" data-ktab="k-cr" role="tab" aria-selected="false" aria-controls="k-cr" tabindex="-1" data-i18n="ktab_cr">Kreator</button>
+              <button type="button" class="pill-chip" data-ktab="k-ar" role="tab" aria-selected="false" aria-controls="k-ar" tabindex="-1" data-i18n="ktab_ar">Akses Tim</button>
+            </div>
+
+            <div class="panel-pane active" id="k-bi" role="tabpanel">
+              <p class="pane-lead" data-i18n="kbi_lead">Merangkum data pesanan dan pencairan dari beberapa toko ke dalam satu tampilan proyeksi margin.</p>
+              <ul class="compact-bullets">
+                <li data-i18n="kbi_b1">Membaca ekspor pesanan dan pencairan dari Shopee, TikTok Shop, dan Lazada.</li>
+                <li data-i18n="kbi_b2">Menghitung proyeksi laba bersih setelah HPP, potongan platform, komisi affiliate, dan iklan.</li>
+                <li data-i18n="kbi_b3">Memetakan sebaran wilayah pembeli serta frekuensi repeat order untuk evaluasi stok.</li>
+              </ul>
+            </div>
+
+            <div class="panel-pane" id="k-wh" role="tabpanel">
+              <p class="pane-lead" data-i18n="kwh_lead">Menghubungkan data pesanan marketplace dengan pengecekan fisik paket di gudang.</p>
+              <ul class="compact-bullets">
+                <li data-i18n="kwh_b1">Validasi resi pengiriman memakai scanner barcode atau kamera untuk mencegah pengiriman ganda atau tertukar.</li>
+                <li data-i18n="kwh_b2">Pencatatan barang masuk produksi, keluar tervalidasi, serta pemeriksaan paket retur.</li>
+                <li data-i18n="kwh_b3">Ekspor ringkasan mutasi dan invoice gudang ke format siap cetak.</li>
+              </ul>
+            </div>
+
+            <div class="panel-pane" id="k-cr" role="tabpanel">
+              <p class="pane-lead" data-i18n="kcr_lead">Membantu evaluasi performa affiliator dan distribusi sampel produk secara terukur.</p>
+              <ul class="compact-bullets">
+                <li data-i18n="kcr_b1">Membandingkan pengiriman sampel dengan kontribusi penjualan tiap variasi produk.</li>
+                <li data-i18n="kcr_b2">Menghasilkan rapor performa kreator berbentuk PDF untuk evaluasi bulanan.</li>
+              </ul>
+            </div>
+
+            <div class="panel-pane" id="k-ar" role="tabpanel">
+              <p class="pane-lead" data-i18n="kar_lead">Hak akses dibagi sesuai fungsi divisi agar data operasional tetap rapi.</p>
+              <ul class="compact-bullets">
+                <li data-i18n="kar_b1">Tersedia 5 peran terpisah: Pemilik, Keuangan, Gudang, Tim Packing &amp; Scanner, serta Viewer.</li>
+                <li data-i18n="kar_b2">Dilengkapi pencadangan dan pemulihan data bertahap untuk menangani ribuan baris pesanan.</li>
+              </ul>
+            </div>
+
+            <div class="mini-metrics">
+              <div class="mini-stat"><small data-i18n="ms_scope_lbl">Lingkup Kerja</small><strong data-i18n="ms_scope_val">15 Akun Toko</strong></div>
+              <div class="mini-stat"><small data-i18n="ms_roles_lbl">Hak Akses</small><strong data-i18n="ms_roles_val">5 Peran</strong></div>
+              <div class="mini-stat"><small data-i18n="ms_demo_lbl">Demo Publik</small><strong data-i18n="ms_demo_val">Data Sintetis</strong></div>
+            </div>
+
+            <!-- Public Demo Callout (Separated from 15-store work scope) -->
+            <div class="demo-callout">
+              <div class="demo-callout-copy">
+                <span class="eyebrow" data-i18n="demo_box_eye">Akses Demo Publik (Data Sintetis)</span>
+                <p data-i18n="demo_box_hint">
+                  Di halaman login demo, masukkan password <button type="button" class="copy-inline-btn" data-copy-text="demo" data-copy-fallback="demoPassFallback" aria-label="Salin password demo"><span>demo</span><i class="fa-regular fa-copy" aria-hidden="true"></i></button> (seluruh isi demo memakai data dummy/sintetis yang terpisah dari 15 akun toko kerja).
+                </p>
+                <div class="copy-fallback" id="demoPassFallback" hidden></div>
+                <p class="demo-try" data-i18n="demo_box_try">
+                  <strong>Yang bisa dicoba:</strong> masuk lalu buka menu <em>Master Harga</em> untuk melihat struktur fee per platform, atau menu <em>Validasi Resi</em> untuk menguji alur cek paket.
+                </p>
+              </div>
+              <a href="https://demo.kanzaindonesia.my.id" target="_blank" rel="noopener" class="pill-btn sm secondary" id="ctaPublicDemo">
+                <span data-i18n="cta_demo_pub">Buka Demo (Data Sintetis)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- .02 Live Formula & Warehouse Workbench -->
+          <article class="zine-card" id="workbench">
+            <div class="card-head-row" style="flex-wrap:wrap;">
+              <div>
+                <span class="chapter-num">.02</span>
+                <strong class="card-head-title" data-i18n="sim_title">Simulasi Formula</strong>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;" role="tablist" aria-label="Mode Simulasi">
+                <button type="button" class="pill-chip active" data-sim="sim-mp" role="tab" aria-selected="true" aria-controls="sim-mp" tabindex="0" data-i18n="sim_tab_profit">Profit</button>
+                <button type="button" class="pill-chip" data-sim="sim-sell" role="tab" aria-selected="false" aria-controls="sim-sell" tabindex="-1" data-i18n="sim_tab_sell">Harga Jual</button>
+                <button type="button" class="pill-chip" data-sim="sim-wh" role="tab" aria-selected="false" aria-controls="sim-wh" tabindex="-1" data-i18n="sim_tab_wh">Gudang</button>
+              </div>
+            </div>
+
+            <!-- Shared Platform Selector + Fee Assumptions for BOTH Profit & Harga Jual -->
+            <div id="platformControls">
+              <div id="platformBar" class="tab-strip" style="margin-bottom:8px;">
+                <button type="button" class="pill-chip active" data-preset="shopee">Shopee</button>
+                <button type="button" class="pill-chip" data-preset="tiktok">TikTok</button>
+                <button type="button" class="pill-chip" data-preset="lazada">Lazada</button>
+              </div>
+
+              <p class="sim-note" data-i18n="sim_assumption_note">
+                Asumsi simulasi (bukan tarif resmi terbaru). Fee persentase, affiliate, dan iklan dihitung dari <strong>Harga Efektif (Harga Jual − Voucher)</strong>, ditambah biaya tetap per pesanan.
+              </p>
+
+              <details class="fee-details" id="feeDetailsBox">
+                <summary>
+                  <span id="feeSummaryLabel">Asumsi Fee Shopee (18,75% + Rp3.250)</span>
+                  <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                </summary>
+                <div class="fee-grid" id="feeInputsGrid"></div>
+                <div class="field-error" id="feeFormErr" role="alert" aria-live="polite"></div>
+              </details>
+            </div>
+
+            <!-- Mode 1: Simulasi Profit -->
+            <div class="panel-pane active" id="sim-mp">
+              <div class="form-grid-2">
+                <div class="z-field">
+                  <label for="mpPrice" data-i18n="lbl_price">Harga Jual (Rp)</label>
+                  <input type="number" id="mpPrice" value="100000" min="0" step="500">
+                  <span class="field-error" id="mpPriceErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="mpVoucher" data-i18n="lbl_voucher">Voucher Toko (Rp)</label>
+                  <input type="number" id="mpVoucher" value="0" min="0" step="500">
+                  <span class="field-error" id="mpVoucherErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="mpHpp" data-i18n="lbl_hpp">HPP Produk (Rp)</label>
+                  <input type="number" id="mpHpp" value="24500" min="0" step="500">
+                  <span class="field-error" id="mpHppErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="mpAffPct" data-i18n="lbl_aff">Komisi Affiliate (%)</label>
+                  <input type="number" id="mpAffPct" value="10" min="0" max="100" step="0.5">
+                  <span class="field-error" id="mpAffPctErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field z-field-full">
+                  <label for="mpAdsPct" data-i18n="lbl_ads">Alokasi Iklan / Ads (%)</label>
+                  <input type="number" id="mpAdsPct" value="8" min="0" max="100" step="0.5">
+                  <span class="field-error" id="mpAdsPctErr" role="alert" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="mini-metrics">
+                <div class="mini-stat"><small data-i18n="out_cut_lbl">Total Potongan</small><strong id="outCut">—</strong></div>
+                <div class="mini-stat"><small data-i18n="out_net_lbl">Laba Bersih</small><strong id="outNet">—</strong></div>
+                <div class="mini-stat"><small data-i18n="out_roas_lbl">ROAS Impas</small><strong id="outRoas">—</strong></div>
+              </div>
+              <div class="sim-explain" id="mpExplain" aria-live="polite"></div>
+              <div class="breakdown-chips" id="feeBreakdownChips"></div>
+
+              <div class="formula-box">
+                <div class="formula-strip">
+                  <code id="mpFormula"></code>
+                  <button type="button" class="pill-chip" data-copy="mpFormula" data-i18n="btn_copy">Salin</button>
+                </div>
+                <p class="formula-meta" data-i18n="mp_formula_meta">
+                  Pseudorumus perhitungan: harga dikurangi voucher terlebih dahulu, lalu hasilnya dikalikan total persentase fee, affiliate, dan iklan.
+                </p>
+                <div class="copy-fallback" id="mpFormulaFallback" hidden></div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Kalkulator Harga Jual Minimum -->
+            <div class="panel-pane" id="sim-sell">
+              <div class="form-grid-2">
+                <div class="z-field">
+                  <label for="sellHpp" data-i18n="lbl_hpp">HPP Produk (Rp)</label>
+                  <input type="number" id="sellHpp" value="24500" min="0" step="500">
+                  <span class="field-error" id="sellHppErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="sellVoucher" data-i18n="lbl_voucher">Voucher Toko (Rp)</label>
+                  <input type="number" id="sellVoucher" value="0" min="0" step="500">
+                  <span class="field-error" id="sellVoucherErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="sellAffPct" data-i18n="lbl_aff">Komisi Affiliate (%)</label>
+                  <input type="number" id="sellAffPct" value="10" min="0" max="100" step="0.5">
+                  <span class="field-error" id="sellAffPctErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="sellAdsPct" data-i18n="lbl_ads_short">Alokasi Iklan (%)</label>
+                  <input type="number" id="sellAdsPct" value="8" min="0" max="100" step="0.5">
+                  <span class="field-error" id="sellAdsPctErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="sellMode" data-i18n="lbl_target_mode">Target Laba</label>
+                  <select id="sellMode">
+                    <option value="margin" selected data-i18n="opt_margin">Target Margin (%)</option>
+                    <option value="nett" data-i18n="opt_nett">Target Nett (Rp)</option>
+                  </select>
+                </div>
+                <div class="z-field">
+                  <label for="sellTarget" id="sellTargetLbl" data-i18n="opt_margin">Target Margin (%)</label>
+                  <input type="number" id="sellTarget" value="25" min="0" step="1">
+                  <span class="field-error" id="sellTargetErr" role="alert" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="mini-metrics">
+                <div class="mini-stat"><small data-i18n="out_rec_lbl">Harga Minimum</small><strong id="outRecPrice" style="color:var(--primary);">—</strong></div>
+                <div class="mini-stat"><small data-i18n="out_reccut_lbl">Est. Potongan</small><strong id="outRecCut">—</strong></div>
+                <div class="mini-stat"><small data-i18n="out_recnet_lbl">Est. Laba Bersih</small><strong id="outRecNet">—</strong></div>
+              </div>
+              <div class="sim-explain" id="sellExplain" aria-live="polite"></div>
+
+              <div class="formula-box">
+                <div class="formula-strip">
+                  <code id="sellFormula"></code>
+                  <button type="button" class="pill-chip" data-copy="sellFormula" data-i18n="btn_copy">Salin</button>
+                </div>
+                <p class="formula-meta" id="sellFormulaMeta" data-i18n="sell_formula_meta_margin">
+                  Pseudorumus harga minimum: hasil dibulatkan ke atas ke rupiah penuh lalu dicek ulang agar target margin tetap tercapai setelah voucher.
+                </p>
+                <div class="copy-fallback" id="sellFormulaFallback" hidden></div>
+              </div>
+            </div>
+
+            <!-- Mode 3: Rekonsiliasi Gudang -->
+            <div class="panel-pane" id="sim-wh">
+              <div class="form-grid-2">
+                <div class="z-field">
+                  <label for="whInit" data-i18n="lbl_wh_init">Stok Awal (Unit)</label>
+                  <input type="number" id="whInit" value="1450" min="0" step="1">
+                  <span class="field-error" id="whInitErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="whIn" data-i18n="lbl_wh_in">Barang Masuk (Unit)</label>
+                  <input type="number" id="whIn" value="2800" min="0" step="1">
+                  <span class="field-error" id="whInErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="whRet" data-i18n="lbl_wh_ret">Retur Layak Jual (Unit)</label>
+                  <input type="number" id="whRet" value="48" min="0" step="1">
+                  <span class="field-error" id="whRetErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field">
+                  <label for="whOut" data-i18n="lbl_wh_out">Keluar Tervalidasi (Unit)</label>
+                  <input type="number" id="whOut" value="3120" min="0" step="1">
+                  <span class="field-error" id="whOutErr" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="z-field z-field-full">
+                  <label for="whOp" data-i18n="lbl_wh_op">Hasil Opname Fisik (Unit)</label>
+                  <input type="number" id="whOp" value="1178" min="0" step="1">
+                  <span class="field-error" id="whOpErr" role="alert" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="mini-metrics">
+                <div class="mini-stat"><small data-i18n="out_sys_lbl">Stok Sistem</small><strong id="outSys">—</strong></div>
+                <div class="mini-stat"><small data-i18n="out_var_lbl">Selisih</small><strong id="outVar">—</strong></div>
+                <div class="mini-stat"><small data-i18n="out_acc_lbl">Akurasi</small><strong id="outAcc">—</strong></div>
+              </div>
+              <div class="sim-explain" id="whExplain" aria-live="polite"></div>
+
+              <div class="formula-box">
+                <div class="formula-strip">
+                  <code id="whFormula"></code>
+                  <button type="button" class="pill-chip" data-copy="whFormula" data-i18n="btn_copy">Salin</button>
+                </div>
+                <p class="formula-meta" data-i18n="wh_formula_meta">
+                  Pseudorumus rekonsiliasi: jika Stok Sistem 0 atau negatif, persentase akurasi tidak dihitung (ditampilkan Cocok, N/A, atau Perlu diperiksa).
+                </p>
+                <div class="copy-fallback" id="whFormulaFallback" hidden></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <hr class="hairline">
+
+      <!-- 02 / Editorial 3-Column Resume & Direct Contact -->
+      <section id="resume" class="resume-editorial">
+        <!-- Col 1: Experiences -->
         <div>
           <div class="section-heading">
             <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-            <h2 data-i18n="h_edu">Pendidikan</h2>
+            <h2 data-i18n="h_exp">Pengalaman Kerja</h2>
           </div>
 
           <div class="ed-stack">
             <article class="ed-entry">
-              <span class="ed-date">2019 s/d 2023</span>
-              <h3 class="ed-title">Universitas Telkom</h3>
-              <p class="ed-desc">Sarjana Teknik Komputer (S.T.) dengan IPK 3,29. Mengerjakan tugas akhir alat pemberi pakan ikan multikolam berbasis IoT sebagai programmer Arduino.</p>
+              <span class="ed-date" data-i18n="exp1_date">Apr 2026 s/d Sekarang</span>
+              <h3 class="ed-title" data-i18n="exp1_title">Supervisor Digital Marketing</h3>
+              <p class="ed-desc" data-i18n="exp1_desc"><strong>PT Graha Medika Farma Perkasa.</strong> Memimpin tim digital marketing beranggotakan 4 orang dan mengelola operasional 15 akun toko di Shopee, TikTok Shop, serta Lazada dengan omzet bruto akun yang dikelola sebesar Rp2 hingga Rp5 miliar per bulan. Menyusun formula Google Sheets untuk rekap keuangan dan simulasi harga jual, mengatur kampanye, serta mengembangkan dashboard internal Kanza Workspace.</p>
             </article>
+
             <article class="ed-entry">
-              <span class="ed-date">2019 s/d 2025</span>
-              <h3 class="ed-title">Pelatihan &amp; Sertifikasi</h3>
-              <p class="ed-desc">Lulus Strategic Marketing Communication di Talenthub Indonesia, bersertifikasi BNSP Junior Network Administrator dan Junior Cyber Security, serta mengikuti pelatihan Cisco CCNA, Google IT Support, dan Google Digital Garage.</p>
+              <span class="ed-date" data-i18n="exp2_date">Feb 2026 s/d Mar 2026</span>
+              <h3 class="ed-title" data-i18n="exp2_title">Staff Digital Marketing</h3>
+              <p class="ed-desc" data-i18n="exp2_desc"><strong>PT Graha Medika Farma Perkasa.</strong> Menangani 4 akun toko di Shopee dan TikTok Shop dengan omzet bruto akun yang dikelola sebesar Rp70 hingga Rp150 juta per bulan. Fokus memperbarui visual etalase menggunakan Canva, menyusun jadwal konten media sosial, serta menjadi penanggung jawab sesi live harian sebelum dipromosikan menjadi Supervisor.</p>
+            </article>
+
+            <article class="ed-entry">
+              <span class="ed-date" data-i18n="exp3_date">Nov 2024 s/d Des 2024</span>
+              <h3 class="ed-title" data-i18n="exp3_title">Enumerator Lapangan</h3>
+              <p class="ed-desc" data-i18n="exp3_desc"><strong>Badan Riset dan Inovasi Nasional (BRIN).</strong> Mengumpulkan data Baseline Survey 2024 di wilayah Bondowoso dengan rasio sampling demografis 1:1 secara presisi. Seluruh data diproses secara real time melalui aplikasi internal sesuai standar SOP proyek.</p>
+            </article>
+
+            <article class="ed-entry">
+              <span class="ed-date" data-i18n="exp4_date">2017 &amp; 2022</span>
+              <h3 class="ed-title" data-i18n="exp4_title">Magang Teknis &amp; Riset</h3>
+              <p class="ed-desc" data-i18n="exp4_desc"><strong>ProCodeCG &amp; Tiga A Komputer.</strong> Meneliti teknologi blockchain dan membuat smart contract token di jaringan testnet bersama tim di Bandung, serta pernah membantu konfigurasi jaringan komputer ujian nasional di Kediri.</p>
             </article>
           </div>
         </div>
 
-        <div>
-          <div class="section-heading">
-            <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-            <h2 data-i18n="h_apt">Keahlian</h2>
-          </div>
-          <div class="focus-row">
-            <span class="pill-chip">Marketplace Ops</span>
-            <span class="pill-chip">Sheets &amp; Excel Formula</span>
-            <span class="pill-chip">Sistem Gudang</span>
-            <span class="pill-chip">Canva &amp; AI Tools</span>
-            <span class="pill-chip">Live &amp; Affiliate</span>
-            <span class="pill-chip">Dasar Python &amp; C</span>
-          </div>
-        </div>
-      </div>
+        <!-- Col 2: Education, Certifications, Organization & Skills -->
+        <div class="ed-stack" style="gap:24px;">
+          <div>
+            <div class="section-heading">
+              <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+              <h2 data-i18n="h_edu">Pendidikan</h2>
+            </div>
 
-      <!-- Col 3: Mini Web Lab & Contact -->
-      <div class="ed-stack" style="gap:24px;">
-        <div>
-          <div class="section-heading">
-            <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-            <h2 data-i18n="h_lab">Web Lab</h2>
+            <div class="ed-stack">
+              <article class="ed-entry">
+                <span class="ed-date" data-i18n="edu1_date">2019 s/d 2023</span>
+                <h3 class="ed-title" data-i18n="edu1_title">Universitas Telkom</h3>
+                <p class="ed-desc" data-i18n="edu1_desc">Sarjana Teknik Komputer (S.T.) dengan IPK 3,29. Mengerjakan tugas akhir alat pemberi pakan ikan multikolam berbasis IoT sebagai programmer Arduino.</p>
+              </article>
+              <article class="ed-entry">
+                <span class="ed-date" data-i18n="edu2_date">2019 s/d 2025</span>
+                <h3 class="ed-title" data-i18n="edu2_title">Pelatihan &amp; Sertifikasi</h3>
+                <p class="ed-desc" data-i18n="edu2_desc">Lulus Strategic Marketing Communication di Talenthub Indonesia, bersertifikasi BNSP Junior Network Administrator dan Junior Cyber Security, serta mengikuti pelatihan Cisco CCNA, Google IT Support, dan Google Digital Garage.</p>
+              </article>
+              <article class="ed-entry">
+                <span class="ed-date" data-i18n="org1_date">2020 s/d 2023</span>
+                <h3 class="ed-title" data-i18n="org1_title">Organisasi · Yayasan Qurrota A'yun</h3>
+                <p class="ed-desc" data-i18n="org1_desc">Ketua Divisi Kebersihan (2020–2023) serta Ketua Divisi Konsumsi untuk kegiatan Idul Adha dan acara Outing Vol. 12 di Bandung.</p>
+              </article>
+            </div>
           </div>
 
-          <div class="lab-mini-grid">
-            <a href="regresi/" target="_blank" rel="noopener" class="lab-tile">
-              <i class="fa-solid fa-chart-line"></i>
-              <strong>Regresi OLS</strong>
-              <small>/regresi ↗</small>
-            </a>
-            <a href="deadblock/" target="_blank" rel="noopener" class="lab-tile">
-              <i class="fa-solid fa-microchip"></i>
-              <strong>Banker’s OS</strong>
-              <small>/deadblock ↗</small>
-            </a>
-            <a href="lahan/" target="_blank" rel="noopener" class="lab-tile">
-              <i class="fa-solid fa-record-vinyl"></i>
-              <strong>Music Zone</strong>
-              <small>/lahan ↗</small>
-            </a>
-            <a href="gmail/" target="_blank" rel="noopener" class="lab-tile">
-              <i class="fa-solid fa-at"></i>
-              <strong>Gmail Dot</strong>
-              <small>/gmail ↗</small>
-            </a>
+          <div>
+            <div class="section-heading">
+              <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+              <h2 data-i18n="h_apt">Keahlian</h2>
+            </div>
+            <div class="focus-row">
+              <span class="pill-chip" data-i18n="sk_1">Marketplace Ops</span>
+              <span class="pill-chip" data-i18n="sk_2">Sheets &amp; Excel Formula</span>
+              <span class="pill-chip" data-i18n="sk_3">Sistem Gudang</span>
+              <span class="pill-chip" data-i18n="sk_4">Canva &amp; AI Tools</span>
+              <span class="pill-chip" data-i18n="sk_5">Live &amp; Affiliate</span>
+              <span class="pill-chip" data-i18n="sk_6">Dasar Python &amp; C</span>
+            </div>
           </div>
         </div>
 
-        <div>
-          <div class="section-heading">
-            <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-            <h2>Kontak</h2>
-          </div>
+        <!-- Col 3: Direct Contact -->
+        <div class="ed-stack" style="gap:24px;">
+          <div>
+            <div class="section-heading">
+              <svg class="star4" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+              <h2 data-i18n="h_contact">Kontak</h2>
+            </div>
 
-          <div class="contact-list">
-            <button type="button" class="contact-row" id="copyEmailBtn">
-              <span class="contact-ico"><i class="fa-regular fa-envelope"></i></span>
-              <span id="emailTxt">alkakeyen@gmail.com</span>
-            </button>
-            <a href="https://wa.me/6282173285241" target="_blank" rel="noopener" class="contact-row">
-              <span class="contact-ico"><i class="fa-brands fa-whatsapp"></i></span>
-              <span>+62 821-7328-5241</span>
-            </a>
-            <a href="https://www.linkedin.com/in/alkafei/" target="_blank" rel="noopener" class="contact-row">
-              <span class="contact-ico"><i class="fa-brands fa-linkedin-in"></i></span>
-              <span>linkedin.com/in/alkafei</span>
-            </a>
-            <a href="https://github.com/alkafei" target="_blank" rel="noopener" class="contact-row">
-              <span class="contact-ico"><i class="fa-brands fa-github"></i></span>
-              <span>github.com/alkafei</span>
-            </a>
+            <div class="contact-list">
+              <button type="button" class="contact-row" id="copyEmailBtn" aria-label="Salin alamat email alkakeyen@gmail.com">
+                <span class="contact-ico"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                <span id="emailTxt">alkakeyen@gmail.com</span>
+              </button>
+              <div class="copy-fallback" id="emailCopyFallback" hidden></div>
+              <a href="https://wa.me/6282173285241" target="_blank" rel="noopener" class="contact-row">
+                <span class="contact-ico"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                <span>+62 821-7328-5241</span>
+              </a>
+              <a href="https://www.linkedin.com/in/alkafei/" target="_blank" rel="noopener" class="contact-row">
+                <span class="contact-ico"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+                <span>linkedin.com/in/alkafei</span>
+              </a>
+              <a href="https://github.com/alkafei" target="_blank" rel="noopener" class="contact-row">
+                <span class="contact-ico"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                <span>github.com/alkafei</span>
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <hr class="hairline">
+      <hr class="hairline">
 
-    <!-- 01 / Selected Systems (Kanza Demo + Live Formula Workbench Side-by-Side) -->
-    <section id="systems">
-      <div class="chapter-head">
-        <div>
-          <span class="eyebrow" data-i18n="ch1_eye">01 / Sistem &amp; Alat Kerja</span>
-          <h2 class="chapter-title"><span data-i18n="ch1_t1">Dashboard, Rumus &amp; </span><em data-i18n="ch1_t2">Alur Gudang.</em></h2>
+      <!-- 03 / Visual Etalase & Banner Gallery -->
+      <section id="gallery">
+        <div class="chapter-head">
+          <div>
+            <span class="eyebrow" data-i18n="gal_eye">03 / Visual Etalase</span>
+            <h2 class="chapter-title"><span data-i18n="gal_t1">Kumpulan desain </span><em data-i18n="gal_t2">etalase &amp; promo.</em></h2>
+          </div>
+          <div class="tab-strip" style="margin:0;">
+            <button type="button" class="pill-chip active" data-filter="all" data-i18n="f_all">Semua</button>
+            <button type="button" class="pill-chip" data-filter="etalase" data-i18n="f_etalase">Etalase &amp; Paket</button>
+            <button type="button" class="pill-chip" data-filter="banner" data-i18n="f_banner">Banner &amp; Sosial</button>
+          </div>
         </div>
-        <a href="https://demo.kanzaindonesia.my.id" target="_blank" rel="noopener" class="pill-btn sm secondary">
-          <span>demo.kanzaindonesia.my.id</span>
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
 
-      <div class="systems-two-col">
-        <!-- .01 Kanza Workspace Demo -->
-        <article class="zine-card">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;">
-            <div>
-              <span class="chapter-num">.01</span>
-              <strong style="font-size:17px;text-transform:uppercase;">Kanza Workspace Demo</strong>
-            </div>
-            <span class="eyebrow">Data Dummy</span>
-          </div>
-
-          <div class="tab-strip">
-            <button type="button" class="pill-chip active" data-ktab="k-bi">Analitik</button>
-            <button type="button" class="pill-chip" data-ktab="k-wh">Gudang</button>
-            <button type="button" class="pill-chip" data-ktab="k-cr">Kreator</button>
-            <button type="button" class="pill-chip" data-ktab="k-ar">Akses Tim</button>
-          </div>
-
-          <div class="panel-pane active" id="k-bi">
-            <p style="margin:0;font-size:13px;color:var(--muted);">Web dashboard internal yang saya kembangkan dengan bantuan AI untuk merangkum data penjualan banyak toko dalam satu tempat. Versi demo menggunakan data dummy khusus portofolio.</p>
-            <ul class="compact-bullets">
-              <li>Membaca laporan pesanan dan pencairan dari Shopee, TikTok Shop, dan Lazada.</li>
-              <li>Menghitung proyeksi laba bersih setelah dikurangi HPP, potongan platform, dan biaya iklan.</li>
-              <li>Memetakan daerah asal pembeli serta kebiasaan repeat order sebagai bahan evaluasi stok.</li>
-            </ul>
-          </div>
-
-          <div class="panel-pane" id="k-wh">
-            <p style="margin:0;font-size:13px;color:var(--muted);">Modul operasional untuk menghubungkan data pesanan online dengan kondisi stok fisik di gudang.</p>
-            <ul class="compact-bullets">
-              <li>Validasi resi pengiriman memakai scanner barcode atau kamera agar paket tidak tertukar atau terkirim ganda.</li>
-              <li>Pencatatan arus barang masuk produksi, barang keluar, serta pemeriksaan paket retur.</li>
-              <li>Ekspor laporan ringkasan mutasi dan invoice gudang ke format siap cetak.</li>
-            </ul>
-          </div>
-
-          <div class="panel-pane" id="k-cr">
-            <p style="margin:0;font-size:13px;color:var(--muted);">Alat bantu untuk mengevaluasi kinerja affiliator dan pengiriman sampel produk secara lebih terukur.</p>
-            <ul class="compact-bullets">
-              <li>Membandingkan jumlah sampel yang dikirim dengan kontribusi penjualan tiap variasi produk.</li>
-              <li>Membuat rapor performa kreator berbentuk PDF secara otomatis untuk kebutuhan evaluasi bulanan.</li>
-            </ul>
-          </div>
-
-          <div class="panel-pane" id="k-ar">
-            <p style="margin:0;font-size:13px;color:var(--muted);">Pengaturan hak akses dipisah sesuai kebutuhan tiap divisi agar alur kerja tim tetap rapi dan aman.</p>
-            <ul class="compact-bullets">
-              <li>Tersedia 5 peran terpisah: Pemilik, Keuangan, Gudang, Tim Packing &amp; Scanner, serta Viewer.</li>
-              <li>Dilengkapi fitur pencadangan dan pemulihan data bertahap untuk menangani ribuan baris pesanan.</li>
-            </ul>
-          </div>
-
-          <div class="mini-metrics">
-            <div class="mini-stat"><small>Ekosistem</small><strong>15 Toko</strong></div>
-            <div class="mini-stat"><small>Akses</small><strong>5 Peran</strong></div>
-            <div class="mini-stat"><small>Mode</small><strong>Data Dummy</strong></div>
-          </div>
-        </article>
-
-        <!-- .02 Live Formula & Warehouse Workbench -->
-        <article class="zine-card" id="workbench">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <div>
-              <span class="chapter-num">.02</span>
-              <strong style="font-size:17px;text-transform:uppercase;">Simulasi Formula</strong>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px;">
-              <button type="button" class="pill-chip active" data-sim="sim-mp">Profit</button>
-              <button type="button" class="pill-chip" data-sim="sim-sell">Harga Jual</button>
-              <button type="button" class="pill-chip" data-sim="sim-wh">Gudang</button>
-            </div>
-          </div>
-
-          <!-- Shared Platform Selector for Profit & Harga Jual -->
-          <div id="platformBar" class="tab-strip" style="margin-bottom:10px;">
-            <button type="button" class="pill-chip active" data-preset="shopee">Shopee</button>
-            <button type="button" class="pill-chip" data-preset="tiktok">TikTok</button>
-            <button type="button" class="pill-chip" data-preset="lazada">Lazada</button>
-          </div>
-
-          <!-- Mode 1: Simulasi Profit (Master Harga Comprehensive Fee) -->
-          <div class="panel-pane active" id="sim-mp">
-            <div class="form-grid-2">
-              <div class="z-field"><label for="mpPrice">Harga Jual (Rp)</label><input type="number" id="mpPrice" value="89000" step="500"></div>
-              <div class="z-field"><label for="mpVoucher">Voucher Toko (Rp)</label><input type="number" id="mpVoucher" value="0" step="500"></div>
-              <div class="z-field"><label for="mpHpp">HPP Produk (Rp)</label><input type="number" id="mpHpp" value="24500" step="500"></div>
-              <div class="z-field"><label for="mpAffPct">Komisi Affiliate (%)</label><input type="number" id="mpAffPct" value="10" step="0.5"></div>
-              <div class="z-field" style="grid-column:span 2;"><label for="mpAdsPct">Alokasi Iklan / Ads (%)</label><input type="number" id="mpAdsPct" value="8" step="0.5"></div>
-            </div>
-
-            <details class="fee-details">
-              <summary>
-                <span id="feeSummaryLabel">Rincian Fee Shopee (18,75% + Rp3.250)</span>
-                <i class="fa-solid fa-sliders"></i>
-              </summary>
-              <div class="fee-grid" id="feeInputsGrid"></div>
-            </details>
-
-            <div class="mini-metrics">
-              <div class="mini-stat"><small>Total Potongan</small><strong id="outCut">—</strong></div>
-              <div class="mini-stat"><small>Laba Bersih</small><strong id="outNet">—</strong></div>
-              <div class="mini-stat"><small>Batas ROAS</small><strong id="outRoas">—</strong></div>
-            </div>
-            <div class="breakdown-chips" id="feeBreakdownChips"></div>
-            <div class="formula-strip">
-              <code id="mpFormula"></code>
-              <button type="button" class="pill-chip" data-copy="mpFormula">Salin</button>
-            </div>
-          </div>
-
-          <!-- Mode 2: Kalkulator Harga Jual (Reverse Master Harga) -->
-          <div class="panel-pane" id="sim-sell">
-            <div class="form-grid-2">
-              <div class="z-field"><label for="sellHpp">HPP Produk (Rp)</label><input type="number" id="sellHpp" value="24500" step="500"></div>
-              <div class="z-field"><label for="sellVoucher">Voucher Toko (Rp)</label><input type="number" id="sellVoucher" value="0" step="500"></div>
-              <div class="z-field"><label for="sellAffPct">Komisi Affiliate (%)</label><input type="number" id="sellAffPct" value="10" step="0.5"></div>
-              <div class="z-field"><label for="sellAdsPct">Alokasi Iklan (%)</label><input type="number" id="sellAdsPct" value="8" step="0.5"></div>
-              <div class="z-field">
-                <label for="sellMode">Target Laba</label>
-                <select id="sellMode">
-                  <option value="margin" selected>Target Margin (%)</option>
-                  <option value="nett">Target Nett (Rp)</option>
-                </select>
-              </div>
-              <div class="z-field">
-                <label for="sellTarget" id="sellTargetLbl">Target Margin (%)</label>
-                <input type="number" id="sellTarget" value="25" step="1">
+        <div class="gallery-grid">
+          <article class="gal-card" data-cat="etalase" data-card-id="g1" data-slides="assets/portfolio/01-khanza-essentials-pink.webp,assets/portfolio/01-khanza-pink-sub2.webp,assets/portfolio/01-khanza-pink-sub3.webp,assets/portfolio/01-khanza-pink-sub4.webp">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Beauty Essentials 3 Pcs">
+                <img src="assets/portfolio/01-khanza-essentials-pink.webp" alt="Khanza Essentials 3 Produk" width="900" height="900" loading="lazy" decoding="async">
+              </button>
+              <span class="slide-badge" aria-live="polite">1/4</span>
+              <div class="card-slide-nav">
+                <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya Beauty Essentials 3 Pcs"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya Beauty Essentials 3 Pcs"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
               </div>
             </div>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g1_cat">Skincare • 4 Slide</span>
+              <h3 class="gal-title" data-i18n="g1_title">Beauty Essentials 3 Pcs</h3>
+              <p class="gal-context" data-i18n="g1_ctx">Bundling 3 produk dengan hierarki klaim SPF &amp; Alpha Arbutin di cover utama plus rincian tiap produk di sub-cover.</p>
+            </div>
+          </article>
 
-            <div class="mini-metrics">
-              <div class="mini-stat"><small>Rekomendasi Jual</small><strong id="outRecPrice" style="color:var(--primary);">—</strong></div>
-              <div class="mini-stat"><small>Est. Potongan</small><strong id="outRecCut">—</strong></div>
-              <div class="mini-stat"><small>Est. Laba Bersih</small><strong id="outRecNet">—</strong></div>
+          <article class="gal-card" data-cat="etalase" data-card-id="g2" data-slides="assets/portfolio/02-khanza-whitening-pouch.webp,assets/portfolio/02-khanza-biru-sub2.webp,assets/portfolio/02-khanza-biru-sub3.webp">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Daily Whitening Pouch">
+                <img src="assets/portfolio/02-khanza-whitening-pouch.webp" alt="Whitening Pouch Skincare Set" width="900" height="900" loading="lazy" decoding="async">
+              </button>
+              <span class="slide-badge" aria-live="polite">1/3</span>
+              <div class="card-slide-nav">
+                <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya Daily Whitening Pouch"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya Daily Whitening Pouch"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
             </div>
-            <div class="formula-strip">
-              <code id="sellFormula"></code>
-              <button type="button" class="pill-chip" data-copy="sellFormula">Salin</button>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g2_cat">Skincare • 3 Slide</span>
+              <h3 class="gal-title" data-i18n="g2_title">Daily Whitening Pouch</h3>
+              <p class="gal-context" data-i18n="g2_ctx">Hierarki informasi variasi isi paket (4 pcs &amp; 5 pcs) supaya pembeli langsung paham kelengkapan produk tanpa bingung.</p>
             </div>
+          </article>
+
+          <article class="gal-card" data-cat="etalase" data-card-id="g3" data-slides="assets/portfolio/03-resep-mahal-1.webp,assets/portfolio/03-resep-mahal-2.webp,assets/portfolio/03-resep-mahal-3.webp">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Resep Mahal 50X Pencerah">
+                <img src="assets/portfolio/03-resep-mahal-1.webp" alt="Etalase Resep Mahal 50X Pencerah" width="900" height="900" loading="lazy" decoding="async">
+              </button>
+              <span class="slide-badge" aria-live="polite">1/3</span>
+              <div class="card-slide-nav">
+                <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya Resep Mahal"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya Resep Mahal"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g3_cat">Etalase • 3 Slide</span>
+              <h3 class="gal-title" data-i18n="g3_title">Resep Mahal (50X Pencerah)</h3>
+            </div>
+          </article>
+
+          <article class="gal-card" data-cat="etalase" data-card-id="g4">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Water Blue Bar Soap">
+                <img src="assets/portfolio/04-waterblue-soap-promo.webp" alt="Water Blue Soap Promo 3+1" width="900" height="900" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g4_cat">Promo 3+1 • Canva</span>
+              <h3 class="gal-title" data-i18n="g4_title">Water Blue Bar Soap</h3>
+            </div>
+          </article>
+
+          <article class="gal-card" data-cat="banner" data-card-id="g5" data-slides="assets/portfolio/05-brosur-rekrutmen-1.webp,assets/portfolio/05-brosur-rekrutmen-2.webp">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Desain Brosur dan Poster">
+                <img src="assets/portfolio/05-brosur-rekrutmen-1.webp" alt="Desain Brosur Lowongan Pekerjaan" style="object-position:top;" width="819" height="1024" loading="lazy" decoding="async">
+              </button>
+              <span class="slide-badge" aria-live="polite">1/2</span>
+              <div class="card-slide-nav">
+                <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya Desain Brosur"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya Desain Brosur"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g5_cat">Brosur • 2 Slide</span>
+              <h3 class="gal-title" data-i18n="g5_title">Desain Brosur &amp; Poster</h3>
+              <p class="gal-context" data-i18n="g5_ctx">Tata letak brosur rekrutmen dengan hierarki posisi, syarat, dan kontak yang ringkas agar cepat dipindai pencari kerja.</p>
+            </div>
+          </article>
+
+          <article class="gal-card" data-cat="etalase" data-card-id="g6">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Brightening Body Scrub">
+                <img src="assets/portfolio/07-khanza-bodyscrub-bundle.webp" alt="Brightening Body Scrub Promo 3+1" width="900" height="900" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g6_cat">Promo 3+1 • Canva</span>
+              <h3 class="gal-title" data-i18n="g6_title">Brightening Body Scrub</h3>
+            </div>
+          </article>
+
+          <article class="gal-card" data-cat="banner" data-card-id="g7" data-slides="assets/portfolio/06-feed-sosial-khanza-1.webp,assets/portfolio/06-feed-sosial-khanza-2.webp">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Feed Sosial Media Khanza">
+                <img src="assets/portfolio/06-feed-sosial-khanza-1.webp" alt="Feed Sosial Media Khanza Apa Kata Customer Kami" style="object-position:top;" width="1000" height="1250" loading="lazy" decoding="async">
+              </button>
+              <span class="slide-badge" aria-live="polite">1/2</span>
+              <div class="card-slide-nav">
+                <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya Feed Sosial Media Khanza"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya Feed Sosial Media Khanza"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g7_cat">Sosial Media • 2 Slide</span>
+              <h3 class="gal-title" data-i18n="g7_title">Feed Sosial Media Khanza</h3>
+              <p class="gal-context" data-i18n="g7_ctx">Carousel 2 slide untuk feed Instagram: hook visual di cover dan kartu testimoni bergaya glassmorphism di slide kedua.</p>
+            </div>
+          </article>
+
+          <article class="gal-card" data-cat="etalase" data-card-id="g8" data-slides="assets/portfolio/08-sabun-cair-1.webp,assets/portfolio/08-sabun-cair-new.webp,assets/portfolio/08-sabun-cair-3.webp">
+            <div class="gal-thumb">
+              <button type="button" class="gal-open-btn" aria-label="Buka preview Sabun Cair New">
+                <img src="assets/portfolio/08-sabun-cair-1.webp" alt="Sabun Cair New Kanza Shower Gel Sweet" width="900" height="900" loading="lazy" decoding="async">
+              </button>
+              <span class="slide-badge" aria-live="polite">1/3</span>
+              <div class="card-slide-nav">
+                <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya Sabun Cair New"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya Sabun Cair New"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="gal-meta">
+              <span class="gal-cat" data-i18n="g8_cat">Etalase • 3 Slide</span>
+              <h3 class="gal-title" data-i18n="g8_title">Sabun Cair New</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <hr class="hairline">
+
+      <!-- 04 / Web Lab & Eksperimen (Separated from Primary Recruiter Path) -->
+      <section id="lab">
+        <div class="chapter-head">
+          <div>
+            <span class="eyebrow" data-i18n="lab_eye">04 / Eksperimen &amp; Web Lab</span>
+            <h2 class="chapter-title"><span data-i18n="lab_t1">Proyek sampingan &amp; </span><em data-i18n="lab_t2">alat kecil.</em></h2>
           </div>
+          <span class="eyebrow" data-i18n="lab_sub">Terbuka di tab baru</span>
+        </div>
 
-          <!-- Mode 3: Warehouse Mode -->
-          <div class="panel-pane" id="sim-wh">
-            <div class="form-grid-2">
-              <div class="z-field"><label for="whInit">Stok Awal</label><input type="number" id="whInit" value="1450"></div>
-              <div class="z-field"><label for="whIn">Barang Masuk</label><input type="number" id="whIn" value="2800"></div>
-              <div class="z-field"><label for="whRet">Retur Layak Jual</label><input type="number" id="whRet" value="48"></div>
-              <div class="z-field"><label for="whOut">Keluar Tervalidasi</label><input type="number" id="whOut" value="3120"></div>
-              <div class="z-field" style="grid-column:span 2;"><label for="whOp">Hasil Opname Fisik</label><input type="number" id="whOp" value="1178"></div>
-            </div>
-            <div class="mini-metrics">
-              <div class="mini-stat"><small>Stok Sistem</small><strong id="outSys">—</strong></div>
-              <div class="mini-stat"><small>Selisih</small><strong id="outVar">—</strong></div>
-              <div class="mini-stat"><small>Akurasi</small><strong id="outAcc">—</strong></div>
-            </div>
-            <div class="formula-strip">
-              <code id="whFormula"></code>
-              <button type="button" class="pill-chip" data-copy="whFormula">Salin</button>
-            </div>
+        <div class="lab-shelf-grid">
+          <a href="regresi/" target="_blank" rel="noopener" class="lab-tile">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <strong data-i18n="lab_reg_t">Regresi OLS</strong>
+            <span class="lab-desc" data-i18n="lab_reg_d">Kalkulator regresi linear, korelasi, dan grafik error untuk analisis data atau praktikum.</span>
+            <small>/regresi ↗</small>
+          </a>
+          <a href="deadblock/" target="_blank" rel="noopener" class="lab-tile">
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <strong data-i18n="lab_os_t">Banker’s OS</strong>
+            <span class="lab-desc" data-i18n="lab_os_d">Simulasi algoritma Banker untuk pengecekan safe sequence &amp; pencegahan deadlock sistem operasi.</span>
+            <small>/deadblock ↗</small>
+          </a>
+          <a href="lahan/" target="_blank" rel="noopener" class="lab-tile">
+            <i class="fa-solid fa-record-vinyl" aria-hidden="true"></i>
+            <strong data-i18n="lab_mus_t">Music Zone</strong>
+            <span class="lab-desc" data-i18n="lab_mus_d">Sudut personal berisi koleksi lagu Spotify pribadi yang dikelompokkan berdasarkan artis.</span>
+            <small>/lahan ↗</small>
+          </a>
+          <a href="gmail/" target="_blank" rel="noopener" class="lab-tile">
+            <i class="fa-solid fa-at" aria-hidden="true"></i>
+            <strong data-i18n="lab_gm_t">Gmail Dot</strong>
+            <span class="lab-desc" data-i18n="lab_gm_d">Utilitas pembuat variasi alias titik Gmail untuk kebutuhan filter kotak masuk atau pengujian akun.</span>
+            <small>/gmail ↗</small>
+          </a>
+        </div>
+      </section>
+
+      <hr class="hairline">
+
+      <!-- 05 / Studio Note -->
+      <section class="studio-note">
+        <div class="arch-collage">
+          <div class="vermilion-arch" aria-hidden="true"></div>
+          <div class="polaroid-wide">
+            <div class="tape" aria-hidden="true"></div>
+            <img src="assets/photos/alka-bromo.webp" alt="Alka Febrianto saat matahari terbit di Bromo" width="960" height="720" loading="lazy" decoding="async">
           </div>
-        </article>
-      </div>
-    </section>
+        </div>
 
-    <hr class="hairline">
-
-    <!-- .03 Visual Etalase & Banner Gallery -->
-    <section id="gallery">
-      <div class="chapter-head">
         <div>
-          <span class="eyebrow" data-i18n="gal_eye">.03 / Visual Etalase</span>
-          <h2 class="chapter-title"><span data-i18n="gal_t1">Kumpulan desain </span><em data-i18n="gal_t2">etalase &amp; promo.</em></h2>
+          <span class="eyebrow" data-i18n="note_eye">05 / Catatan Singkat</span>
+          <h2 class="chapter-title" style="margin:6px 0 10px;">
+            <span data-i18n="note_t1">Di balik angka penjualan, selalu ada </span><em data-i18n="note_t2">sistem</em><span data-i18n="note_t3"> yang rapi.</span>
+          </h2>
+          <p style="margin:0 0 18px;font-size:13.5px;" data-i18n="note_desc">
+            Latar belakang kuliah Teknik Komputer membuat saya terbiasa melihat pekerjaan operasional secara runtut. Di dunia e-commerce, cara berpikir ini saya pakai agar bisnis berjalan lebih terukur, mulai dari tampilan etalase, rumus rekap keuangan yang jelas, sampai pencocokan resi keluar di gudang.
+          </p>
+          <a href="assets/CV-Alka-Febrianto.pdf" target="_blank" rel="noopener" download="CV-Alka-Febrianto.pdf" class="pill-btn primary">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <span data-i18n="cta_cv2">Unduh / Cetak CV</span>
+          </a>
         </div>
-        <div class="tab-strip" style="margin:0;">
-          <button type="button" class="pill-chip active" data-filter="all">Semua</button>
-          <button type="button" class="pill-chip" data-filter="etalase">Etalase &amp; Paket</button>
-          <button type="button" class="pill-chip" data-filter="banner">Banner &amp; Sosial</button>
+
+        <div class="smiley-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="smiley-svg">
+            <circle cx="60" cy="60" r="56" fill="currentColor" stroke="#1C1C16" stroke-width="2.5"></circle>
+            <rect x="44" y="38" width="6" height="16" rx="3" fill="#1C1C16"></rect>
+            <rect x="70" y="38" width="6" height="16" rx="3" fill="#1C1C16"></rect>
+            <path d="M35 68c6 16 44 16 50 0" fill="none" stroke="#1C1C16" stroke-width="3.5" stroke-linecap="round"></path>
+          </svg>
         </div>
-      </div>
+      </section>
 
-      <div class="gallery-grid">
-        <article class="gal-card" data-cat="etalase" data-slides="assets/portfolio/01-khanza-essentials-pink.webp,assets/portfolio/01-khanza-pink-sub2.webp,assets/portfolio/01-khanza-pink-sub3.webp,assets/portfolio/01-khanza-pink-sub4.webp" data-captions="Cover Utama (Paket 3 Pcs),Sub-Cover (Moisturizer Serum),Sub-Cover (Day Cream Moisturizer),Sub-Cover (Hasil Pemakaian)" data-detail="Seri desain etalase untuk paket 3 produk Khanza Beauty Essentials Set. Mencakup cover utama dengan highlight SPF 35 PA++++ dan 10% Alpha Arbutin beserta sub-cover rincian serum, day cream, serta ilustrasi hasil pemakaian.">
-          <div class="gal-thumb">
-            <img src="assets/portfolio/01-khanza-essentials-pink.webp" alt="Khanza Essentials 3 Produk" loading="lazy">
-            <span class="slide-badge">1/4</span>
-            <div class="card-slide-nav">
-              <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-              <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-          </div>
-          <div class="gal-meta"><span class="gal-cat">Skincare • 4 Slide</span><h3 class="gal-title">Beauty Essentials 3 Pcs</h3></div>
-        </article>
-        <article class="gal-card" data-cat="etalase" data-slides="assets/portfolio/02-khanza-whitening-pouch.webp,assets/portfolio/02-khanza-biru-sub2.webp,assets/portfolio/02-khanza-biru-sub3.webp" data-captions="Cover Utama (4 Pcs Pouch Set),Sub-Cover (5 Pcs Glowing Skincare),Sub-Cover (Micellar Water Deep Cleansing)" data-detail="Tampilan katalog paket Daily Whitening Pouch dengan cover utama isi 4 produk dan sub-cover paket 5 produk beserta sorotan manfaat Micellar Water agar pembeli langsung memahami rincian isi paket.">
-          <div class="gal-thumb">
-            <img src="assets/portfolio/02-khanza-whitening-pouch.webp" alt="Whitening Pouch Skincare Set" loading="lazy">
-            <span class="slide-badge">1/3</span>
-            <div class="card-slide-nav">
-              <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-              <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-          </div>
-          <div class="gal-meta"><span class="gal-cat">Skincare • 3 Slide</span><h3 class="gal-title">Daily Whitening Pouch</h3></div>
-        </article>
-        <article class="gal-card" data-cat="etalase" data-slides="assets/portfolio/03-resep-mahal-1.webp,assets/portfolio/03-resep-mahal-2.webp,assets/portfolio/03-resep-mahal-3.webp" data-captions="Cover Utama (Paket 3 Pcs),Sub-Cover (Paket 2 Pcs),Sub-Cover (Lotion Malam)" data-detail="Seri etalase Resep Mahal dengan penekanan klaim 50X kekuatan pencerah, hasil uji laboratorium, dan foto testimoni sebelum sesudah. Dilengkapi cover utama paket 3 pcs beserta sub-cover paket 2 pcs dan varian lotion malam.">
-          <div class="gal-thumb">
-            <img src="assets/portfolio/03-resep-mahal-1.webp" alt="Etalase Resep Mahal 50X Pencerah" loading="lazy">
-            <span class="slide-badge">1/3</span>
-            <div class="card-slide-nav">
-              <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-              <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-          </div>
-          <div class="gal-meta"><span class="gal-cat">Etalase • 3 Slide</span><h3 class="gal-title">Resep Mahal (50X Pencerah)</h3></div>
-        </article>
-        <article class="gal-card" data-cat="etalase" data-detail="Desain cover produk Water Blue Bar Soap dengan penawaran Beli 3 Gratis 1. Warna latar disamakan dengan kemasan produk supaya tampilan etalase toko terlihat serasi.">
-          <div class="gal-thumb"><img src="assets/portfolio/04-waterblue-soap-promo.webp" alt="Water Blue Soap Promo 3+1" loading="lazy"></div>
-          <div class="gal-meta"><span class="gal-cat">Promo 3+1 • Canva</span><h3 class="gal-title">Water Blue Bar Soap</h3></div>
-        </article>
-        <article class="gal-card" data-cat="banner" data-slides="assets/portfolio/05-brosur-rekrutmen-1.webp,assets/portfolio/05-brosur-rekrutmen-2.webp" data-captions="Brosur Rekrutmen (Office Boy &amp; Produksi),Brosur Rekrutmen (Sales Representative)" data-detail="Contoh desain brosur dan poster rekrutmen sederhana yang saya buat dengan Canva untuk kebutuhan publikasi lowongan kerja perusahaan, mulai dari tata letak ilustrasi ringan hingga gaya korporat yang rapi dan mudah dibaca.">
-          <div class="gal-thumb">
-            <img src="assets/portfolio/05-brosur-rekrutmen-1.webp" alt="Desain Brosur Lowongan Pekerjaan" style="object-position: top;" loading="lazy">
-            <span class="slide-badge">1/2</span>
-            <div class="card-slide-nav">
-              <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-              <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-          </div>
-          <div class="gal-meta"><span class="gal-cat">Brosur • 2 Slide</span><h3 class="gal-title">Desain Brosur &amp; Poster</h3></div>
-        </article>
-        <article class="gal-card" data-cat="etalase" data-detail="Desain etalase paket bundling Beli 3 Gratis 1 untuk tiga varian Brightening Body Scrub Khanza (Bengkoang, Teh Hijau, dan Strawberry) yang disusun agar manfaat eksfoliasi lembutnya langsung terlihat.">
-          <div class="gal-thumb"><img src="assets/portfolio/07-khanza-bodyscrub-bundle.webp" alt="Brightening Body Scrub Promo 3+1" loading="lazy"></div>
-          <div class="gal-meta"><span class="gal-cat">Promo 3+1 • Canva</span><h3 class="gal-title">Brightening Body Scrub</h3></div>
-        </article>
-        <article class="gal-card" data-cat="banner" data-slides="assets/portfolio/06-banner-promo-kanza.webp,assets/portfolio/06-banner-promo-ipfarma.webp" data-captions="Banner Promo Kanza (Potongan Rp5.000),Banner Promo IP Farma (Potongan Rp5.000)" data-detail="Banner promosi lintas marketplace dengan penawaran potongan Rp5.000 tanpa minimum belanja melalui ulasan bintang 5, lengkap dengan QR Code menuju toko Shopee, Lazada, TikTok Shop, dan Toco.">
-          <div class="gal-thumb">
-            <img src="assets/portfolio/06-banner-promo-kanza.webp" alt="Banner Promo Potongan Rp5.000" loading="lazy">
-            <span class="slide-badge">1/2</span>
-            <div class="card-slide-nav">
-              <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-              <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-          </div>
-          <div class="gal-meta"><span class="gal-cat">Banner Promo • 2 Slide</span><h3 class="gal-title">Banner Promo Rp5.000</h3></div>
-        </article>
-        <article class="gal-card" data-cat="etalase" data-slides="assets/portfolio/08-sabun-cair-1.webp,assets/portfolio/08-sabun-cair-new.webp,assets/portfolio/08-sabun-cair-3.webp" data-captions="Cover Utama (Shower Gel Sweet 250ml),Sub-Cover (Kandungan Glutathione & Collagen),Sub-Cover (Visual Produk Bersih)" data-detail="Seri desain etalase Sabun Cair New (Kanza Shower Gel Sweet) dengan cover utama menonjolkan Hydrolyzed Collagen, 8X Ceramide, dan sertifikasi Halal, disertai sub-cover rincian bahan aktif dan tampilan studio produk.">
-          <div class="gal-thumb">
-            <img src="assets/portfolio/08-sabun-cair-1.webp" alt="Sabun Cair New Kanza Shower Gel Sweet" loading="lazy">
-            <span class="slide-badge">1/3</span>
-            <div class="card-slide-nav">
-              <button type="button" class="card-slide-btn" data-dir="-1" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-              <button type="button" class="card-slide-btn" data-dir="1" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-          </div>
-          <div class="gal-meta"><span class="gal-cat">Etalase • 3 Slide</span><h3 class="gal-title">Sabun Cair New</h3></div>
-        </article>
-      </div>
-    </section>
-
-    <hr class="hairline">
-
-    <!-- 02 / Studio Note (Vermilion Arch + Taped Bromo Photo + Smiley) -->
-    <section class="studio-note">
-      <div class="arch-collage">
-        <div class="vermilion-arch" aria-hidden="true"></div>
-        <div class="polaroid-wide">
-          <div class="tape" aria-hidden="true"></div>
-          <img src="assets/photos/alka-bromo.webp" alt="Alka Febrianto saat matahari terbit di Bromo" loading="lazy">
+      <!-- 06 / Cobalt Let's Talk Banner -->
+      <section id="contact" class="cobalt-banner">
+        <div>
+          <span class="eyebrow" data-i18n="cta_b_eye">06 / Mari Berdiskusi</span>
+          <h2 data-i18n="cta_b_1">Ada rencana kolaborasi atau posisi yang cocok?</h2>
+          <p class="serif-cta" data-i18n="cta_b_2">Yuk ngobrol lebih lanjut.</p>
         </div>
-      </div>
-
-      <div>
-        <span class="eyebrow">02 / Catatan Singkat</span>
-        <h2 class="chapter-title" style="margin:6px 0 10px;">
-          <span data-i18n="note_t1">Di balik angka penjualan, selalu ada </span><em data-i18n="note_t2">sistem</em><span data-i18n="note_t3"> yang rapi.</span>
-        </h2>
-        <p style="margin:0 0 18px;font-size:13.5px;" data-i18n="note_desc">
-          Latar belakang kuliah Teknik Komputer membuat saya terbiasa melihat pekerjaan operasional secara runtut. Di dunia e-commerce, cara berpikir ini saya pakai agar bisnis berjalan lebih terukur, mulai dari tampilan etalase, rumus rekap keuangan yang jelas, sampai pencocokan resi keluar di gudang.
-        </p>
-        <a href="assets/CV-Alka-Febrianto.pdf" target="_blank" rel="noopener" download="CV-Alka-Febrianto.pdf" class="pill-btn primary">
-          <i class="fa-solid fa-file-pdf"></i>
-          <span data-i18n="cta_cv2">Unduh / Cetak CV</span>
-        </a>
-      </div>
-
-      <div class="smiley-wrap" aria-hidden="true">
-        <svg viewBox="0 0 120 120" class="smiley-svg">
-          <circle cx="60" cy="60" r="56" fill="currentColor" stroke="#1C1C16" stroke-width="2.5"></circle>
-          <rect x="44" y="38" width="6" height="16" rx="3" fill="#1C1C16"></rect>
-          <rect x="70" y="38" width="6" height="16" rx="3" fill="#1C1C16"></rect>
-          <path d="M35 68c6 16 44 16 50 0" fill="none" stroke="#1C1C16" stroke-width="3.5" stroke-linecap="round"></path>
-        </svg>
-      </div>
-    </section>
-
-    <!-- 03 / Cobalt Let's Talk Banner -->
-    <section id="contact" class="cobalt-banner">
-      <div>
-        <span class="eyebrow">03 / Mari Berdiskusi</span>
-        <h2 data-i18n="cta_b_1">Ada rencana kolaborasi atau posisi yang cocok?</h2>
-        <p class="serif-cta" data-i18n="cta_b_2">Yuk ngobrol lebih lanjut.</p>
-      </div>
-      <div class="cobalt-actions">
-        <a href="https://wa.me/6282173285241" target="_blank" rel="noopener" class="pill-btn">
-          <i class="fa-brands fa-whatsapp"></i>
-          <span>WhatsApp</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/alkafei/" target="_blank" rel="noopener" class="pill-btn">
-          <i class="fa-brands fa-linkedin-in"></i>
-          <span>LinkedIn</span>
-        </a>
-      </div>
-    </section>
+        <div class="cobalt-actions">
+          <a href="https://wa.me/6282173285241" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span>WhatsApp</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/alkafei/" target="_blank" rel="noopener" class="pill-btn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </section>
+    </main>
 
     <!-- Editorial Footer -->
     <footer class="site-footer">
-      <span>Dibuat dengan cinta. Dari Indonesia</span>
+      <span data-i18n="footer_made">Dibuat dengan cinta. Dari Indonesia</span>
       <span>© Alka Febrianto 2026</span>
     </footer>
   </div>
 
-  <!-- Lightbox (Supports Multi-Slide Cover + Sub-Cover) -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Preview Karya">
+  <!-- Lightbox (Keyboard Focus-Trapped, Multi-Slide + Touch Swipe) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
     <div class="lightbox-card">
       <div class="lightbox-img">
-        <div class="lb-stage">
+        <div class="lb-stage" id="lbStage">
           <img src="" alt="" id="lbImg">
-          <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-          <button type="button" class="lb-nav next" id="lbNext" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Slide sebelumnya"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+          <button type="button" class="lb-nav next" id="lbNext" aria-label="Slide berikutnya"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         </div>
       </div>
       <div class="lightbox-body">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <span class="gal-cat" id="lbCat"></span>
-            <button type="button" class="pill-chip" id="lbClose">&times;</button>
+            <button type="button" class="pill-chip" id="lbClose" aria-label="Tutup preview">&times;</button>
           </div>
           <h3 id="lbTitle" style="margin:0 0 6px;font-size:19px;"></h3>
           <div class="mono" id="lbSubCap" style="font-size:11.5px;color:var(--secondary);margin-bottom:8px;font-weight:600;"></div>
           <p id="lbDesc" style="margin:0;font-size:13.5px;color:var(--muted);"></p>
           <div class="lb-dots" id="lbDots"></div>
         </div>
-        <span class="eyebrow">Canva • Desain Etalase &amp; Promo</span>
+        <span class="eyebrow" data-i18n="lb_footer">Canva • Desain Etalase &amp; Promo</span>
       </div>
     </div>
   </div>
 
+  <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

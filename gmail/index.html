@@ -28,7 +28,7 @@
       </nav>
       <div class="nav-controls">
         <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
-        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </header>
 
@@ -42,11 +42,20 @@
 
     <section class="zine-card" style="max-width:740px;width:100%;">
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px;">
-        <div class="z-field" style="flex:1;min-width:200px;">
+        <div class="z-field" style="flex:1;min-width:180px;">
           <label for="username">Username Gmail (tanpa @gmail.com)</label>
           <input type="text" id="username" placeholder="contoh: alkafei" value="alka">
         </div>
         <span class="pill-chip" style="height:36px;">@gmail.com</span>
+        <div class="z-field" style="min-width:120px;">
+          <label for="maxLimit">Batas Maks</label>
+          <select id="maxLimit">
+            <option value="50">50 alias</option>
+            <option value="200">200 alias</option>
+            <option value="500">500 alias</option>
+            <option value="2048" selected>2.048 alias</option>
+          </select>
+        </div>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -62,6 +71,7 @@
         <button type="button" class="pill-btn sm primary" id="copyAll"><i class="fa-regular fa-copy"></i> Salin Semua</button>
         <button type="button" class="pill-btn sm" id="save"><i class="fa-solid fa-download"></i> Unduh .TXT</button>
       </div>
+      <div class="copy-fallback" id="gmailCopyFallback" hidden></div>
     </section>
 
     <footer class="site-footer">

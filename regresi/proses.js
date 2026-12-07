@@ -12,8 +12,19 @@
     calculateAll();
   }
 
-  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
-    document.getElementById('navLinks')?.classList.toggle('open');
+  const navEl = document.getElementById('navLinks');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  function setMenu(open) {
+    if (!navEl || !mobileBtn) return;
+    navEl.classList.toggle('open', open);
+    mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  mobileBtn?.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navEl?.classList.contains('open')) {
+      setMenu(false);
+      mobileBtn?.focus();
+    }
   });
 
   let rows = [
@@ -176,7 +187,15 @@
 
     // Axes labels
     ctx.font = '600 10.5px "Poppins", sans-serif';
-    ctx.textAlign = 'center'; ctx.fillText(curX, pad.left + pW / 2, H - 4);
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'center';
+    ctx.fillText(curX, pad.left + pW / 2, H - 4);
+    ctx.save();
+    ctx.translate(12, pad.top + pH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = 'center';
+    ctx.fillText(curY, 0, 0);
+    ctx.restore();
 
     // Residuals
     ctx.strokeStyle = '#D97706'; ctx.setLineDash([3, 3]);
@@ -216,12 +235,53 @@
   }));
   document.getElementById('btnParsePaste').addEventListener('click', () => {
     const raw = document.getElementById('pasteInput').value.trim();
+    const fb = document.getElementById('pasteFeedback');
     const out = [];
     for (const line of raw.split(/\r?\n/)) {
       const p = line.trim().split(/[\t,;]+/).map(s => parseFloat(s.trim()));
       if (p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1])) out.push({ x: p[0], y: p[1] });
     }
-    if (out.length >= 2) { rows = out; curX = 'X'; curY = 'Y'; renderInputTable(); calculateAll(); }
+    if (out.length >= 2) {
+      if (fb) fb.textContent = '';
+      rows = out; curX = 'X'; curY = 'Y'; renderInputTable(); calculateAll();
+    } else if (fb) {
+      fb.textContent = 'Minimal 2 baris angka (X, Y) yang valid. Contoh: 2, 18';
+    }
+  });
+
+  document.getElementById('btnCopySummary')?.addEventListener('click', async function () {
+    if (!lastModel) return;
+    const summary = `OLS: Y = ${fmt(lastModel.a, 4)} ${lastModel.b >= 0 ? '+' : '-'} ${fmt(Math.abs(lastModel.b), 4)}X | r=${fmt(lastModel.r, 4)} | R2=${(lastModel.r2 * 100).toFixed(2)}% | b±db=${fmt(lastModel.b, 4)}±${fmt(lastModel.db, 4)} | TK=${lastModel.n > 2 ? lastModel.tk.toFixed(2) + '%' : 'N/A'}`;
+    const fb = document.getElementById('regCopyFallback');
+    if (fb) { fb.hidden = true; fb.innerHTML = ''; }
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no clipboard');
+      await navigator.clipboard.writeText(summary);
+      const prev = this.innerHTML;
+      this.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+      setTimeout(() => { this.innerHTML = prev; }, 1400);
+    } catch (_e) {
+      if (fb) {
+        fb.hidden = false;
+        fb.innerHTML = `<span>Gagal menyalin otomatis. Salin manual:</span><input type="text" readonly value="${summary.replace(/"/g, '&quot;')}">`;
+        const inp = fb.querySelector('input');
+        inp?.focus(); inp?.select();
+      }
+    }
+  });
+
+  document.getElementById('btnExportCsv')?.addEventListener('click', () => {
+    if (!lastModel) return;
+    const lines = ['No,X,Y,X2,Y2,XY,Y_Hat,Error'];
+    for (const d of lastModel.details) {
+      lines.push([d.i, d.x, d.y, d.x2, d.y2, d.xy, d.yHat.toFixed(4), d.err.toFixed(4)].join(','));
+    }
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'regresi-ols.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
   });
   document.getElementById('predX').addEventListener('input', updatePred);
   window.addEventListener('resize', drawChart);

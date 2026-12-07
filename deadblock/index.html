@@ -60,7 +60,7 @@
       </nav>
       <div class="nav-controls">
         <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
-        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </header>
 
@@ -116,6 +116,7 @@
       <div class="zine-card">
         <strong style="font-size:13.5px;text-transform:uppercase;">Need (Max − Alloc)</strong>
         <div style="overflow-x:auto;margin-top:8px;" id="needWrap"></div>
+        <div class="field-error" id="needLiveWarn" role="alert" aria-live="polite" style="margin-top:8px;"></div>
       </div>
     </section>
 
@@ -161,7 +162,19 @@
     }
     applyTheme(theme);
     document.getElementById('themeToggle').addEventListener('click', () => applyTheme(theme === 'light' ? 'dark' : 'light'));
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+    const navEl = document.getElementById('navLinks');
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    function setMenu(open) {
+      navEl.classList.toggle('open', open);
+      mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    mobileBtn.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navEl.classList.contains('open')) {
+        setMenu(false);
+        mobileBtn.focus();
+      }
+    });
 
     const numProcEl = document.getElementById('numProc');
     const numResEl = document.getElementById('numRes');
@@ -228,18 +241,25 @@
     function renderNeed() {
       const hdr = Array.from({ length: R }, (_, j) => `<th>${rLbl(j)}</th>`).join('');
       let nH = `<table class="m-tbl"><thead><tr><th>P</th>${hdr}</tr></thead><tbody>`;
+      const badCells = [];
       for (let i = 0; i < P; i++) {
         nH += `<tr><td class="pl">P${i}</td>`;
         for (let j = 0; j < R; j++) {
           const v = maxM[i][j] - alloc[i][j];
+          if (v < 0) badCells.push(`P${i}(${rLbl(j)})`);
           nH += `<td class="${v < 0 ? 'need-bad' : 'need-ok'}">${v}</td>`;
         }
         nH += '</tr>';
       }
       document.getElementById('needWrap').innerHTML = nH + '</tbody></table>';
+      const warnEl = document.getElementById('needLiveWarn');
+      const eff = getAvail();
+      const warns = [];
+      if (badCells.length) warns.push(`Allocation melebihi Max pada: ${badCells.join(', ')}.`);
+      if (eff.some(v => v < 0)) warns.push(`Available negatif ([${eff.join(', ')}]).`);
+      if (warnEl) warnEl.textContent = warns.join(' ');
       const note = document.getElementById('availNote');
       if (availModeEl.value === 'total') {
-        const eff = getAvail();
         note.style.color = eff.some(v => v < 0) ? 'var(--danger)' : 'var(--secondary)';
         note.textContent = `Available = [${eff.join(', ')}]`;
       } else note.textContent = '';

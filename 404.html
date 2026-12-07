@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Halaman Tidak Ditemukan | Alka Febrianto</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/AlkaFei.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600..900;1,600..900&family=Poppins:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-wrap">
+        <a href="/" class="brand-logo">ALKA.</a>
+        <span class="brand-tag">404</span>
+      </div>
+      <div class="nav-controls">
+        <button type="button" class="pill-chip" id="themeToggle" aria-label="Ganti Tema Terang atau Gelap">
+          <i class="fa-solid fa-moon" id="themeIcon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="zine-card" style="max-width:680px;margin:20px auto;width:100%;">
+      <span class="eyebrow">Error 404 / Halaman Tidak Ditemukan</span>
+      <h1 class="hero-name" style="margin:8px 0 10px;">Salah alamat?</h1>
+      <p style="margin:0 0 18px;color:var(--muted);">
+        Halaman yang kamu cari tidak tersedia atau sudah dipindahkan. Kamu bisa kembali ke beranda portofolio atau langsung membuka salah satu proyek Web Lab di bawah.
+      </p>
+      <div class="hero-actions" style="margin-bottom:14px;">
+        <a href="/" class="pill-btn primary"><i class="fa-solid fa-house" aria-hidden="true"></i> Kembali ke Beranda</a>
+        <a href="/assets/CV-Alka-Febrianto.pdf" target="_blank" rel="noopener" download="CV-Alka-Febrianto.pdf" class="pill-btn"><i class="fa-solid fa-download" aria-hidden="true"></i> Unduh CV</a>
+      </div>
+      <div class="focus-row">
+        <span class="eyebrow" style="margin-right:4px;">Web Lab:</span>
+        <a href="/regresi/" class="pill-chip">Regresi OLS</a>
+        <a href="/deadblock/" class="pill-chip">Banker’s OS</a>
+        <a href="/lahan/" class="pill-chip">Music Zone</a>
+        <a href="/gmail/" class="pill-chip">Gmail Dot</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a href="/">← Kembali ke Alka.</a>
+      <span>© Alka Febrianto 2026</span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      let theme = localStorage.getItem('alka_zine_theme') || 'light';
+      function applyTheme(t) {
+        theme = t;
+        document.documentElement.setAttribute('data-theme', t);
+        localStorage.setItem('alka_zine_theme', t);
+        const ico = document.getElementById('themeIcon');
+        if (ico) ico.className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+      }
+      applyTheme(theme);
+      document.getElementById('themeToggle')?.addEventListener('click', () => applyTheme(theme === 'light' ? 'dark' : 'light'));
+    })();
+  </script>
+</body>
+</html>

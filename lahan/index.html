@@ -67,15 +67,15 @@
       </nav>
       <div class="nav-controls">
         <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
-        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </header>
 
     <section>
-      <span class="eyebrow">Web Lab .03 / Spotify Collection</span>
+      <span class="eyebrow">Web Lab .03 / Personal Corner • Spotify Collection</span>
       <h1 class="chapter-title" style="font-size:clamp(30px,4.5vw,48px);margin:4px 0 8px;">Alka’s <em>Music Zone.</em></h1>
       <p style="margin:0;max-width:720px;color:var(--muted);">
-        Kumpulan 45 lagu pilihan dari playlist Spotify pribadi saya yang dikelompokkan berdasarkan artis, lengkap dengan info album dan statistik pendengar bulanan Spotify. Klik lagu mana saja untuk langsung memutar.
+        Kumpulan <strong id="introCount">0</strong> lagu pilihan dari playlist Spotify pribadi saya yang dikelompokkan berdasarkan artis, lengkap dengan info album dan statistik pendengar bulanan Spotify. Klik lagu mana saja untuk langsung memutar.
       </p>
     </section>
 
@@ -93,9 +93,10 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="pill-btn sm" id="btnPrev"><i class="fa-solid fa-backward-step"></i> Prev</button>
             <button type="button" class="pill-btn sm primary" id="btnNext">Next <i class="fa-solid fa-forward-step"></i></button>
+            <button type="button" class="pill-btn sm" id="btnShuffle"><i class="fa-solid fa-shuffle"></i> Acak</button>
           </div>
           <a id="openSpotify" href="#" target="_blank" rel="noopener" class="pill-chip">
             <i class="fa-brands fa-spotify"></i> Spotify ↗
@@ -112,9 +113,19 @@
       <!-- Right: Search, Artist Filters & Grouped Tracklist -->
       <div class="zine-card">
         <div class="filter-toolbar">
-          <div class="z-field">
-            <label for="searchInput">Cari Judul Lagu, Album, atau Artis</label>
-            <input type="text" id="searchInput" placeholder="Ketik misal: TWICE, Avenged Sevenfold, NonaRia...">
+          <div class="form-grid-2">
+            <div class="z-field">
+              <label for="searchInput">Cari Judul Lagu, Album, atau Artis</label>
+              <input type="text" id="searchInput" placeholder="Ketik misal: TWICE, Avenged Sevenfold, NonaRia...">
+            </div>
+            <div class="z-field">
+              <label for="sortSelect">Urutkan</label>
+              <select id="sortSelect">
+                <option value="default" selected>Default (Jumlah Lagu)</option>
+                <option value="listeners">Pendengar Terbanyak</option>
+                <option value="year">Tahun Terbaru</option>
+              </select>
+            </div>
           </div>
           <div class="tab-strip" id="artistChips" style="margin:0;"></div>
         </div>

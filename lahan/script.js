@@ -11,7 +11,19 @@
   }
   applyTheme(theme);
   document.getElementById('themeToggle').addEventListener('click', () => applyTheme(theme === 'light' ? 'dark' : 'light'));
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+  const navEl = document.getElementById('navLinks');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  function setMenu(open) {
+    navEl.classList.toggle('open', open);
+    mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  mobileBtn.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navEl.classList.contains('open')) {
+      setMenu(false);
+      mobileBtn.focus();
+    }
+  });
 
   const TRACKS = [
   {
@@ -431,10 +443,22 @@
 
   document.getElementById('statTracks').textContent = TRACKS.length;
   document.getElementById('statArtists').textContent = sortedArtists.length;
+  const introCountEl = document.getElementById('introCount');
+  if (introCountEl) introCountEl.textContent = TRACKS.length;
 
   let activeArtist = 'ALL';
   let searchQuery = '';
+  let sortMode = 'default';
   let currentId = TRACKS[0].id;
+
+  function parseListeners(str) {
+    if (!str) return 0;
+    const m = String(str).match(/^([\d.]+)\s*([MK])?$/i);
+    if (!m) return 0;
+    const val = parseFloat(m[1]);
+    const mult = m[2] && m[2].toUpperCase() === 'M' ? 1e6 : (m[2] && m[2].toUpperCase() === 'K' ? 1e3 : 1);
+    return val * mult;
+  }
 
   const chipsEl = document.getElementById('artistChips');
   const listWrap = document.getElementById('groupedList');
@@ -479,7 +503,22 @@
       groups[t.primary].push(t);
     });
 
-    const ordered = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || a.localeCompare(b));
+    const ordered = Object.keys(groups).sort((a, b) => {
+      if (sortMode === 'listeners') {
+        return parseListeners(artistListeners[b]) - parseListeners(artistListeners[a]) || a.localeCompare(b);
+      }
+      if (sortMode === 'year') {
+        const maxA = Math.max(...groups[a].map((x) => parseInt(x.year, 10) || 0));
+        const maxB = Math.max(...groups[b].map((x) => parseInt(x.year, 10) || 0));
+        return maxB - maxA || a.localeCompare(b);
+      }
+      return groups[b].length - groups[a].length || a.localeCompare(b);
+    });
+    if (sortMode === 'year') {
+      ordered.forEach((artist) => {
+        groups[artist].sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
+      });
+    }
     listWrap.innerHTML = ordered.map((artist) => {
       const lCount = artistListeners[artist] ? `${artistListeners[artist]} pendengar/bln` : '';
       return `
@@ -530,6 +569,17 @@
 
   document.getElementById('btnPrev').addEventListener('click', () => stepTrack(-1));
   document.getElementById('btnNext').addEventListener('click', () => stepTrack(1));
+  document.getElementById('btnShuffle')?.addEventListener('click', () => {
+    const vis = getVisibleTracks();
+    if (!vis.length) return;
+    const pool = vis.length > 1 ? vis.filter((t) => t.id !== currentId) : vis;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) selectTrack(pick.id);
+  });
+  document.getElementById('sortSelect')?.addEventListener('change', (e) => {
+    sortMode = e.target.value;
+    renderGroups();
+  });
   document.getElementById('searchInput').addEventListener('input', (e) => {
     searchQuery = e.target.value.trim();
     renderGroups();

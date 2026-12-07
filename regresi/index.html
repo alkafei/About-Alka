@@ -29,7 +29,7 @@
       </nav>
       <div class="nav-controls">
         <button type="button" class="pill-chip" id="themeToggle" aria-label="Toggle Theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
-        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <button type="button" class="pill-chip mobile-toggle" id="mobileMenuBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </header>
 
@@ -79,7 +79,10 @@
           <label for="pasteInput">Tempel dari Excel / Sheets (X, Y per baris)</label>
           <textarea id="pasteInput" rows="2" placeholder="2, 18&#10;4, 31"></textarea>
         </div>
-        <button type="button" class="pill-chip" id="btnParsePaste" style="margin-top:8px;">Impor Data Tempel</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;">
+          <button type="button" class="pill-chip" id="btnParsePaste">Impor Data Tempel</button>
+          <span class="field-error" id="pasteFeedback" role="alert" aria-live="polite"></span>
+        </div>
       </div>
 
       <!-- Right: Equation, KPIs, Chart & Predictor -->
@@ -119,10 +122,17 @@
 
     <!-- Work Table & Formula Steps -->
     <section class="zine-card">
-      <div class="section-heading">
-        <svg class="star4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
-        <h2>Tabel Kerja &amp; Langkah Rumus</h2>
+      <div class="card-head-row" style="flex-wrap:wrap;">
+        <div class="section-heading" style="margin-bottom:0;">
+          <svg class="star4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+          <h2>Tabel Kerja &amp; Langkah Rumus</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="pill-chip" id="btnCopySummary"><i class="fa-regular fa-copy"></i> Salin Ringkasan</button>
+          <button type="button" class="pill-chip" id="btnExportCsv"><i class="fa-solid fa-download"></i> Unduh CSV</button>
+        </div>
       </div>
+      <div class="copy-fallback" id="regCopyFallback" hidden></div>
       <div class="table-scroll">
         <table class="zine-table work-num">
           <thead>
