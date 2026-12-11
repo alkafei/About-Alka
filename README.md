@@ -28,7 +28,7 @@
 
 ## Halo! Tentang Website Ini
 
-Repositori ini adalah kode sumber website portofolio pribadi **Alka Febrianto** yang tayang di **[alkafei.cv](https://alkafei.cv)** (sekaligus tetap dapat diakses dari `alka.vercel.app` dan `alka.now.sh`).
+Repositori ini adalah kode sumber website portofolio pribadi **Alka Febrianto** yang tayang di **[alkafei.cv](https://alkafei.cv)**.
 
 Website ini dirancang dengan gaya **Editorial Collage & Zine** yang hangat, bersih, responsif di desktop maupun ponsel, serta dilengkapi pilihan mode **Light Cream Paper** dan **Dark Zine** beserta tombol ganti bahasa **Indonesia / Inggris**. Di dalamnya terangkum pengalaman kerja saya mengelola 15 akun toko marketplace sekaligus berbagai alat hitung dan hasil karya visual yang saya buat sehari-hari.
 
