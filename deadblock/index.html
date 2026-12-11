@@ -145,7 +145,7 @@
 
     <footer class="site-footer">
       <a href="../">← Kembali ke Alka.</a>
-      <span>© Alka Febrianto 2026</span>
+      <span>© Alka Febrianto <span class="js-year">2026</span></span>
     </footer>
   </div>
 
@@ -378,6 +378,7 @@
     document.getElementById('presetUnsafe').addEventListener('click', loadUnsafe);
     document.getElementById('btnRandom').addEventListener('click', loadRandom);
     document.getElementById('btnRun').addEventListener('click', renderOutput);
+    document.querySelectorAll('.js-year').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
     loadSafe();
   })();
   </script>

@@ -11,7 +11,7 @@
   // Complete English dictionary matching all data-i18n elements in index.html
   const EN = {
     skip_main: 'Skip to main content',
-    brand_tag: 'Portfolio 2026',
+    brand_tag: 'Portfolio <span class="js-year">2026</span>',
     nav_case: 'Case Study',
     nav_exp: 'Experience',
     nav_visuals: 'Storefronts',
@@ -1041,6 +1041,11 @@
     }
   }, { passive: true });
 
+  function syncCurrentYear() {
+    const y = String(new Date().getFullYear());
+    document.querySelectorAll('.js-year').forEach((el) => { el.textContent = y; });
+  }
+
   // Apply Language Across Static & Dynamic UI
   function applyLang(l) {
     lang = l === 'en' ? 'en' : 'id';
@@ -1056,6 +1061,7 @@
       if (lang === 'en' && EN[k] !== undefined) el.innerHTML = EN[k];
       else if (ID_MAP[k] !== undefined) el.innerHTML = ID_MAP[k];
     });
+    syncCurrentYear();
     // Sync dynamic target label based on current select mode
     const sellMode = document.getElementById('sellMode')?.value || 'margin';
     const sellTargetLbl = document.getElementById('sellTargetLbl');

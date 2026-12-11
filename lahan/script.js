@@ -587,4 +587,5 @@
 
   renderChips();
   selectTrack(TRACKS[0].id);
+  document.querySelectorAll('.js-year').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 })();
