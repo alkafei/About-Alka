@@ -2,7 +2,7 @@
 
 <!-- Custom Local Editorial Zine Banner (Zero External Downtime) -->
 <a href="https://alkafei.cv">
-  <img src="assets/readme-banner.svg" alt="Alka Febrianto — Portfolio Banner" width="100%" />
+  <img src="assets/readme-banner.svg?v=2" alt="Alka Febrianto — Portfolio Banner" width="100%" />
 </a>
 
 <br/>
