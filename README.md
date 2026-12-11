@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Custom Local Editorial Zine Banner (Zero External Downtime) -->
-<a href="https://alka.vercel.app">
+<a href="https://alkafei.cv">
   <img src="assets/readme-banner.svg" alt="Alka Febrianto — Portfolio Banner" width="100%" />
 </a>
 
@@ -9,7 +9,7 @@
 
 <!-- Quick Action & Live Status Badges -->
 <p>
-  <a href="https://alka.vercel.app"><img src="https://img.shields.io/badge/Live_Portofolio-alka.vercel.app-A61810?style=for-the-badge&logo=vercel&logoColor=FDF9F0" alt="Live Portfolio"/></a>
+  <a href="https://alkafei.cv"><img src="https://img.shields.io/badge/Live_Portofolio-alkafei.cv-A61810?style=for-the-badge&logo=vercel&logoColor=FDF9F0" alt="Live Portfolio"/></a>
   <a href="https://demo.kanzaindonesia.my.id"><img src="https://img.shields.io/badge/Kanza_Demo-Data_Dummy-2D4ED2?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Kanza Demo"/></a>
   <a href="https://www.linkedin.com/in/alkafei/"><img src="https://img.shields.io/badge/LinkedIn-alkafei-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="mailto:alkakeyen@gmail.com"><img src="https://img.shields.io/badge/Email-alkakeyen%40gmail.com-FFD23F?style=for-the-badge&logo=gmail&logoColor=1C1C16" alt="Email"/></a>
@@ -18,7 +18,7 @@
 <p>
   <img src="https://img.shields.io/github/last-commit/alkafei/About-Alka?style=flat-square&color=A61810&label=Update%20Terakhir" alt="Last Commit"/>
   <img src="https://img.shields.io/github/repo-size/alkafei/About-Alka?style=flat-square&color=2D4ED2&label=Ukuran%20Repo" alt="Repo Size"/>
-  <img src="https://img.shields.io/website?url=https%3A%2F%2Falka.vercel.app&style=flat-square&up_message=Online&up_color=137333&label=Status%20Web" alt="Website Status"/>
+  <img src="https://img.shields.io/website?url=https%3A%2F%2Falkafei.cv&style=flat-square&up_message=Online&up_color=137333&label=Status%20Web" alt="Website Status"/>
   <img src="https://komarev.com/ghpvc/?username=alkafei&label=Pengunjung&color=C93326&style=flat-square" alt="Profile Views"/>
 </p>
 
@@ -28,7 +28,7 @@
 
 ## Halo! Tentang Website Ini
 
-Repositori ini adalah kode sumber website portofolio pribadi **Alka Febrianto** yang tayang di **[alka.vercel.app](https://alka.vercel.app)** (sekaligus terhubung otomatis dari domain lama `alka.now.sh`).
+Repositori ini adalah kode sumber website portofolio pribadi **Alka Febrianto** yang tayang di **[alkafei.cv](https://alkafei.cv)** (sekaligus tetap dapat diakses dari `alka.vercel.app` dan `alka.now.sh`).
 
 Website ini dirancang dengan gaya **Editorial Collage & Zine** yang hangat, bersih, responsif di desktop maupun ponsel, serta dilengkapi pilihan mode **Light Cream Paper** dan **Dark Zine** beserta tombol ganti bahasa **Indonesia / Inggris**. Di dalamnya terangkum pengalaman kerja saya mengelola 15 akun toko marketplace sekaligus berbagai alat hitung dan hasil karya visual yang saya buat sehari-hari.
 
@@ -38,11 +38,11 @@ Website ini dirancang dengan gaya **Editorial Collage & Zine** yang hangat, bers
 
 | Halaman | Tautan Live | Isi & Kegunaan |
 | :--- | :--- | :--- |
-| **Portofolio Utama** | [alka.vercel.app](https://alka.vercel.app) | Ringkasan profil, pengalaman kerja, pendidikan, studi kasus **Kanza Workspace Demo**, **Simulasi Formula Master Harga & Harga Jual**, galeri etalase multi-slide, dan tombol unduh CV PDF. |
-| **Regresi Linear (OLS)** | [/regresi](https://alka.vercel.app/regresi/) | Kalkulator regresi linear `Ŷ = a + bX` lengkap dengan korelasi Pearson (`r`), `R²`, ketidakpastian `b ± Δb`, tingkat ketelitian, tempel data dari Excel/Sheets, prediksi cepat, dan grafik scatter. |
-| **Banker's Algorithm** | [/deadblock](https://alka.vercel.app/deadblock/) | Simulator pencegahan *Deadlock* (Sistem Operasi) dengan matriks `Need` otomatis, jejak *Safety Algorithm*, pencarian alternatif *Safe Sequence*, dan uji *Resource-Request*. |
-| **Music Zone** | [/lahan](https://alka.vercel.app/lahan/) | Koleksi 45 lagu pilihan dari Spotify pribadi yang dikelompokkan per artis, lengkap dengan nama album, tahun rilis, statistik pendengar bulanan Spotify, dan pemutar embed langsung. |
-| **Gmail Dot Generator** | [/gmail](https://alka.vercel.app/gmail/) | Utilitas generator kombinasi alias titik Gmail yang ringan dengan fitur salin massal dan ekspor `.txt`. |
+| **Portofolio Utama** | [alkafei.cv](https://alkafei.cv) | Ringkasan profil, pengalaman kerja, pendidikan, studi kasus **Kanza Workspace Demo**, **Simulasi Formula Master Harga & Harga Jual**, galeri etalase multi-slide, dan tombol unduh CV PDF. |
+| **Regresi Linear (OLS)** | [/regresi](https://alkafei.cv/regresi/) | Kalkulator regresi linear `Ŷ = a + bX` lengkap dengan korelasi Pearson (`r`), `R²`, ketidakpastian `b ± Δb`, tingkat ketelitian, tempel data dari Excel/Sheets, prediksi cepat, dan grafik scatter. |
+| **Banker's Algorithm** | [/deadblock](https://alkafei.cv/deadblock/) | Simulator pencegahan *Deadlock* (Sistem Operasi) dengan matriks `Need` otomatis, jejak *Safety Algorithm*, pencarian alternatif *Safe Sequence*, dan uji *Resource-Request*. |
+| **Music Zone** | [/lahan](https://alkafei.cv/lahan/) | Koleksi 45 lagu pilihan dari Spotify pribadi yang dikelompokkan per artis, lengkap dengan nama album, tahun rilis, statistik pendengar bulanan Spotify, dan pemutar embed langsung. |
+| **Gmail Dot Generator** | [/gmail](https://alkafei.cv/gmail/) | Utilitas generator kombinasi alias titik Gmail yang ringan dengan fitur salin massal dan ekspor `.txt`. |
 
 ---
 
